@@ -64,6 +64,8 @@ Last push 2026-07-27. Description: TBC
 
 2026-12-10 — Privacy page fixed on savemoneytricks.co.uk (Task #28, PR #29): removed the false "sets no cookies, runs no analytics" claims; now honestly discloses Google Analytics 4 (G-DVFRRBB9CK), analytics cookies only after banner acceptance (Consent Mode v2, denied by default), consent choice remembered in local storage, GA opt-out + Google privacy policy links. Deployed live to uk-vps /root/savemoneytricks/site/; privacy page verified HTTP 200 with the new wording. Agent: Muse (Muse Spark subagent).
 
+2026-12-10 — SEO + GEO + 10 new articles on savemoneytricks.co.uk (Task #31, PR #32): 10 money-saving guides (savings, energy cap, balance transfer, cash ISA, Christmas dinner, switch bonuses, council tax, winter fuel, Vinted, loyalty) in 9 new categories + /guides/ hub, homepage service cards linked to real pages, "Latest guides" section. SEO: 21 over-long titles shortened (0 served titles >60), Article/Breadcrumb/FAQ schema (113 Q&As), related-links blocks, sitemap lastmod, og:image + branded 404. GEO: llms.txt + llms-full.txt at site root. CoS fee £525 and HMRC 60599 added, both verified from GOV.UK. Deployed live to uk-vps /root/savemoneytricks/site/. Infra: www→apex 301 and trailing-slash http downgrade fixed on the VPS (Traefik labels + mounted nginx config). Still open: GSC verification (no token exists); og-default.jpg binary is not in the repo (GitHub MCP push is UTF-8 only, Mac unreachable) — needs upload via github.com or a Mac push so a fresh clone builds complete. Agent: Muse (Muse Spark subagent).
+
 ## Competitors
 TBC
 
