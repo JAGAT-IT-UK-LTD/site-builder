@@ -62,6 +62,8 @@ export const siteData = {
     keywords: raw.seo?.keywords ?? [],
   },
   gscVerification: raw.gscVerification ?? '',
+  gaMeasurementId: raw.gaMeasurementId ?? '',
+  scam: raw.scam ?? false,
 };
 
 export const emailConfig = config.email;
