@@ -1,0 +1,50 @@
+---
+import Base from '../layouts/Base.astro';
+import { siteData } from '../site-data.mjs';
+---
+<Base title="Privacy" description={`What ${siteData.brand} does with personal information, and your rights. This site sets no cookies.`}>
+  <section style="padding-top:3.5rem;">
+    <div class="wrap narrow">
+      <p class="eyebrow">Privacy</p>
+      <h1 style="font-size:clamp(1.9rem,5vw,2.6rem);margin:.4rem 0 1rem;">What we do with your information.</h1>
+      <p style="font-size:1.1rem;color:var(--muted);">{siteData.brand} is a simple information website. It does not ask you to make an account and it sells nothing on these pages. This is the little we handle and your rights over it.</p>
+      <p style="color:var(--muted);font-size:.9rem;margin-top:1rem;">Last updated 15 October 2026.</p>
+
+      <section style="margin-top:2rem;">
+        <h2>Who is responsible</h2>
+        <p>{siteData.brand} is a trading name of Jagat IT UK Ltd, 164 High Street, London Colney, St Albans, Hertfordshire, AL2 1QF. The company is registered in England and Wales, company number 17474995. We are registered with the Information Commissioner’s Office, registration ZC257468. For anything on this page, write to <a href="mailto:support@jagatitlimited.com">support@jagatitlimited.com</a>.</p>
+      </section>
+
+      <section style="margin-top:2rem;">
+        <h2>What we collect</h2>
+        <p>This site sets no cookies, runs no analytics, and loads no advertising or tracking scripts. Nothing about your visit is collected for marketing. The only personal information we ever get is what you choose to put in an email to us.</p>
+      </section>
+
+      <section style="margin-top:2rem;">
+        <h2>Server logs</h2>
+        <p>Our hosting keeps standard short lived access logs, such as your IP address, the page requested and the time. They keep the site running and safe, they are used for nothing else, and they are not linked to you.</p>
+      </section>
+
+      <section style="margin-top:2rem;">
+        <h2>Cookies</h2>
+        <p>This website sets no cookies at all. There is no analytics, no advertising and nothing stored in your browser. That is why you were not asked to accept anything when you arrived.</p>
+      </section>
+
+      <section style="margin-top:2rem;">
+        <h2>If you email us</h2>
+        <p>We keep your message and your email address for as long as the conversation is useful, then we delete it. We do not sell it, we do not share it for advertising, and we do not add you to any mailing list.</p>
+      </section>
+
+      <section style="margin-top:2rem;">
+        <h2>Links to other sites</h2>
+        <p>Some pages link out to other companies. Once you follow a link, that company’s own privacy policy applies to what you do there, not ours.</p>
+      </section>
+
+      <section style="margin-top:2rem;">
+        <h2>Your rights</h2>
+        <p>You can ask for a copy of what we hold about you, ask us to correct it, or ask us to delete it. Email <a href="mailto:support@jagatitlimited.com">support@jagatitlimited.com</a> and we will answer.</p>
+        <p>If you are unhappy with how we handled it you can complain to the Information Commissioner at <a href="https://ico.org.uk/" rel="noopener" target="_blank">ico.org.uk</a>.</p>
+      </section>
+    </div>
+  </section>
+</Base>

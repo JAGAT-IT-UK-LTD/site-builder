@@ -23,9 +23,9 @@ x-passport:
   database: "TBC"
   env_names: ["CF_API_TOKEN", "GSC_TXT"]
   ai_agents: []
-  progress: "Source of the 5 static nginx sites on uk-vps (adminruhulamin, savemoneytricks, aimovieseller, earningfreemoney, manvanwithequipment; live HTML matches preview/). cardrivinginstructor.co.uk and carestaffsync.co.uk moved to their own repos (veh-find-instructor, biz-care-staff-sync). Live server folders have drifted from git (privacy/terms, ga-consent exist only on the server) - reconcile before any rebuild. 2026-10-27: robots.txt + /sitemap.xml fix merged (bde9405), not deployed."
-  last_updated: "2026-10-15"
-  updated_by: "Grok Bot (passport generator)"
+  progress: "Source of the 5 static nginx sites on uk-vps (adminruhulamin, savemoneytricks, aimovieseller, earningfreemoney, manvanwithequipment; live HTML matches preview/). cardrivinginstructor.co.uk and carestaffsync.co.uk moved to their own repos (veh-find-instructor, biz-care-staff-sync). Live server folders have drifted from git (privacy/terms, ga-consent exist only on the server) - reconcile before any rebuild. 2026-10-27: robots.txt + /sitemap.xml fix merged (bde9405), not deployed. 2026-12-10: Scam protection category added to savemoneytricks.co.uk (Task #26) - 22 guides under /scam/ + index, nav link, homepage card; template drift reconciled (privacy/terms/ga-consent.js now in template, GA G-DVFRRBB9CK); deployed live to uk-vps /root/savemoneytricks/site/, 24/24 URLs verified HTTP 200."
+  last_updated: "2026-12-10"
+  updated_by: "Muse (Muse Spark subagent)"
   completeness: 39
   registrar: "adminruhulamin.co.uk: Team Blue Internet Services UK Limited t/a Team Blue Internet Services Limited t/a names.co.uk; aimovieseller.co.uk: Team Blue Internet Services UK Limited t/a Team Blue Internet Services Limited t/a names.co.uk; cardrivinginstructor.co.uk: Team Blue Internet Services UK Limited t/a Team Blue Internet Services Limited t/a LCN"
   domain_renewal: "adminruhulamin.co.uk: 2027-07-19; aimovieseller.co.uk: 2027-07-19; cardrivinginstructor.co.uk: 2027-07-20"

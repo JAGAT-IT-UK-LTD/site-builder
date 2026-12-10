@@ -104,12 +104,28 @@ const year = new Date().getFullYear();
       footer.site { border-top: 1px solid var(--line); padding: 2.5rem 0; color: var(--muted); font-size: 0.92rem; }
       footer.site .wrap { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: space-between; align-items: center; }
       footer.site a { color: var(--brand); text-decoration: none; }
+      footer.site nav { display: flex; flex-wrap: wrap; gap: 1.25rem; align-items: center; }
+
+      /* article pages */
+      .article h2 { margin-top: 2rem; }
+      .article ul { padding-left: 1.25rem; }
+      .article li { margin: 0.35rem 0; }
+      .standfirst { font-size: 1.15rem; color: var(--muted); }
+      .scammed-box { background: #fef2f2; border: 1px solid #fecaca; border-left: 4px solid #dc2626; border-radius: 12px; padding: 1.25rem 1.5rem; margin: 2rem 0; }
+      .scammed-box h2 { margin-top: 0; }
+      .scammed-box p { margin-bottom: 0; }
+      .sites-box { border-top: 1px solid var(--line); margin-top: 2.5rem; padding-top: 1.5rem; color: var(--muted); font-size: 0.92rem; }
+      .sites-box nav { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; margin: 0.5rem 0; }
 
       @media (max-width: 640px) {
         header nav a:first-child { display: none; }
         section { padding: 3rem 0; }
       }
     </style>
+
+    {siteData.gaMeasurementId && (
+      <script src="/ga-consent.js" data-ga={siteData.gaMeasurementId} defer></script>
+    )}
   </head>
   <body>
     <header class="site">
@@ -118,6 +134,7 @@ const year = new Date().getFullYear();
         <nav>
           <a href="/">Home</a>
           <a href="/#services">Services</a>
+          {siteData.scam && <a href="/scam/">Scam guides</a>}
           <a href="/contact/">Contact</a>
         </nav>
       </div>
@@ -128,7 +145,15 @@ const year = new Date().getFullYear();
     <footer class="site">
       <div class="wrap">
         <div>&copy; {year} {siteData.brand}</div>
-        <div><a href={`mailto:${contactEmail}`}>{contactEmail}</a></div>
+        <nav>
+          <a href="/">Home</a>
+          <a href="/privacy/">Privacy</a>
+          <a href="/terms/">Terms</a>
+          <a href={`mailto:${contactEmail}`}>{contactEmail}</a>
+        </nav>
+      </div>
+      <div class="wrap" style="margin-top:1rem;">
+        <p style="font-size:.82rem;line-height:1.6;color:var(--muted);">{siteData.brand} is a trading name of Jagat IT UK Ltd, registered in England and Wales, company number 17474995. Registered office: 164 High Street, London Colney, St Albans, Hertfordshire, AL2 1QF.</p>
       </div>
     </footer>
   </body>

@@ -534,6 +534,11 @@
         {
           "title": "Best UK cashback",
           "body": "Get money back on spending you are doing anyway."
+        },
+        {
+          "title": "Scam protection guides",
+          "body": "How to spot ghost brokers, fake jobs, HMRC texts and other scams — with a 60-second check before you pay a penny.",
+          "href": "/scam/"
         }
       ],
       "about": {
@@ -558,7 +563,9 @@
           "uk deals"
         ]
       },
-      "gscVerification": ""
+      "gscVerification": "",
+      "gaMeasurementId": "G-DVFRRBB9CK",
+      "scam": true
     }
   ]
 }

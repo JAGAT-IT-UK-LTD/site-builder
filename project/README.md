@@ -60,6 +60,8 @@ TBC
 ## Progress
 Last push 2026-07-27. Description: TBC
 
+2026-12-10 — Scam protection category added to savemoneytricks.co.uk (Task #26): 22 guides under /scam/ + index page, header nav link, homepage service card. Template drift reconciled: privacy/terms pages and ga-consent.js (GA G-DVFRRBB9CK) now live in the template instead of server-only. Deployed live to uk-vps /root/savemoneytricks/site/; 24/24 URLs verified HTTP 200. Agent: Muse (Muse Spark subagent).
+
 ## Competitors
 TBC
 
