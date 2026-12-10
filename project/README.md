@@ -62,6 +62,8 @@ Last push 2026-07-27. Description: TBC
 
 2026-12-10 — Scam protection category added to savemoneytricks.co.uk (Task #26): 22 guides under /scam/ + index page, header nav link, homepage service card. Template drift reconciled: privacy/terms pages and ga-consent.js (GA G-DVFRRBB9CK) now live in the template instead of server-only. Deployed live to uk-vps /root/savemoneytricks/site/; 24/24 URLs verified HTTP 200. Agent: Muse (Muse Spark subagent).
 
+2026-12-10 — Privacy page fixed on savemoneytricks.co.uk (Task #28, PR #29): removed the false "sets no cookies, runs no analytics" claims; now honestly discloses Google Analytics 4 (G-DVFRRBB9CK), analytics cookies only after banner acceptance (Consent Mode v2, denied by default), consent choice remembered in local storage, GA opt-out + Google privacy policy links. Deployed live to uk-vps /root/savemoneytricks/site/; privacy page verified HTTP 200 with the new wording. Agent: Muse (Muse Spark subagent).
+
 ## Competitors
 TBC
 
