@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import { siteData, allAddresses } from '../site-data.mjs';
 ---
-<Base title="Contact" description={`Get in touch with ${siteData.brand}.`}>
+<Base title="Contact" description={`Get in touch with ${siteData.brand} by email. Every message is read and replied to the same working day, Monday to Friday, UK time.`}>
   <section style="padding-top:4rem;">
     <div class="wrap narrow">
       <p class="eyebrow">Contact</p>
@@ -20,6 +20,47 @@ import { siteData, allAddresses } from '../site-data.mjs';
       </div>
 
       <a class="btn btn-primary" href={`mailto:${allAddresses[0]}`}>Email me now<Icon name="arrow" size={18} /></a>
+      <h2>Questions people ask</h2>
+      <div class="faq">
+        <h3>What is the quickest way to contact Save Money Tricks?</h3>
+        <p>Email — every message is read and replied to the same working day, Monday to Friday, UK time.</p>
+        <h3>Does Save Money Tricks sell anything or ask me to make an account?</h3>
+        <p>No. It is a simple information website: it does not ask you to make an account and it sells nothing on these pages.</p>
+        <h3>Who runs Save Money Tricks?</h3>
+        <p>Save Money Tricks is a trading name of Jagat IT UK Ltd, registered in England and Wales, company number 17474995, registered office 164 High Street, London Colney, St Albans, Hertfordshire, AL2 1QF. ---</p>
+      </div>
+      <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is the quickest way to contact Save Money Tricks?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Email — every message is read and replied to the same working day, Monday to Friday, UK time."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does Save Money Tricks sell anything or ask me to make an account?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. It is a simple information website: it does not ask you to make an account and it sells nothing on these pages."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Who runs Save Money Tricks?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Save Money Tricks is a trading name of Jagat IT UK Ltd, registered in England and Wales, company number 17474995, registered office 164 High Street, London Colney, St Albans, Hertfordshire, AL2 1QF. ---"
+            }
+          }
+        ]
+      }
+      </script>
     </div>
   </section>
 </Base>

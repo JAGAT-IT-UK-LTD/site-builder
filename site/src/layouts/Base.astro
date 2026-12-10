@@ -1,11 +1,77 @@
 ---
 import { siteData, contactEmail } from '../site-data.mjs';
 
-const { title, description } = Astro.props;
+interface Props {
+  title?: string;
+  description?: string;
+  /** 'website' (default) or 'article' — articles get og:type article + Article JSON-LD. */
+  type?: 'website' | 'article';
+  /** ISO date (e.g. '2026-12-10') — Article datePublished. */
+  datePublished?: string;
+  /** ISO date — Article dateModified. */
+  dateModified?: string;
+  /** Social image path (e.g. '/scam/my-article.jpg') — defaults to /og-default.jpg. */
+  image?: string;
+}
+
+const { title, description, type = 'website', datePublished, dateModified, image } = Astro.props;
 const pageTitle = title ? `${title} — ${siteData.brand}` : `${siteData.brand} — ${siteData.hero.eyebrow || siteData.seo.description}`;
 const pageDesc = description ?? siteData.seo.description;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const year = new Date().getFullYear();
+const isHome = Astro.url.pathname === '/';
+const isArticle = type === 'article';
+const ogImage = new URL(image ?? '/og-default.jpg', Astro.site).href;
+
+// Breadcrumb: Home → parent section → this page.
+// /scam/<slug>/ → "Scam guides" (/scam/); /<category>/<slug>/ → category name from the path;
+// single-segment pages (e.g. /terms/) → Home → section name.
+const segments = Astro.url.pathname.split('/').filter(Boolean);
+const sectionName = (seg: string) =>
+  seg === 'scam' ? 'Scam guides' : seg.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
+const breadcrumbItems = segments.map((seg, i) => ({
+  '@type': 'ListItem',
+  position: i + 2,
+  name: i === segments.length - 1 ? (title ?? sectionName(seg)) : sectionName(seg),
+  item: i === segments.length - 1 ? canonical : new URL(`/${segments.slice(0, i + 1).join('/')}/`, Astro.site).href,
+}));
+const breadcrumbLd = {
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: new URL('/', Astro.site).href },
+    ...breadcrumbItems,
+  ],
+};
+const articleLd = isArticle
+  ? {
+      '@type': 'Article',
+      headline: title ?? pageTitle,
+      author: { '@type': 'Person', name: siteData.author },
+      publisher: {
+        '@type': 'Organization',
+        name: siteData.brand,
+        url: `https://${siteData.domain}`,
+      },
+      ...(datePublished ? { datePublished } : {}),
+      ...(dateModified ? { dateModified } : {}),
+      mainEntityOfPage: { '@type': 'WebPage', '@id': canonical },
+    }
+  : null;
+const jsonLd = isHome
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'ProfessionalService',
+      name: siteData.brand,
+      url: `https://${siteData.domain}`,
+      description: siteData.seo.description,
+      email: contactEmail,
+      areaServed: 'GB',
+      founder: { '@type': 'Person', name: siteData.author },
+    }
+  : {
+      '@context': 'https://schema.org',
+      '@graph': articleLd ? [articleLd, breadcrumbLd] : [breadcrumbLd],
+    };
 ---
 <!doctype html>
 <html lang={siteData.locale}>
@@ -19,15 +85,17 @@ const year = new Date().getFullYear();
     <link rel="canonical" href={canonical} />
     <meta name="theme-color" content={siteData.primaryColor} />
 
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={isArticle ? 'article' : 'website'} />
     <meta property="og:site_name" content={siteData.brand} />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={pageDesc} />
     <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
     <meta property="og:locale" content={siteData.locale.replace('-', '_')} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={pageTitle} />
     <meta name="twitter:description" content={pageDesc} />
+    <meta name="twitter:image" content={ogImage} />
 
     {siteData.gscVerification && !siteData.gscVerification.startsWith('REPLACE') && (
       <meta name="google-site-verification" content={siteData.gscVerification.replace('google-site-verification=', '')} />
@@ -35,16 +103,7 @@ const year = new Date().getFullYear();
 
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 
-    <script type="application/ld+json" set:html={JSON.stringify({
-      '@context': 'https://schema.org',
-      '@type': 'ProfessionalService',
-      name: siteData.brand,
-      url: `https://${siteData.domain}`,
-      description: siteData.seo.description,
-      email: contactEmail,
-      areaServed: 'GB',
-      founder: { '@type': 'Person', name: siteData.author },
-    })} />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
 
     <style is:inline set:html={`:root{--brand:${siteData.primaryColor};--accent:${siteData.accentColor};}`}></style>
 

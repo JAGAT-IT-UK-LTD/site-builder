@@ -1,0 +1,146 @@
+# Save Money Tricks — llms.txt
+
+> Save Money Tricks (savemoneytricks.co.uk) is a UK money-saving information site
+> run by Jagat IT UK Ltd. Its live content, as of 10 December 2026, is a homepage,
+> 22 scam-protection guides and 10 money-saving guides. The site is general information, not regulated
+> financial advice. Figures below are quoted from the sources named on each page.
+
+## Site
+
+- Name: Save Money Tricks
+- URL: https://savemoneytricks.co.uk/
+- Operator: Jagat IT UK Ltd (trading name), registered in England and Wales,
+  company number 17474995. Registered office: 164 High Street, London Colney,
+  St Albans, Hertfordshire, AL2 1QF.
+- Contact: support@jagatitlimited.com (privacy queries); site email via
+  info@savemoneytricks.co.uk
+- Language: English (en-GB). Audience: UK households.
+- What it is: practical, UK-focused money-saving tips — cut bills, supermarket
+  savings, deals and voucher codes, cashback — plus scam-protection guides that
+  show how each scam works, what it really costs, and a 60-second check before
+  you pay. No get-rich-quick claims.
+- Privacy: Google Analytics 4 (G-DVFRRBB9CK) only; analytics cookies are set
+  only after the visitor accepts the cookie banner. No advertising or tracking
+  scripts. ICO registration ZC257468.
+
+## Core pages
+
+- [Home](https://savemoneytricks.co.uk/): "Clever money-saving tricks that
+  actually add up." Services: cut your energy bill, supermarket savings,
+  money-saving guides, earn extra from what you own, scam protection guides.
+- [Money-saving guides](https://savemoneytricks.co.uk/guides/): all 10 guides
+  in one place — savings, energy, credit cards, banking, Christmas, council
+  tax, benefits, groceries and side hustles.
+- [Scam protection guides](https://savemoneytricks.co.uk/scam/): all 22 guides
+  in one place. UK scams cost an estimated £9.4bn in a year (GASA/Cifas,
+  August 2026).
+- [Contact](https://savemoneytricks.co.uk/contact/): email is quickest; replies
+  the same working day, Monday to Friday, UK time.
+- [Privacy](https://savemoneytricks.co.uk/privacy/)
+- [Terms](https://savemoneytricks.co.uk/terms/)
+
+## Scam guides (all under /scam/)
+
+- [Ghost Broker: The Fake Car Insurance 78% of the UK Has Never Heard Of](https://savemoneytricks.co.uk/scam/ghost-broker-fake-car-insurance-uk/)
+- [HMRC Scam Texts: 95,340 Reports and the 31 January Deadline](https://savemoneytricks.co.uk/scam/hmrc-scam-text-uk/)
+- [Fake Certificate of Sponsorship: How to Check a CoS Is Real](https://savemoneytricks.co.uk/scam/fake-certificate-of-sponsorship-uk/)
+- [Romance Scam UK: £106m Lost, £11,222 per Victim](https://savemoneytricks.co.uk/scam/romance-scam-uk/)
+- [Investment and Crypto Scams: £126.3m in Six Months](https://savemoneytricks.co.uk/scam/investment-crypto-scam-uk/)
+- [Fake Energy and Bank Texts: The Safe-Account Scam Cost £31.1m](https://savemoneytricks.co.uk/scam/fake-energy-bank-text-scam-uk/)
+- [WhatsApp and Parcel Scams: The M&S Hamper and the Missed Delivery](https://savemoneytricks.co.uk/scam/whatsapp-parcel-delivery-scam-uk/)
+- [Fake Business Grants: The Advance Fee for Money That Doesn't Exist](https://savemoneytricks.co.uk/scam/fake-business-grant-scam-uk/)
+- [Fake Care-Home Jobs: 470+ Licences Suspended, 40,000 Workers Displaced](https://savemoneytricks.co.uk/scam/fake-care-home-job-scam-uk/)
+- [The £22,000 Care Job That Didn't Exist](https://savemoneytricks.co.uk/scam/fake-care-job-sponsorship-scam-uk/)
+- [Fake CSCS Card Scam: £160 for a Card Worth £36](https://savemoneytricks.co.uk/scam/fake-cscs-card-scam-uk/)
+- [Fake Driving Jobs: Pay for the Job, Get Nothing](https://savemoneytricks.co.uk/scam/fake-driving-job-scam-uk/)
+- [Fake Driving Licence Scams: The Card That Isn't Real](https://savemoneytricks.co.uk/scam/fake-driving-licence-scam-uk/)
+- [Fake Landlord, Stolen Deposit: How Rental Scams Work](https://savemoneytricks.co.uk/scam/fake-landlord-deposit-scam-uk/)
+- [Facebook Marketplace Rental Scams: AI Listings, Real Losses](https://savemoneytricks.co.uk/scam/facebook-marketplace-rental-scam/)
+- [Fake Marriage Profiles: How Biodata Scams Target Families](https://savemoneytricks.co.uk/scam/fake-marriage-profile-scam/)
+- [Fake SEO Agencies: Guaranteed Rankings, Real Losses](https://savemoneytricks.co.uk/scam/fake-seo-agency-scam-uk/)
+- [Fake Training Certificates: Pay for the Course, No Certificate](https://savemoneytricks.co.uk/scam/fake-training-certificate-scam-uk/)
+- [Fake Tutor Profiles: The Deposit That Disappears](https://savemoneytricks.co.uk/scam/fake-tutor-profile-deposit-scam-uk/)
+- [Tuition Media Advance-Fee Scam: Pay First, Tutor Never Comes](https://savemoneytricks.co.uk/scam/tuition-media-advance-fee-scam/)
+- [Used-Car Scams: Hidden Finance, Write-Offs and Clocked Mileage](https://savemoneytricks.co.uk/scam/used-car-scam-uk/)
+- [Care-Home Top-Up Fees: What You Do and Don't Have to Pay](https://savemoneytricks.co.uk/scam/care-home-top-up-fees-scam/)
+
+## Money-saving guides (all under /guides/)
+
+- [Best Easy-Access Savings Rates UK, December 2026](https://savemoneytricks.co.uk/savings/best-savings-rates-uk-december-2026/)
+- [Cash ISA Rates UK, December 2026: Is a Cash ISA Worth It?](https://savemoneytricks.co.uk/savings/cash-isa-rates-uk-december-2026/)
+- [Energy Price Cap January 2027: Fix or Stay on the Standard Variable Tariff?](https://savemoneytricks.co.uk/energy/energy-price-cap-january-2027-fix-or-stay/)
+- [0% Balance Transfer Cards UK: Clear Card Debt Cheaper](https://savemoneytricks.co.uk/credit-cards/best-0-percent-balance-transfer-cards-uk/)
+- [Best Current Account Switch Bonuses in the UK: Up to £300 in December 2026](https://savemoneytricks.co.uk/banking/best-current-account-switch-bonuses-uk/)
+- [Christmas Dinner Cost UK 2026: £33.58 for Four — and How to Cut the Bill](https://savemoneytricks.co.uk/christmas/christmas-dinner-cost-uk-2026/)
+- [Council Tax 2027–28: How Much More Will You Pay — and Is Your Band Right?](https://savemoneytricks.co.uk/council-tax/council-tax-2027-28-how-much-more/)
+- [Winter Fuel Payment and Cold Weather Payment 2026–27: Who Gets What](https://savemoneytricks.co.uk/benefits/winter-fuel-payment-cold-weather-payment-uk-2026/)
+- [Selling on Vinted UK: How Much Can You Actually Make?](https://savemoneytricks.co.uk/side-hustles/selling-on-vinted-uk-how-much-can-you-make/)
+- [Supermarket Loyalty Schemes UK: What Clubcard, Nectar and the Rest Really Save You](https://savemoneytricks.co.uk/groceries/supermarket-loyalty-schemes-save-money-uk/)
+
+## Key facts (with dates and sources, as stated on the pages)
+
+- UK scams cost an estimated £9.4 billion in 12 months (GASA / Cifas, State of
+  Scams in the UK, 24 August 2026).
+- Advance-fee fraud: 16,481 cases in the first half of 2026, up 118% on the year
+  before, with £34 million lost — about £2,063 per case on average
+  (UK Finance Half Year Fraud Report, 25 November 2026).
+- Ghost broking: 78% of UK adults do not know the term; only 18% know how to
+  check a broker is legitimate (AA study, 2 December 2026). Average UK car
+  insurance was £562 for a year in 2026 (ABI Q3 figures).
+- HMRC scams: 95,340 reports in the 12 months to 31 October 2026, of which
+  48,119 involved someone impersonating HMRC and 1,704 were linked to Self
+  Assessment (HMRC warning, 17 November 2026). Self Assessment deadline:
+  31 January 2027.
+- Romance fraud: £106 million lost in 2024/25 across 9,449 reports, an average
+  of £11,222 per victim; highest single loss £2,664,783 (Action Fraud /
+  National Fraud Intelligence Bureau, published by City of London Police,
+  October 2025).
+- Investment scams: £126.3 million lost in the first half of 2026, up 29%, the
+  largest category of bank-transfer (APP) fraud losses at 40% of the total
+  (UK Finance, 25 November 2026).
+- Police/bank impersonation ("safe account" scam): £31.1 million in the first
+  half of 2026; 82% was returned, 18% (£5.6 million) was not
+  (UK Finance, 25 November 2026).
+- Fake sponsorship: agents charged £13,000–£20,000 for sponsorship that did not
+  exist (The Times investigation, reported by HR Review); Medrecruiter Ltd took
+  more than £19,000 from 23 workers and filed zero visa applications
+  (Insolvency Service, 23 July 2026). The care-worker route closed to new
+  overseas applicants on 22 July 2025.
+- A real Certificate of Sponsorship is an electronic record assigned by a
+  licensed employer; it is never for sale. Check the employer on the Home
+  Office Register of Licensed Sponsors. A real CoS costs £525 for Skilled
+  Worker routes and £55 for Temporary Worker routes, paid by the employer,
+  never by the worker (Home Office immigration and nationality fees, GOV.UK,
+  8 April 2026).
+- Bank Rate is 4.00% (raised from 3.75% on 5 November 2026); the best
+  easy-access savings accounts pay up to 5.25% AER in December 2026, but most
+  headline rates include a temporary bonus. FSCS protection is £120,000 per
+  person, per authorised firm (from 1 December 2025).
+- The Ofgem energy price cap rises to £2,166 a year for a typical dual-fuel
+  household from 1 January 2027, up £443 (+26%) from £1,723 (Ofgem,
+  25 November 2026). The cheapest fixed tariffs cost about £1,798–£1,891.
+- The average UK credit card charges 25.09% interest (Bank of England,
+  November 2026); the longest 0% balance transfer deal is 38 months (TSB).
+- Banks pay £175–£300 to switch current accounts in December 2026
+  (Barclays up to £300, Lloyds/NatWest/RBS £200, Nationwide £175).
+- Christmas dinner for four costs £33.58 in 2026, up 3.3% (Worldpanel,
+  8 December 2026); the same items cost £21.70 at Aldi and £42.90 at Waitrose.
+- Council tax in England can rise by up to 5% in 2027–28 without a
+  referendum; the average Band D bill is £2,392 a year in 2026–27, and the
+  single-person discount is 25%.
+- Winter Fuel Payment is £100–£300 for winter 2026–27; Cold Weather Payment
+  is £25 for each 7-day period at or below 0°C.
+
+## If you have been scammed (stated on every guide)
+
+- Stop sending money. Call your bank on 159.
+- Forward suspicious texts to 7726 (suspicious HMRC texts to 60599).
+- Report it at reportfraud.police.uk or on 0300 123 2040.
+- APP fraud reimbursement is capped at £85,000 per claim; the bank must decide
+  within 5 business days (Payment Systems Regulator rules, in force since
+  7 October 2024).
+
+## Optional
+
+- Full per-article summaries: https://savemoneytricks.co.uk/llms-full.txt
+- Sitemap: https://savemoneytricks.co.uk/sitemap.xml

@@ -1,0 +1,514 @@
+# Save Money Tricks — llms-full.txt
+
+> Fuller version of llms.txt for savemoneytricks.co.uk. All facts below are taken
+> from the live pages as of 10 December 2026, with the source and date each page
+> itself gives. The site is general information, not regulated financial advice.
+
+## Site
+
+- Name: Save Money Tricks — https://savemoneytricks.co.uk/
+- Tagline: "Clever money-saving tricks that actually add up."
+- Operator: Jagat IT UK Ltd (trading name), registered in England and Wales,
+  company number 17474995. Registered office: 164 High Street, London Colney,
+  St Albans, Hertfordshire, AL2 1QF. ICO registration ZC257468.
+- Contact: support@jagatitlimited.com for privacy queries; site email via
+  info@savemoneytricks.co.uk. Email is quickest; replies the same working day,
+  Monday to Friday, UK time.
+- Scope: practical UK money-saving tips (energy bills, supermarket shopping,
+  deals and voucher codes, cashback), 10 money-saving guides and 22
+  scam-protection guides. New tips added weekly, per the homepage. No
+  get-rich-quick claims.
+- Privacy: Google Analytics 4 (G-DVFRRBB9CK) only, and analytics cookies are set
+  only after the visitor accepts the cookie banner. No advertising or tracking
+  scripts. Hosting keeps short-lived access logs (IP address, page, time).
+
+## How the scam guides are structured
+
+Every guide has the same shape: a short version (the answer up front), how the
+scam works, a 60-second check, a worked example with real maths, a verdict, and
+sources. Every guide ends with the same reporting advice: stop sending money,
+call your bank on 159, forward suspicious texts to 7726, report at
+reportfraud.police.uk or 0300 123 2040. APP fraud reimbursement is capped at
+£85,000 per claim and the bank must decide within 5 business days (Payment
+Systems Regulator rules, in force since 7 October 2024).
+
+## Per-article summaries
+
+### 1. Ghost Broker: The Fake Car Insurance 78% of the UK Has Never Heard Of
+https://savemoneytricks.co.uk/scam/ghost-broker-fake-car-insurance-uk/
+A ghost broker sells a car insurance policy that does not exist, or a real one
+bought with stolen details that the insurer will cancel. An AA study published
+2 December 2026 found 78% of UK adults do not know the term and only 18% know
+how to check a broker is legitimate; 89% of 18–24-year-olds do not know it.
+FCA/Kantar research reported in November 2026 found 49% of drivers aged 17–25
+had bought insurance through social media or messaging apps, and 39% were not
+confident they could spot a fake policy. 41% of British adults said they had
+received more ghost-broking approaches in November and December. Worked
+example: average UK car insurance was £562 for a year in 2026, so a WhatsApp
+seller offering fully comprehensive cover for £281 — exactly half — is a
+warning sign; paying it loses the full £281 and leaves the driver uninsured,
+facing a fine, penalty points and possible seizure of the car. Check: buy from
+a comparison site or verifiable insurer, confirm the seller on the FCA
+Register, and check the policy on askMID the same day. Not every cheap quote
+is fake — telematics policies, higher excesses and smaller cars genuinely cut
+premiums.
+
+### 2. HMRC Scam Texts: 95,340 Reports and the 31 January Deadline
+https://savemoneytricks.co.uk/scam/hmrc-scam-text-uk/
+HMRC received 95,340 reports of suspected scams in the 12 months to
+31 October 2026; 48,119 (just over half) involved someone impersonating HMRC
+and 1,704 were linked to Self Assessment (HMRC warning, 17 November 2026).
+Texts peak ahead of the 31 January 2027 Self Assessment deadline. The newest
+twist copies real HMRC contact about crypto tax: HMRC sent around 65,000
+"nudge" letters about crypto tax in 2024–25, up from 27,700 in 2023–24, and
+scammers fake texts about declaring crypto gains under the Cryptoasset
+Reporting Framework. A genuine HMRC message never contains a link asking for
+bank details, never asks for payment by text, and never threatens arrest.
+Worked example: a £1,000 transfer to a scammer falls under the PSR
+reimbursement rules (maximum £85,000 per claim, bank must decide within
+5 business days). If a message worries you, close it and go to GOV.UK
+directly; do not use the link or number in the message. Forward suspicious
+HMRC texts to 60599, other suspicious texts to 7726, and suspicious emails
+to phishing@hmrc.gov.uk.
+
+### 3. Fake Certificate of Sponsorship: How to Check a CoS Is Real
+https://savemoneytricks.co.uk/scam/fake-certificate-of-sponsorship-uk/
+Agents charge £13,000–£20,000 for sponsorship that does not exist, and reports
+of sponsorship scams rose from 3 in 2021 to 531 in the first ten months of
+2025. The Medrecruiter case (Insolvency Service, 23 July 2026): the company
+took more than £19,000 from 23 workers — more than £826 per worker on average,
+some paying up to £1,199 each — and filed zero visa applications. A worker
+paying £15,000 for a CoS pays roughly 18 times that £826 average. A real
+Certificate of Sponsorship is never for sale: it is an electronic record
+assigned by a licensed employer to a named worker. The safe order is to check
+the employer on the Home Office Register of Licensed Sponsors first, speak to
+the employer directly, and pay nothing for sponsorship. SponsorJobUK lists
+licensed sponsors. A real CoS costs £525 for Skilled Worker routes and £55
+for Temporary Worker routes, paid by the employer, never by the worker (Home
+Office immigration and nationality fees, GOV.UK, 8 April 2026).
+
+### 4. Romance Scam UK: £106m Lost, £11,222 per Victim
+https://savemoneytricks.co.uk/scam/romance-scam-uk/
+In 2024/25, romance fraud cost UK victims £106 million across 9,449 reports —
+an average of £11,222 per victim, with the highest single loss £2,664,783
+(Action Fraud / National Fraud Intelligence Bureau, published by the City of
+London Police in October 2025, summarised by Smooch on 20 October 2026).
+Reports were up 9% on the previous year. UK Finance recorded £39.2 million of
+romance-scam losses on bank payments. The pattern: a too-good-to-be-true
+profile (soldier, doctor, engineer or business owner working abroad), no
+video call, daily messages, then a money ask — a hospital bill, a parcel stuck
+at customs, a flight home, a frozen bank account. Worked example: £106 million
+divided by 9,449 reports is about £11,219, rounding to the published £11,222
+average; the single £2,664,783 loss is about 237 times the average and roughly
+2.5% of the year's total. A genuine person will video-call, meet in person and
+never ask for money. If someone you have never met asks you to send money,
+gift cards or crypto, treat it as a scam until proven otherwise.
+
+### 5. Investment and Crypto Scams: £126.3m in Six Months
+https://savemoneytricks.co.uk/scam/investment-crypto-scam-uk/
+Investment scams caused £126.3 million of losses in the first half of 2026 —
+up 29% on the same period in 2025 — and made up 40% of all APP fraud losses,
+the largest category and the fastest rising (UK Finance Half Year Fraud Report
+2026, 25 November 2026). Cases rose 21% in the same period. Total APP fraud
+was £316 million in the first half of 2026, up 22%, with 138,345 cases. The
+scam starts with an advert, often a deepfake celebrity video promising easy
+returns; a small deposit is shown "growing" on a fake dashboard, then
+withdrawal requires a "tax or fee" that never ends. The other common version is
+"pig butchering": a romance built over weeks on WhatsApp or a dating app that
+turns into an investment pitch. Worked example: deposit £250, dashboard shows
+£400, add £2,000, dashboard shows £5,800, try to withdraw £1,000, pay a £500
+"withdrawal tax", then asked for £1,000 more — £3,750 sent, nothing received.
+Real investing is slow and never guaranteed; real firms are on the FCA
+Register.
+
+### 6. Fake Energy and Bank Texts: The Safe-Account Scam Cost £31.1m
+https://savemoneytricks.co.uk/scam/fake-energy-bank-text-scam-uk/
+Two texts do the most damage: a fake energy refund, and a fake bank warning
+telling you to move money to a "safe account". Mobile impersonation rose 85%
+in 2026, with more than 15,000 cases — about 58 a day — and losses over £32
+million (Home Office / Cifas, 25 November 2026). Over 1 billion scam calls and
+texts were blocked last year. Police and bank impersonation cost £31.1 million
+in the first half of 2026 — 10% of all APP fraud losses — and 82% was returned
+(£25.5 million back, £5.6 million, or 18%, never recovered). The average
+victim lost £3,516 at Lloyds and £6,000 at Santander (Guardian Money,
+30 August 2026); Santander customers alone lost over £3 million. Worked
+example: of the 82% who get money back, a £3,516 Lloyds victim recovers about
+£2,883 and still loses about £633; the 18% who do not recover lose the full
+£3,516. A real supplier never asks for bank details through a text link; a
+real bank never asks you to move your money, never asks for your full password
+or PIN, and never rushes you with threats.
+
+### 7. WhatsApp and Parcel Scams: The M&S Hamper and the Missed Delivery
+https://savemoneytricks.co.uk/scam/whatsapp-parcel-delivery-scam-uk/
+Missed-parcel texts are the UK's number one festive scam: 4 in 10 mobile users
+received a suspicious message (Ofcom, 26 November 2026). £18.3 million was
+lost to online shopping fraud between 1 November 2025 and 31 January 2026,
+with more than 14,000 reports to Report Fraud — an average of £1,278 per
+victim (Report Fraud / City of London Police, 23 November 2026). The "Hi Mum"
+scam: Action Fraud recorded 1,235 reports and £1.5 million lost between
+February and June 2022. UK Finance recorded 95,830 purchase scam cases in the
+first half of 2026. Worked example: a £120 order, a text demanding a £1.99
+"redelivery fee", card details entered, then £1,278 missing — the average
+festive-season shopping fraud loss. A genuine courier will sometimes text, but
+never asks for card details or a payment through a link. A free hamper
+forwarded by a friend is not real.
+
+### 8. Fake Business Grants: The Advance Fee for Money That Doesn't Exist
+https://savemoneytricks.co.uk/scam/fake-business-grant-scam-uk/
+A real government grant never asks you to pay a fee to receive it. UK
+consumers lost an estimated £9.4 billion to scams in 12 months (GASA / Cifas,
+State of Scams in the UK, 24 August 2026), and advance-fee fraud is the
+fastest-growing slice: 16,481 cases in the first half of 2026, up 118% on the
+year before, with £34 million lost (UK Finance, 25 November 2026). The message
+claims you were selected for a grant or low-interest loan, with cloned GOV.UK
+branding and a fake reference number, then asks for a "processing fee", a
+"release fee" or a "tax payment", usually a few hundred pounds by bank
+transfer. Worked example: £34 million across 16,481 cases is about £2,063 per
+case on average; a £250 "processing fee" for a £5,000 grant is a total loss,
+and a second £250 "tax payment" is another £250 lost. A real grant is found
+through GOV.UK's business finance finder, applied for free, competitive, and
+takes weeks or months — never instant approval by WhatsApp.
+
+### 9. Fake Care-Home Jobs: 470+ Licences Suspended, 40,000 Workers Displaced
+https://savemoneytricks.co.uk/scam/fake-care-home-job-scam-uk/
+One man ("Ali") paid £22,000, borrowed from relatives, for a care-home job
+that did not exist (The Guardian, November 2026). A Times investigation found
+agents charging £13,000 to £20,000, sometimes with "training and uniforms" on
+top. Medrecruiter Ltd was wound up on 23 July 2026 after taking more than
+£19,000 from 23 workers — up to £1,199 each — and filing zero visa
+applications. Since 2022, 470+ care providers have had sponsor licences
+suspended, displacing around 40,000 workers (Home Office, via
+EarningMoneyOnline, December 2026). Sponsorship-scam reports: 3 in 2021,
+341 in 2024, 531 in the first 10 months of 2025. The care route closed to new
+overseas applicants on 22 July 2025 — anyone selling a new overseas care visa
+today is selling something that no longer exists. A real employer pays you;
+you never pay them. Check the sponsor on the Home Office register.
+
+### 10. The £22,000 Care Job That Didn't Exist
+https://savemoneytricks.co.uk/scam/fake-care-job-sponsorship-scam-uk/
+"Ali" paid £22,000 in total, borrowed from relatives, for a UK care-home job
+that did not exist (The Guardian, November 2026). The Times investigation
+reported by HR Review found more than 250 fake sponsorship examples, with
+agents charging £13,000–£20,000. Ali paid £2,000 more than the top of that
+range. Sponsorship-scam reports reached 531 in the first ten months of 2025 —
+about 53 a month — up from 341 in all of 2024 and just 3 in 2021. The
+Medrecruiter case again: more than £19,000 from 23 workers, zero applications.
+The care-worker route for new overseas applicants closed in July 2025, so any
+agent selling a care-home CoS today is scamming you. The check costs nothing:
+confirm the employer on the Home Office sponsor register, speak to the care
+home yourself, and never pay for sponsorship.
+
+### 11. Fake CSCS Card Scam: £160 for a Card Worth £36
+https://savemoneytricks.co.uk/scam/fake-cscs-card-scam-uk/
+A fake CSCS card sold on Telegram costs £160 — more than four times the £36
+price of a genuine card. CSCS warned on 16 November 2026: a card without a
+qualification or a test is a scam. Sellers advertise a "guaranteed" or
+"fast-track" card with no qualification and no health and safety test; you pay
+by bank transfer and either nothing arrives or a card arrives that is not in
+the CSCS system. Worked example: £160 is £124 more than the genuine £36, for
+something that will not get you onto a site. A genuine card costs £36 and
+requires the right qualification and the CITB Health, Safety and Environment
+test. There is no fast-track and no legitimate seller on Telegram.
+
+### 12. Fake Driving Jobs: Pay for the Job, Get Nothing
+https://savemoneytricks.co.uk/scam/fake-driving-job-scam-uk/
+A "driving job" that asks you to pay before you start is an advance-fee scam.
+In the first half of 2026, advance-fee scams cost UK victims £34 million
+across 16,481 cases, up 73% year on year (UK Finance). The advert says
+"Drivers wanted — start tomorrow, no experience needed", then demands a
+registration fee, uniform deposit, DBS check or "training" payment by bank
+transfer; the recruiter then stops replying. Worked example: £34 million
+divided by 16,481 cases is about £2,063 per victim on average — more than
+seventeen times a "£120 registration fee". A bank transfer to a scammer is
+rarely recovered in full; the APP reimbursement scheme caps claims at
+£85,000. Genuine UK employers and recruitment agencies do not charge
+jobseekers — charging a worker for finding them a job is banned in the UK.
+Some employers deduct a DBS check from the first pay, which is legal; the
+difference is timing and proof — a real employer gives a contract, a start
+date and a workplace you can visit before asking for money.
+
+### 13. Fake Driving Licence Scams: The Card That Isn't Real
+https://savemoneytricks.co.uk/scam/fake-driving-licence-scam-uk/
+A UK driving licence can only come from the DVLA after you pass the tests. Any
+seller offering a "full licence, no test" is selling a worthless card — or
+nothing at all. Sellers operate on Instagram, Facebook, TikTok and WhatsApp;
+you pay by bank transfer or crypto and either nothing arrives, a plastic card
+arrives that is not in DVLA records, or your details are used to clone a real
+licence. "Guaranteed pass" courses and "inside contacts" at test centres are
+the same scam: the DVLA does not sell passes. Context: paying upfront for
+something that never arrives cost UK victims £34 million in the first half of
+2026 across 16,481 cases (UK Finance, 25 November 2026). The average UK car
+insurance policy cost £562 in 2026 (ABI Q3 figures, via EarningMoneyOnline);
+an insurer will not pay a claim from a driver with no valid licence, so one
+crash can mean the full repair bill plus a fine and penalty points. The only
+route is lessons, theory test, practical test, DVLA.
+
+### 14. Fake Landlord, Stolen Deposit: How Rental Scams Work
+https://savemoneytricks.co.uk/scam/fake-landlord-deposit-scam-uk/
+A fake landlord copies a real listing, takes the deposit before you have seen
+the flat, and disappears. UK Finance reported advance-fee scam cases rose 118%
+in the first half of 2026, to 16,481 cases, with losses up 73% to £34 million
+(Half Year Fraud Report, 25 November 2026). The listing is reposted slightly
+cheaper; the "landlord" cannot show the flat (abroad, tenant still there),
+sends an official-looking tenancy agreement, and asks for the deposit — often
+a full month's rent — by bank transfer to "secure" it before someone else
+takes it. Students and people searching from abroad before they arrive are the
+usual targets. In England, most upfront letting fees are banned and a deposit
+must be protected. Never pay a deposit for a property you have not seen.
+
+### 15. Facebook Marketplace Rental Scams: AI Listings, Real Losses
+https://savemoneytricks.co.uk/scam/facebook-marketplace-rental-scam/
+Scammers post flats that do not exist, with photos made by AI. Ofcom found
+4 in 10 mobile users got a suspicious message and 32% a suspicious call
+(26 November 2026). The listing is a bright, modern flat just below the price
+of similar homes; photos may be stolen from a genuine listing or AI-generated
+— new in rental scams in 2026 (Eduviai, 2026). AI images look flawless, which
+is the problem: a real flat has scuffs and clutter. The "landlord" is abroad
+or the flat is managed by a friend, so no viewing is possible; another person
+is about to take it, so a deposit over Messenger or by bank transfer will
+secure it. A tenancy agreement and ID may follow — neither proves anything.
+Worked example: a room at £600 a month, "landlord" asks for the £600 deposit
+plus the first month's £600 in advance — £1,200 — by bank transfer before you
+arrive in the UK. If it is a scam, the whole £1,200 is gone.
+
+### 16. Fake Marriage Profiles: How Biodata Scams Target Families
+https://savemoneytricks.co.uk/scam/fake-marriage-profile-scam/
+There is no official UK total for fake marriage profiles — no Action Fraud
+figure exists for biodata scams, and the page says so rather than inventing
+one. The closest official category is romance fraud: £106 million in 2024/25
+across 9,449 reports, an average of £11,222 per victim (Action Fraud /
+National Fraud Intelligence Bureau, via Smooch, 20 October 2026). The pattern:
+a perfect-looking profile (a doctor in London, an engineer in Manchester),
+stolen photos, then a money ask before any meeting — a registration fee, a
+"verification charge", a fee to share the phone number, or a deposit to
+"reserve" the match. A second version copies a real family's biodata to run
+the fee scam on others or to harass the person whose photo was stolen. Worked
+example: a "registration fee" of £150, a "verification charge" of £350, then a
+"family introduction fee" of £1,500 totals £2,000 — almost exactly the national
+advance-fee average of £2,063 per case. Never pay to meet someone; insist on a
+video call with the family involved before money or personal details change
+hands.
+
+### 17. Fake SEO Agencies: Guaranteed Rankings, Real Losses
+https://savemoneytricks.co.uk/scam/fake-seo-agency-scam-uk/
+If an SEO agency promises the number-one spot on Google, that promise is the
+scam: Google does not sell rankings and no agency controls the algorithm.
+Advance-fee fraud: 16,481 cases in the first half of 2026, up 118% on the year
+before, with £34 million lost (UK Finance Half Year Fraud Report,
+25 November 2026). The pitch is "guaranteed #1 on Google in 30 days" or "page
+one in a week", a price far below the market, or a big discount for paying a
+year upfront. Then either a generic PDF report each month with no real work, or
+silence. Worked example: Jagat GEO, a real UK visibility service, lists plans
+from £295 a month with a 5-day free trial (site checked live, 9 December
+2026). Twelve months at £295 is £3,540; an agency that takes that year upfront
+and disappears after the first month costs 11 months of fees — 11 × £295 =
+£3,245 lost. Paying monthly caps the loss at one month. A real agency talks
+about months of work, shows past results and lets you pay monthly.
+
+### 18. Fake Training Certificates: Pay for the Course, No Certificate
+https://savemoneytricks.co.uk/scam/fake-training-certificate-scam-uk/
+You pay for a course and the certificate never arrives — or the "guaranteed
+pass" is worth nothing to any employer. The advert offers a care certificate,
+CSCS card, food hygiene certificate or security licence, cheap and fast,
+"guaranteed pass, no exam". No specific 2026 scam figures for fake care
+certificates were found, so the page quotes none. What is verified is the
+pattern around it: the Insolvency Service wound up Medrecruiter Ltd on
+23 July 2026 — it took more than £19,000 from 23 workers, filed zero visa
+applications, and charged them for "training and uniforms" as well. UK Finance
+reported 16,481 advance-fee fraud cases in H1 2026, up 118% year on year,
+losses up 73% to £34 million (25 November 2026). Worked example: a worker
+paying £800 for a job and training package would get no certificate that
+mattered and no application filed — £800 gone. A genuine course tells you the
+price, the syllabus, the awarding body and the refund terms before you pay.
+
+### 19. Fake Tutor Profiles: The Deposit That Disappears
+https://savemoneytricks.co.uk/scam/fake-tutor-profile-deposit-scam-uk/
+A cloned tutor profile looks real — stolen photo, copied reviews, tempting
+rates. You pay a deposit to "hold" the tutor, and the profile vanishes.
+Advance-fee fraud: in the first half of 2026, UK Finance recorded 16,481
+cases, up 118% on the year before, with losses of £34 million (Half Year Fraud
+Report 2026, 25 November 2026). No verified figure exists for the size of a
+typical fake-tutor deposit, so the page uses the verified advance-fee maths
+instead: £34 million divided by 16,481 cases is about £2,063 per case on
+average. A deposit that looks modest — say £50 to hold a tutor — is still a
+total loss if the tutor does not exist. A genuine tutor may reasonably ask for
+a deposit after a trial lesson, once you have met them, with a written booking
+and a proper invoice. The red flag is the order of events: money before
+contact, by bank transfer, from a profile you cannot verify.
+
+### 20. Tuition Media Advance-Fee Scam: Pay First, Tutor Never Comes
+https://savemoneytricks.co.uk/scam/tuition-media-advance-fee-scam/
+A fake tuition agency asks for an advance "media fee" — often about half a
+month's salary — before the tutor starts. Then the tutor never comes and the
+money is gone. Advance-fee scam cases rose 118% in the first half of 2026, to
+16,481 cases, with losses of £34 million (UK Finance Half Year Fraud Report
+2026, 25 November 2026). The pattern is live in Bangladeshi and South Asian
+communities: tuition offers in Facebook groups or short video reels, then a
+demand for an advance fee before the match. Worked example: a reel that asks
+for ৳10,000 in advance (Instagram, 6 December 2026) — the parent pays, no
+tutor arrives, the loss is the full ৳10,000, 100% of what was paid, with no
+contract to enforce. UK scale for comparison: the average advance-fee case
+cost about £2,063. Genuine tuition media charge a fee after the tutor is
+placed and the first salary is agreed, with a written agreement. There is no
+official UK loss total for tutor scams.
+
+### 21. Used-Car Scams: Hidden Finance, Write-Offs and Clocked Mileage
+https://savemoneytricks.co.uk/scam/used-car-scam-uk/
+A used car can look perfect and still cost thousands: unpaid finance the
+lender can collect by repossessing the car, a write-off past, or a wound-back
+clock. A history check costs less than a tank of fuel. The finance trap: the
+seller takes out finance, sells while the loan is outstanding, and months
+later the finance company repossesses the car — the loan was secured on the
+vehicle, not the seller. A written-off car can be repaired and sold on, but it
+must be sold honestly. The fix: start with the free GOV.UK checks — the MOT
+history service shows every recorded mileage and advisory — then run a full
+history check covering finance, write-offs, theft and mileage. Worked example:
+a 2019 hatchback at £6,000 (about £800 below similar cars), £500 deposit plus
+£5,500 balance, no history check; three months later the finance company
+repossesses it because the seller still owed £2,500 — the buyer loses the full
+£6,000 and the car. The same purchase with checks: a free GOV.UK MOT history
+check takes two minutes, and a full history check costs £9.99 for one car with
+no subscription (MotorQuote, verified live 9 December 2026). Not every cheap
+used car is a scam — a Category N repaired car can be a fair buy at the right
+price.
+
+### 22. Care-Home Top-Up Fees: What You Do and Don't Have to Pay
+https://savemoneytricks.co.uk/scam/care-home-top-up-fees-scam/
+A care home can ask you to pay extra — but only under strict rules: a top-up
+is legal only if the local authority agrees and a third party promises in
+writing to pay it (Care Act 2014). The overcharging happens in a contract, at
+a stressful moment, not through a fake link. Problems start when those
+conditions are skipped: the home presents the top-up as compulsory, charges
+the resident from their own savings or pension (not how top-ups work), or
+agrees it verbally and then raises it without warning. Second trap: NHS
+Continuing Healthcare. If the person's main need is a health need, the NHS may
+fund the whole placement; assessment is free — ask for it before agreeing to
+any top-up. To judge a fee, know what care costs: Care Staff Sync's guide to
+working out a domiciliary care hourly rate builds the cost step by step and
+lands on £28.64 per contact hour (26 November 2026). That is home care, not a
+care home, but the principle holds: a real fee has a breakdown.
+EarningMoneyOnline's guide to homecare hourly rates shows what councils
+actually pay in 2026 to 2027.
+
+## Money-saving guide summaries
+
+Every money-saving guide has the same shape: a short version (the answer up
+front), the figures with their sources, a worked example with real maths, a
+verdict, and sources. All figures are as stated on the page, checked
+9–10 December 2026.
+
+### 23. Best Easy-Access Savings Rates UK, December 2026
+https://savemoneytricks.co.uk/savings/best-savings-rates-uk-december-2026/
+Bank Rate is 4.00%, raised from 3.75% on 5 November 2026; the next decision is
+17 December 2026 (Bank of England). The top easy-access rates in December 2026
+are 4.75%–5.25% AER, but almost all include a temporary bonus; without the
+bonus the same accounts pay 2.50%–3.82% (Moneyfacts, 9 December 2026). The
+average instant-access account paid 2.08% in October 2026, below inflation of
+3.6%. £10,000 earns about £475 a year at 4.75% but only about £208 at the
+2.08% average — a £267 gap. FSCS protection is £120,000 per person, per
+authorised firm (from 1 December 2025).
+
+### 24. Cash ISA Rates UK, December 2026: Is a Cash ISA Worth It?
+https://savemoneytricks.co.uk/savings/cash-isa-rates-uk-december-2026/
+In 2026/27 you can put up to £20,000 into ISAs, all of it into a cash ISA
+(GOV.UK). The planned cut to a £12,000 cash ISA allowance from April 2027 was
+scrapped in the 2026 Autumn Budget. Best easy-access cash ISA: 4.95% AER
+(Trading 212, including a 1.10% bonus for 12 months); best fixed cash ISAs up
+to 5.30% AER for one, two and five years (Moneyfacts, 9 December 2026).
+Interest in a cash ISA is never taxed; outside an ISA, basic-rate taxpayers
+can earn £1,000 of interest tax-free a year and higher-rate taxpayers £500.
+
+### 25. Energy Price Cap January 2027: Fix or Stay on the Standard Variable Tariff?
+https://savemoneytricks.co.uk/energy/energy-price-cap-january-2027-fix-or-stay/
+Ofgem announced on 25 November 2026 that the price cap for 1 January to
+31 March 2027 is £2,166 a year for a typical dual-fuel household paying by
+Direct Debit — up £443, or 26%, from £1,723. Electricity rises from 26.32p to
+32.69p per kWh, gas from 7.97p to 10.96p per kWh. The cheapest fixed tariffs
+cost roughly £1,798–£1,891 a year for typical use (snapshots 6–8 December
+2026) — about £275–£368 a year below the January cap, but £75–£168 above the
+cap in force until 31 December.
+
+### 26. 0% Balance Transfer Cards UK: Clear Card Debt Cheaper
+https://savemoneytricks.co.uk/credit-cards/best-0-percent-balance-transfer-cards-uk/
+The average UK credit card charges 25.09% interest (Bank of England, November
+2026). A 0% balance transfer card charges no interest for a set period — up to
+38 months on the longest deal in December 2026 (TSB Platinum, 3.49% fee).
+HSBC, NatWest and MBNA offer up to 36 months; Tesco Bank offers 35 months.
+Transfer fees are typically around 3% of the balance moved (MoneyHelper) —
+about £70 on a £2,000 balance at 3.49%.
+
+### 27. Best Current Account Switch Bonuses in the UK: Up to £300 in December 2026
+https://savemoneytricks.co.uk/banking/best-current-account-switch-bonuses-uk/
+Banks pay £175–£300 to switch in December 2026. Barclays pays up to £300
+(£150 for the switch, £30 a month for five months with a £2,000 monthly
+pay-in and 10 card payments). Lloyds pays £200 (Club Lloyds, three direct
+debits, offer runs to 8 January 2027, £5 monthly fee unless £2,000 paid in).
+NatWest and RBS each pay £200 with no monthly fee and no direct debits
+needed (£1,250 pay-in, app log-in within 60 days). Nationwide pays £175 plus
+5% interest on up to £1,500 for 12 months. HSBC's £220 offer ended
+10 December 2026 and first direct's £175 ends 11 December 2026. Switching is
+free under the Current Account Switch Service and takes seven working days;
+99.3% of switches finished within that time in April–June 2026 (Pay.UK).
+
+### 28. Christmas Dinner Cost UK 2026: £33.58 for Four — and How to Cut the Bill
+https://savemoneytricks.co.uk/christmas/christmas-dinner-cost-uk-2026/
+A traditional Christmas dinner for four costs £33.58 in 2026, up 3.3%
+(£1.09) on 2025 (Worldpanel by Numerator, prices taken 29 November 2026,
+published 8 December 2026). The same ten items cost £21.70 at Aldi and £42.90
+at Waitrose — a £21.20 gap. Frozen turkey is the biggest riser, up 7% to
+£14.34 for a 1.7kg bird; stuffing mix is 9.4% cheaper and cranberry sauce
+8.3% cheaper than a year ago. Food inflation was 0.9% (ONS, October 2026).
+
+### 29. Council Tax 2027–28: How Much More Will You Pay — and Is Your Band Right?
+https://savemoneytricks.co.uk/council-tax/council-tax-2027-28-how-much-more/
+The government intends to keep the 2027–28 referendum limit at 5% for most
+councils in England: a 3% core rise plus a 2% adult social care precept
+(MHCLG policy statement, 26 November 2026). It is not yet final. The average
+Band D bill in England is £2,392 a year in 2026–27 (MHCLG, 25 March 2026); a
+full 5% rise on that average adds about £120 a year, to about £2,512. Living
+alone earns a 25% single-person discount — about £598 a year on the average
+Band D bill.
+
+### 30. Winter Fuel Payment and Cold Weather Payment 2026–27: Who Gets What
+https://savemoneytricks.co.uk/benefits/winter-fuel-payment-cold-weather-payment-uk-2026/
+Winter Fuel Payment for winter 2026–27 is £100–£300, depending on age and
+household; most people get it automatically in November or December 2026
+(GOV.UK). You qualify if born on or before 27 June 1960 and usually living in
+England, Wales or Northern Ireland; the qualifying week was 21–27 September
+2026. If total income is over £35,000 a year, HMRC recovers the whole payment
+through the tax system. Cold Weather Payment is £25 for each 7-day period at
+or below 0°C in your area. Scotland has different arrangements.
+
+### 31. Selling on Vinted UK: How Much Can You Actually Make?
+https://savemoneytricks.co.uk/side-hustles/selling-on-vinted-uk-how-much-can-you-make/
+Vinted is the UK's biggest second-hand clothing marketplace, with more than
+16 million UK users. Selling costs private sellers £0 — the buyer pays the
+Vinted fee (usually 3%–8% of the price plus £0.30–£0.80) and postage (Vinted
+UK price list, updated 8 October 2026). There is no official average for what
+sellers earn; a casual wardrobe clear-out is worth £50–£200 as a one-off
+(MoneySavingAdvice, 6 November 2026). Clearing out your own old clothes is
+not taxable; buying to resell for profit falls under the £1,000 trading
+allowance per tax year (GOV.UK).
+
+### 32. Supermarket Loyalty Schemes UK: What Clubcard, Nectar and the Rest Really Save You
+https://savemoneytricks.co.uk/groceries/supermarket-loyalty-schemes-save-money-uk/
+Every big UK supermarket except Aldi runs a loyalty scheme. A Tesco Clubcard
+point is worth 1p and a Nectar point 0.5p, both earning 1 point per £1 spent.
+In Which?'s November 2026 basket of 83 items, Clubcard Prices saved £4.78 at
+Tesco and Nectar Prices saved £9 at Sainsbury's (Which?, 3 December 2026).
+The same 83 items cost £151.14 at Aldi and £177.29 at Tesco with a Clubcard —
+£26.15 less at Aldi, even after the loyalty discount. The CMA found 92% of
+loyalty prices are genuine savings — but a loyalty price is not the same as
+the cheapest price.
+
+## Cross-cutting numbers (for quick reference)
+
+- Total UK scam losses: estimated £9.4 billion in 12 months (GASA/Cifas,
+  24 August 2026).
+- Advance-fee fraud H1 2026: 16,481 cases, up 118%; £34 million lost, up 73%;
+  about £2,063 per case (UK Finance, 25 November 2026).
+- APP fraud H1 2026: £316 million total, up 22%; 138,345 cases (UK Finance,
+  25 November 2026). Reimbursement cap £85,000 per claim; 5-business-day
+  decision (PSR rules since 7 October 2024).
+- Report fraud: 159 (bank), 7726 (suspicious texts), reportfraud.police.uk or
+  0300 123 2040.
