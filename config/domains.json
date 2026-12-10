@@ -521,19 +521,23 @@
       "services": [
         {
           "title": "Cut your energy bill",
+          "href": "/energy/energy-price-cap-january-2027-fix-or-stay/",
           "body": "Simple switches and habits that lower what you pay each month."
         },
         {
           "title": "Supermarket savings",
+          "href": "/groceries/supermarket-loyalty-schemes-save-money-uk/",
           "body": "Shop smarter and spend less on the weekly shop."
         },
         {
-          "title": "Best UK deals & voucher codes",
-          "body": "Current discounts and codes actually worth using."
+          "title": "Money-saving guides",
+          "href": "/guides/",
+          "body": "Practical, dated guides to cutting bills, saving on groceries and making your money go further."
         },
         {
-          "title": "Best UK cashback",
-          "body": "Get money back on spending you are doing anyway."
+          "title": "Earn extra from what you own",
+          "href": "/side-hustles/selling-on-vinted-uk-how-much-can-you-make/",
+          "body": "How much you can really make selling on Vinted — what sells, and what HMRC expects."
         },
         {
           "title": "Scam protection guides",
