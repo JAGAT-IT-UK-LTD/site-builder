@@ -26,6 +26,12 @@ jobs:
       - name: Build all domains
         run: node build-all.mjs
 
+      # robots.txt must name a real sitemap on the site's own host (audit 15 Dec 2026: REPLACE_DOMAIN was live).
+      - name: Check robots and sitemaps per domain
+        run: |
+          node scripts/check-sitemaps.mjs site/dist
+          node scripts/check-sitemaps.mjs preview
+
       - name: Check Caddyfile is up to date
         run: |
           node scripts/gen-caddy.mjs
