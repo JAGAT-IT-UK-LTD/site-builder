@@ -2,7 +2,7 @@
 
 ## কী
 এক repo থেকে কয়েকটা ছোট static site। এখানে তিনটা live site এর আসল file আছে `preview/<domain>/` এ:
-earningfreemoney.co.uk, manvanwithequipment.co.uk, aimovieseller.co.uk। প্রতিটায় ৪টা পাতা (home, contact, privacy, terms), 404, robots.txt, sitemap। কোনো login, form বা payment নেই।
+earningfreemoney.co.uk (home, guides hub, ৩টা guide, contact, privacy, terms), aimovieseller.co.uk (home, /brief/ form যা n8n webhook এ যায়, /brief/thanks/, contact, privacy, terms), manvanwithequipment.co.uk (home, contact, privacy, terms)। প্রতিটায় 404, robots.txt, sitemap। কোনো login বা payment নেই। পাতার তালিকা `docs/PAGES.md` আর `docs/PAGES-<domain>.md`।
 
 `site/` এর Astro template এখন savemoneytricks.co.uk এর জন্য। এই তিনটা site Astro দিয়ে আবার build করবে না: main এর template সব domain এ savemoneytricks এর ৪৫টা guide আর তার llms.txt ঢুকিয়ে দেয়। এই তিনটার আসল উৎস `preview/<domain>/`।
 
@@ -33,10 +33,10 @@ earningfreemoney.co.uk, manvanwithequipment.co.uk, aimovieseller.co.uk। প্
 
 ## হয়েছে
 1. ১৫ ডিসেম্বর ২০২৬, PR #35: robots.txt এ আসল domain, /sitemap.xml, CI check।
-2. ১৭ ডিসেম্বর ২০২৬: তিনটা site uk-vps থেকে Cloudflare Pages এ। `preview/<domain>/` এখন box এর live file এর হুবহু copy (privacy, terms, ga-consent.js সহ), সাথে নতুন 404.html, sitemap-0 এ privacy আর terms। pages.dev এ ৪টা পাতা box এর file এর সাথে byte by byte মিলেছে। Live এ apex আর www দুটোতেই সব path 200, /sitemap.xml 200, robots.txt এ আসল Sitemap লাইন, অজানা path এ আমাদের 404। Box এর ৩টা container থামানো, restart=no।
+2. ১৭ ডিসেম্বর ২০২৬ (PR #39): তিনটা site uk-vps থেকে Cloudflare Pages এ। প্রথমে box এর live file হুবহু Pages এ তুলে DNS বদলানো হয়, pages.dev এ পাতা box এর file এর সাথে byte by byte মিলেছে। তারপর একই দিনে PR #38 এর নতুন content (earningfreemoney, aimovieseller) Pages এ preview হয়ে production এ, প্রতিটা file live এ apex আর www দুটোতেই 200। manvanwithequipment এ box এর file (privacy, terms, ga-consent.js) repo তে আনা হয়েছে। তিনটাতেই নিজের 404.html, /sitemap.xml 200, robots.txt এ আসল Sitemap লাইন। Box এর ৩টা container থামানো, restart=no।
 
 ## অপ্রমাণিত, পরের কাজ
 1. Deploy secret (`CLOUDFLARE_API_TOKEN`, Pages Edit) বসানো, তারপর একবার workflow চালিয়ে দেখা।
-2. Privacy পাতায় লেখা "no cookies, no analytics", অথচ প্রতিটা পাতায় `ga-consent.js` GA4 banner দেখায়। Privacy লেখা আর banner মেলাতে হবে (content এর কাজ)।
-3. earningfreemoney home এ `#about` link আছে, কিন্তু পাতায় `id="about"` নেই, click করলে কোথাও যায় না (content এর কাজ)।
+2. manvanwithequipment এর privacy পাতায় লেখা "no cookies, no analytics", অথচ প্রতিটা পাতায় `ga-consent.js` GA4 banner দেখায়। Privacy লেখা আর banner মেলাতে হবে (content এর কাজ)।
+3. aimovieseller এর /brief/ form n8n এ যায়; এই move এর সময় form পাঠিয়ে দেখা হয়নি।
 4. ২৪ ডিসেম্বরের পরে box এর পুরনো container আর folder সরানো (R এর হ্যাঁ সহ, মোছা বলে)।
