@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Send a brief | AI Movie Seller</title>
+<meta name="description" content="Send a short brief for a custom AI video. We reply by email with a plan and a price. No payment on this site.">
+<link rel="canonical" href="https://aimovieseller.co.uk/brief/">
+<meta name="theme-color" content="#111216">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AI Movie Seller">
+<meta property="og:title" content="Send a brief | AI Movie Seller">
+<meta property="og:description" content="Send a short brief for a custom AI video. We reply by email with a plan and a price. No payment on this site.">
+<meta property="og:url" content="https://aimovieseller.co.uk/brief/">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css">
+
+<script src="/ga-consent.js" defer></script>
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="/"><span class="mark" aria-hidden="true"><i></i></span><span>AI Movie <b>Seller</b></span></a>
+    <nav aria-label="Main"><a href="/#how">How it works</a><a href="/brief/" aria-current="page">Send a brief</a></nav>
+  </div>
+</header>
+<main id="main">
+<section class="doc wrap narrow">
+<p class="kicker">Send a brief</p>
+<h1>Tell us about your video</h1>
+<p class="lede">A few lines are enough. We reply by email with a plan and a price. Nothing is charged here.</p>
+<div id="failed" class="alert" hidden><p style="margin:0">Your brief did not go through. Please check your name, email and brief, then try again, or email <a href="mailto:support@aimovieseller.co.uk">support@aimovieseller.co.uk</a>.</p></div>
+<form class="brief-form" action="https://n8n.srv1569293.hstgr.cloud/webhook/aimovieseller-brief" method="post">
+  <div class="row2">
+    <label>Your name<input name="name" autocomplete="name" required maxlength="200"></label>
+    <label>Email<input name="email" type="email" autocomplete="email" required maxlength="200"></label>
+  </div>
+  <label>Business or channel name <small>(optional)</small><input name="company" autocomplete="organization" maxlength="200"></label>
+  <div class="row2">
+    <label>Type of video<select name="video_type"><option value="">Choose one</option><option>Product clip</option><option>Social short</option><option>Explainer</option><option>Ad cut downs</option><option>Something else</option></select></label>
+    <label>Where it will be posted<select name="platform"><option value="">Choose one</option><option>TikTok</option><option>Instagram Reels</option><option>YouTube Shorts</option><option>YouTube</option><option>Website</option><option>Several places</option><option>Not sure yet</option></select></label>
+  </div>
+  <div class="row2">
+    <label>Length<select name="length"><option value="">Choose one</option><option>Up to 15 seconds</option><option>15 to 30 seconds</option><option>30 to 60 seconds</option><option>Over a minute</option><option>Not sure</option></select></label>
+    <label>Needed by <small>(optional)</small><input name="deadline" maxlength="80" placeholder="For example, end of January"></label>
+  </div>
+  <label>Your brief<textarea name="message" required maxlength="4000" placeholder="What is the video for, who should watch it, and what must it show or say? Links to videos you like help."></textarea></label>
+  <div class="hp" aria-hidden="true"><label>Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
+  <input type="hidden" name="t0" value="">
+  <p class="fine">We use your details only to reply about this video. See our <a href="/privacy/">privacy notice</a>.</p>
+  <p><button class="btn" type="submit">Send my brief</button></p>
+</form>
+</section>
+<script>
+(function(){var f=document.querySelector('.brief-form');if(f&&f.t0)f.t0.value=String(Date.now());
+if(/[?&]failed=1/.test(location.search)){var a=document.getElementById('failed');if(a)a.hidden=false;}})();
+</script>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <nav class="foot" aria-label="Footer"><a href="/">Home</a><a href="/brief/">Send a brief</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><button type="button" class="linkish" data-cookie-reset>Cookie choices</button></nav>
+    <p class="legal">AI Movie Seller is a trading name of JAGAT IT UK LTD, registered in England and Wales, company number 17474995.</p>
+    <p class="legal">Photos: <a href="https://stocksnap.io/license" rel="noopener">StockSnap.io, CC0 licence</a>.</p>
+  </div>
+</footer>
+</body>
+</html>

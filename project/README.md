@@ -68,6 +68,8 @@ Last push 2026-07-27. Description: TBC
 
 2026-12-15 — robots.txt and sitemaps (audit): aimovieseller, earningfreemoney, manvanwithequipment served `Sitemap: https://REPLACE_DOMAIN/sitemap-index.xml`; adminruhulamin had no Sitemap line and /sitemap.xml 404. preview/<domain>/robots.txt now names https://<domain>/sitemap.xml and each folder has sitemap.xml (copy of its sitemap-index.xml). New scripts/check-sitemaps.mjs runs in CI on site/dist and preview/. NOT live until the four files per domain are copied to the uk-vps nginx webroots. Do not rebuild these four from the Astro template: main builds 45 savemoneytricks guides and its llms.txt into every domain. PR #35.
 
+2026-12-17, agent site-builder subagent (Claude Opus 5.5): earningfreemoney.co.uk rebuilt (3 dated guides: bank switch, cashback, surveys; privacy, terms, contact; GA only after consent) and aimovieseller.co.uk made honest (custom AI video to a brief, /brief/ form to n8n workflow hxyrKxZQwqy5lGyB, thanks page). Docs in docs/PAGES-earningfreemoney.co.uk.md and docs/PAGES-aimovieseller.co.uk.md. Merged to main; live only after the files reach the server or the Cloudflare Pages move.
+
 ## Competitors
 TBC
 
