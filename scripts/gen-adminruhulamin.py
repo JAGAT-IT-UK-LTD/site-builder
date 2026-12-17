@@ -33,7 +33,7 @@ def head(title: str, desc: str, path: str, extra: str = "") -> str:
 <html lang="en-GB" class="no-js"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{title}</title><meta name="description" content="{desc}">
 <link rel="canonical" href="{url}">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" href="/favicon.svg?v={V}" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v={V}">
 <meta name="author" content="Ruhul Amin">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Ruhul Amin"><meta property="og:locale" content="en_GB">
 <meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:url" content="{url}">
@@ -46,7 +46,7 @@ def head(title: str, desc: str, path: str, extra: str = "") -> str:
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="bar"><div class="frame">
-<a class="word" href="{P}/"><img src="/favicon.svg" alt="" width="32" height="32">Ruhul Amin</a>
+<a class="word" href="{P}/"><img src="/favicon.svg?v={V}" alt="" width="32" height="32">Ruhul Amin</a>
 <nav aria-label="Main">{''.join(f'<a href="{h}"' + (' aria-current="page"' if h.rstrip("/").endswith(path.rstrip("/")) and path not in ("/", "") else '') + f'>{n}</a>' for n, h in NAV)}</nav>
 <a class="btn" href="{mailto('Free preview for my business')}">Free preview</a>
 </div></header>
