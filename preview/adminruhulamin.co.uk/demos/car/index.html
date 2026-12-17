@@ -1,0 +1,609 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aurelia GT Concept, 3D Demo, Jagat Motors</title>
+<meta name="description" content="A real interactive 3D car demo. Drag to turn it round, pinch to zoom close, tap a point to fly to the detail.">
+<style>
+:root{
+  --bg:#0c0e12; --panel:#14171e; --panel2:#1a1e27; --ink:#f2f0ea; --muted:#b9bcc4;
+  --line:rgba(255,255,255,.12); --accent:#d8a24a; --accent-ink:#191104;
+  --radius:18px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:400 13.5px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+.wrap{width:min(1120px,100% - 32px);margin-inline:auto}
+header{position:absolute;inset:0 0 auto;z-index:20}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px 0}
+.brand{display:flex;align-items:center;gap:9px;text-decoration:none;font-weight:650;letter-spacing:.02em;font-size:13px}
+.brand .mark{width:26px;height:26px;border-radius:8px;background:var(--accent);color:var(--accent-ink);
+  display:grid;place-items:center;font-weight:800;font-size:13px}
+nav{display:flex;gap:16px}
+nav a{color:var(--muted);text-decoration:none;font-size:12.5px}
+nav a:hover{color:var(--ink)}
+
+/* Hero, spacious, the 3D stage is the hero */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column}
+.stage{position:absolute;inset:0;overflow:hidden;background:#0c0e12}
+.stage .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.5;
+  transition:opacity .9s ease}
+.stage.ready .poster{opacity:.05}
+.stage canvas{position:absolute;inset:0;display:block;touch-action:none;cursor:grab}
+.stage canvas:active{cursor:grabbing}
+.stage::after{content:"";position:absolute;inset:auto 0 0;height:38%;pointer-events:none;
+  background:linear-gradient(to top,rgba(12,14,18,.92),transparent)}
+.hero-copy{position:relative;z-index:5;margin-top:auto;padding:96px 0 26px;pointer-events:none}
+.eyebrow{color:var(--accent);font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;margin:0 0 8px;max-width:34ch}
+h1{font-size:clamp(27px,6vw,46px);line-height:1.08;margin:0 0 10px;font-weight:700;letter-spacing:-.01em;max-width:12ch}
+.lede{color:var(--muted);max-width:44ch;margin:0 0 16px;font-size:13.5px}
+.price-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px;pointer-events:auto}
+.price{font-size:17px;font-weight:700}
+.price small{display:block;font-size:10.5px;color:var(--muted);font-weight:500;letter-spacing:.08em;text-transform:uppercase}
+.btn{appearance:none;border:1px solid var(--line);background:rgba(20,23,30,.82);color:var(--ink);
+  border-radius:999px;padding:9px 15px;font:inherit;font-size:12.5px;cursor:pointer;backdrop-filter:blur(8px)}
+.btn:hover{border-color:rgba(255,255,255,.35)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:700}
+.btn:focus-visible,.hotspot:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* Loading */
+.loading{position:absolute;z-index:8;left:50%;top:44%;transform:translate(-50%,-50%);
+  width:min(300px,78vw);text-align:center;transition:opacity .5s ease}
+.loading.done{opacity:0;visibility:hidden;pointer-events:none}
+.loading p{margin:0 0 10px;color:var(--ink);font-size:12.5px;letter-spacing:.04em}
+.track{height:4px;border-radius:99px;background:rgba(255,255,255,.16);overflow:hidden}
+.fill{height:100%;width:0%;background:var(--accent);border-radius:99px;transition:width .25s ease}
+.loading .pct{color:var(--muted);font-size:11px;margin-top:8px}
+
+/* Viewer controls */
+.controls{position:absolute;z-index:9;right:14px;top:37%;transform:translateY(-50%);
+  display:flex;flex-direction:column;gap:8px}
+.controls .btn{width:40px;height:40px;padding:0;display:grid;place-items:center;font-size:16px;border-radius:50%}
+.hint{position:absolute;z-index:9;left:50%;bottom:calc(100% - 100svh + 14px);transform:translateX(-50%);
+  display:none}
+.stage-ui{position:absolute;z-index:9;left:0;right:0;top:64px;display:flex;justify-content:center;pointer-events:none}
+.pill{background:rgba(12,14,18,.55);border:1px solid var(--line);border-radius:999px;
+  padding:6px 13px;font-size:11.5px;color:var(--muted);backdrop-filter:blur(8px);white-space:nowrap}
+
+/* Hotspots */
+.hotspot{position:absolute;z-index:7;transform:translate(-50%,-50%);appearance:none;cursor:pointer;
+  border:1px solid rgba(255,255,255,.4);background:rgba(12,14,18,.62);color:var(--ink);
+  border-radius:999px;padding:5px 11px 5px 8px;font:inherit;font-size:11px;display:flex;align-items:center;gap:6px;
+  backdrop-filter:blur(6px);transition:opacity .25s ease}
+.hotspot::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent);
+  box-shadow:0 0 0 4px rgba(216,162,74,.25)}
+.hotspot[hidden]{display:none}
+
+/* Colour choices */
+.colours{position:absolute;z-index:9;left:14px;top:37%;transform:translateY(-50%);
+  display:flex;flex-direction:column;gap:9px;align-items:center}
+.swatch{width:26px;height:26px;border-radius:50%;border:2px solid rgba(255,255,255,.35);cursor:pointer;padding:0}
+.swatch[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 0 0 3px rgba(216,162,74,.3)}
+.colours span{writing-mode:vertical-rl;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+
+/* Sections below the hero */
+section{padding:44px 0 6px}
+h2{font-size:clamp(18px,4.4vw,25px);margin:0 0 8px;font-weight:700}
+.sub{color:var(--muted);max-width:58ch;margin:0 0 20px}
+.cards{display:grid;grid-template-columns:1fr;gap:14px}
+@media(min-width:720px){.cards{grid-template-columns:1fr 1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.card img{width:100%;height:210px;object-fit:cover;display:block}
+.card .body{padding:16px 18px 18px}
+.card h3{margin:0 0 6px;font-size:15px}
+.card p{margin:0;color:var(--muted)}
+.lines{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:6px 18px}
+.line{display:flex;justify-content:space-between;gap:18px;padding:12px 0;border-bottom:1px solid var(--line)}
+.line:last-child{border-bottom:0}
+.line b{font-weight:600}
+.line span{color:var(--muted);text-align:right}
+.cta{margin:40px 0 8px;background:linear-gradient(135deg,#1d212c,#14171e);border:1px solid var(--line);
+  border-radius:22px;padding:28px 22px;text-align:center}
+.cta p{color:var(--muted);margin:6px auto 16px;max-width:46ch}
+footer{padding:30px 0 40px;color:var(--muted);font-size:11.5px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:space-between}
+footer a{color:var(--muted)}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  .stage .poster,.fill,.loading{transition:none}
+}
+
+/* mobile-audit-fixes 2026-12-16 */
+html,body{overflow-x:clip;max-width:100%}
+img{max-width:100%}
+:focus-visible{outline:3px solid #d4a017;outline-offset:2px;border-radius:6px}
+body.cookie-open{padding-bottom:76px}
+@media(max-width:760px){
+ body.cookie-open{padding-bottom:158px}
+ div[role="dialog"]{bottom:calc(66px + env(safe-area-inset-bottom))!important}
+}
+
+nav a,footer a{display:inline-flex;align-items:center;min-height:44px}
+button{min-height:44px}
+.hotspot{min-height:44px;min-width:44px}
+
+.brand{min-height:44px}
+nav a{padding:0 .25rem}
+.controls .btn{width:44px;height:44px}
+.hotspot{padding:10px 14px 10px 11px}
+.btn{min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+.colours span{font-size:11px}
+.pill{white-space:normal;text-align:center;max-width:calc(100vw - 24px)}
+.swatch{width:44px;height:44px;padding:9px;background-clip:content-box!important;border-color:transparent}
+.swatch[aria-pressed="true"]{border-color:var(--accent)}
+.colours{gap:2px}
+.price small{font-size:11px}
+.card img{aspect-ratio:3/2}
+footer a{padding:0 .3rem}
+@media(max-width:380px){nav{gap:6px}nav a{font-size:11.5px}.brand{font-size:12px}}
+
+/*audit2 demo*/ a,button{min-height:44px} label{min-height:44px;display:inline-flex;align-items:center;gap:.4rem} input[type=radio]{width:20px;height:20px} .fallback{white-space:normal!important;max-width:92vw} /*audit2 tap*/ input,textarea,button{min-height:44px} main a,footer a{padding-block:.65rem} .skip{min-height:44px} form label{display:block;margin:.8rem 0} form input,form textarea{display:block;width:100%;padding:.7rem;border:1px solid #b9c6d6;border-radius:10px;font:inherit}
+ /* workerB demos improve 2026-12-16 */
+ .stage{background:radial-gradient(120% 80% at 50% 32%,#232a38 0%,#12161f 55%,#0c0e12 100%)}
+ .stage .poster{opacity:.34}
+ .stage.ready .poster{opacity:.04}
+ .hotspot{white-space:nowrap}
+ /* premium touches */
+ .stage{--glow:rgba(216,162,74,.16)}
+ .stage::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(70% 46% at 50% 38%,var(--glow),transparent 70%);transition:background .8s ease}
+ .stage .poster{animation:posterZoom 9s ease-in-out infinite alternate}
+ @keyframes posterZoom{from{transform:scale(1)}to{transform:scale(1.06)}}
+ .hotspot::before{animation:spotPulse 2.6s ease-in-out infinite}
+ @keyframes spotPulse{0%,100%{box-shadow:0 0 0 3px rgba(216,162,74,.28)}50%{box-shadow:0 0 0 7px rgba(216,162,74,.08)}}
+ .btn:active,.swatch:active,.hotspot:active{transform:scale(.96)}
+ .btn,.swatch,.hotspot{transition:transform .18s ease,border-color .25s ease,opacity .25s ease}
+ .hero-copy>*{opacity:0;transform:translateY(12px)}
+ .stage.ready~.hero-copy>*{opacity:1;transform:none;transition:opacity .8s ease,transform .8s cubic-bezier(.22,1,.36,1)}
+ .stage.ready~.hero-copy>*:nth-child(2){transition-delay:.08s}.stage.ready~.hero-copy>*:nth-child(3){transition-delay:.16s}.stage.ready~.hero-copy>*:nth-child(4){transition-delay:.24s}
+ @media(prefers-reduced-motion:reduce){.stage .poster,.hotspot::before{animation:none}.hero-copy>*{opacity:1;transform:none;transition:none}}
+ @media(max-width:640px){
+  .hero-copy{padding:64px 0 20px}
+  h1{font-size:26px;max-width:11ch}
+  .lede{font-size:12.5px;max-width:38ch}
+  .eyebrow{font-size:11px;letter-spacing:.13em}
+  .controls{top:34%}
+  .colours{top:34%}
+  .loading{top:38%;width:min(260px,62vw)}
+  .stage-ui{top:60px;padding:0 12px}
+  .pill{font-size:11px;padding:6px 10px}
+ }
+ </style>
+<script type="importmap">
+{"imports":{
+  "three":"../vendor/three.module.min.js",
+  "three/addons/":"../vendor/addons/"
+}}
+</script>
+<link rel="canonical" href="https://adminruhulamin.co.uk/demos/car/"><meta property="og:title" content="Car showroom 3D demo"><meta property="og:description" content="Interactive 3D demo by Jagat IT UK Ltd, drag, zoom and tap hotspots."><meta property="og:image" content="https://adminruhulamin.co.uk/demos/car/assets/poster.webp"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="/favicon.svg"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="theme-color" content="#0b2a4a"><meta property="og:url" content="https://adminruhulamin.co.uk/demos/car/"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://adminruhulamin.co.uk/demos/car/assets/poster.webp"></head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="/"><span class="mark">J</span> Jagat Motors</a>
+    <nav aria-label="Demo">
+      <a href="/demos/">All demos</a>
+      <a href="/">Home</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="stage" id="stage">
+      <img class="poster" src="assets/poster.webp" alt="" fetchpriority="high" width="1000" height="563" decoding="async">
+      <div class="loading" id="loading" role="status" aria-live="polite">
+        <p>Loading the car in 3D</p>
+        <div class="track"><div class="fill" id="fill"></div></div>
+        <div class="pct" id="pct">0%</div>
+      </div>
+      <div class="stage-ui"><span class="pill">Drag to turn &middot; Pinch or scroll to zoom &middot; Tap a point for detail</span></div>
+      <div class="colours" role="group" aria-label="Paint colour">
+        <span>Paint</span>
+        <button class="swatch" data-paint="#8e1f2f" style="background:#8e1f2f" aria-pressed="true" aria-label="Carmine paint"></button>
+        <button class="swatch" data-paint="#e8e4da" style="background:#e8e4da" aria-pressed="false" aria-label="Pearl paint"></button>
+        <button class="swatch" data-paint="#2b2f36" style="background:#2b2f36" aria-pressed="false" aria-label="Graphite paint"></button>
+        <button class="swatch" data-paint="#1d4e5f" style="background:#1d4e5f" aria-pressed="false" aria-label="Deep teal paint"></button>
+      </div>
+      <div class="controls">
+        <button class="btn" id="zoomIn" aria-label="Zoom in">+</button>
+        <button class="btn" id="zoomOut" aria-label="Zoom out">&minus;</button>
+        <button class="btn" id="reset" aria-label="Reset view">&#8635;</button>
+        <button class="btn" id="spin" aria-label="Pause slow turn" aria-pressed="true">&#10073;&#10073;</button>
+      </div>
+      <div id="hotspots"></div>
+    </div>
+
+    <div class="wrap hero-copy">
+      <p class="eyebrow">Concept demo &middot; Real 3D, live in your browser</p>
+      <h1>Aurelia GT, seen from every side.</h1>
+      <p class="lede">Turn it slowly with a finger, zoom right into the paint, the lamp and the wheel, or tap a point and the camera glides there for you.</p>
+      <div class="price-row">
+        <div class="price"><small>Demo price</small>&pound;64,900</div>
+        <button class="btn primary" id="flyWheel" type="button">See the wheel close up</button>
+        <a class="btn" href="#detail" style="text-decoration:none">More detail</a>
+        <a class="btn" href="mailto:info@adminruhulamin.co.uk?subject=Free%203D%20shop%20build" style="text-decoration:none">Start free</a>
+      </div>
+    </div>
+  </div>
+
+  <section id="detail">
+    <div class="wrap">
+      <h2>Look closer, calmly.</h2>
+      <p class="sub">The model above is rendered live, not a video and not a flat photo. The photographs below set the scene, the 3D car is the one you can inspect.</p>
+      <div class="cards">
+        <article class="card">
+          <img src="assets/card-night.webp" alt="A coupe under city lights at night" loading="lazy" width="760" height="506" decoding="async">
+          <div class="body">
+            <h3>Evening light</h3>
+            <p>Clearcoat paint keeps a soft reflection as the car turns, so the body lines stay readable in low light.</p>
+          </div>
+        </article>
+        <article class="card">
+          <img src="assets/card-garage.webp" alt="A sports car with its doors open in a quiet garage" loading="lazy" width="760" height="950" decoding="async">
+          <div class="body">
+            <h3>Doors and cabin</h3>
+            <p>Tap the cabin point on the model and the camera moves in to the seats, wheel and dash.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Demo specification</h2>
+      <p class="sub">Figures on this page are demo figures for the showcase, shown so the layout can be judged as a real product page would read.</p>
+      <div class="lines">
+        <div class="line"><b>Body</b><span>Two door concept coupe</span></div>
+        <div class="line"><b>Paint</b><span>Clearcoat, four demo colours</span></div>
+        <div class="line"><b>Viewer</b><span>360 degree turn, deep zoom, detail points</span></div>
+        <div class="line"><b>Price</b><span>&pound;64,900, demo price only</span></div>
+      </div>
+      <div class="cta">
+        <h2>Your car, shown this way.</h2>
+        <p>One page, one real 3D model, and a buyer who can inspect every panel before they ever visit.</p>
+        <a class="btn primary" href="/demos/" style="text-decoration:none">See the other demos</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Jagat Motors is a demo brand for this showcase.</span>
+    <span>3D model, Car Concept by Eric Chadwick, Darmstadt Graphics Group, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, via Khronos glTF Sample Assets. Photographs from Pexels.</span>
+    <span><a href="/">Home</a> &middot; <a href="/demos/">All demos</a></span>
+  </div>
+<p style="margin:.6rem 0 0;font-size:12px;opacity:.8">Built by Ruhul Amin, a trading name of JAGAT IT UK LTD.</p></footer>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+const stage = document.getElementById('stage');
+const loading = document.getElementById('loading');
+const fill = document.getElementById('fill');
+const pct = document.getElementById('pct');
+const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.22;
+stage.prepend(renderer.domElement);
+
+const scene = new THREE.Scene();
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+
+const camera = new THREE.PerspectiveCamera(34, 1, 0.05, 100);
+const HOME_BASE = new THREE.Vector3(4.6, 1.55, 5.4);
+/* Portrait phones: pull well back so the whole car, nose to tail, fits the
+   narrow width with margin even in full side view while it auto turns. */
+function homePos() {
+  const aspect = stage.clientWidth / Math.max(stage.clientHeight, 1);
+  const p = HOME_BASE.clone();
+  if (aspect < 0.7) p.multiplyScalar(1.5);
+  else if (aspect < 1.1) p.multiplyScalar(1.2);
+  return p;
+}
+const HOME_TGT = new THREE.Vector3(0, 0.55, 0);
+function homeTgt() {
+  const aspect = stage.clientWidth / Math.max(stage.clientHeight, 1);
+  return new THREE.Vector3(0, aspect < 1.1 ? 0.38 : 0.55, 0);
+}
+camera.position.copy(homePos());
+
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.target.copy(homeTgt());
+controls.enableDamping = true;
+controls.dampingFactor = 0.06;
+controls.enablePan = false;
+controls.minDistance = 0.32;          // deep zoom, right into paint and lamp detail
+controls.maxDistance = 15;
+controls.minPolarAngle = 0.08;        // near top down
+controls.maxPolarAngle = 1.53;        // just above the floor
+controls.autoRotate = !reduced;       // slow automated turn
+controls.autoRotateSpeed = 0.65;
+controls.rotateSpeed = 0.75;
+controls.zoomSpeed = 0.8;
+
+const key = new THREE.DirectionalLight(0xffffff, 2.7);
+key.position.set(4, 7, 3);
+key.castShadow = true;
+key.shadow.mapSize.set(1024, 1024);
+key.shadow.camera.left = -4; key.shadow.camera.right = 4;
+key.shadow.camera.top = 4; key.shadow.camera.bottom = -4;
+key.shadow.radius = 6;
+scene.add(key);
+scene.add(new THREE.HemisphereLight(0xdfe8ff, 0x232830, 0.6));
+
+const floor = new THREE.Mesh(
+  new THREE.CircleGeometry(5.2, 48),
+  new THREE.ShadowMaterial({ opacity: 0.34 })
+);
+floor.rotation.x = -Math.PI / 2;
+floor.receiveShadow = true;
+scene.add(floor);
+const disc = new THREE.Mesh(
+  new THREE.CircleGeometry(2.85, 64),
+  new THREE.MeshStandardMaterial({ color: 0x222936, roughness: 0.5, metalness: 0.25 })
+);
+disc.rotation.x = -Math.PI / 2;
+disc.position.y = -0.002;
+disc.receiveShadow = true;
+scene.add(disc);
+
+function resize() {
+  const w = stage.clientWidth, h = stage.clientHeight;
+  renderer.setSize(w, h);
+  camera.aspect = w / h;
+  camera.fov = camera.aspect < 0.7 ? 56 : camera.aspect < 1.1 ? 42 : 34;
+  camera.updateProjectionMatrix();
+}
+window.addEventListener('resize', resize);
+resize();
+
+/* Camera fly, eased, instant when reduced motion is preferred */
+let fly = null;
+function flyTo(pos, tgt, ms = 1400) {
+  if (reduced) { camera.position.copy(pos); controls.target.copy(tgt); return; }
+  fly = { t0: performance.now(), ms,
+    p0: camera.position.clone(), p1: pos.clone(),
+    g0: controls.target.clone(), g1: tgt.clone() };
+  controls.autoRotate = false;
+}
+const ease = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+
+/* Pause the slow turn while the visitor is touching, resume when idle */
+let spinWanted = !reduced, idleTimer = null;
+const spinBtn = document.getElementById('spin');
+function setSpin(on) {
+  spinWanted = on && !reduced;
+  controls.autoRotate = spinWanted;
+  spinBtn.setAttribute('aria-pressed', String(spinWanted));
+  spinBtn.setAttribute('aria-label', spinWanted ? 'Pause slow turn' : 'Start slow turn');
+  spinBtn.innerHTML = spinWanted ? '&#10073;&#10073;' : '&#9654;';
+}
+spinBtn.addEventListener('click', () => setSpin(!spinWanted));
+if (reduced) setSpin(false);
+renderer.domElement.addEventListener('pointerdown', () => {
+  fly = null; controls.autoRotate = false; clearTimeout(idleTimer);
+});
+renderer.domElement.addEventListener('pointerup', () => {
+  clearTimeout(idleTimer);
+  idleTimer = setTimeout(() => { if (spinWanted) controls.autoRotate = true; }, 4500);
+});
+
+function dolly(factor) {
+  const dir = camera.position.clone().sub(controls.target);
+  const len = THREE.MathUtils.clamp(dir.length() * factor, controls.minDistance, controls.maxDistance);
+  flyTo(controls.target.clone().add(dir.normalize().multiplyScalar(len)), controls.target.clone(), 550);
+}
+document.getElementById('zoomIn').addEventListener('click', () => dolly(0.62));
+document.getElementById('zoomOut').addEventListener('click', () => dolly(1.55));
+document.getElementById('reset').addEventListener('click', () => {
+  flyTo(homePos(), homeTgt());
+  setTimeout(() => { if (spinWanted) controls.autoRotate = true; }, reduced ? 0 : 1450);
+});
+
+/* Hotspots, anchored to real named parts of the model */
+const SPOTS = [
+  { label: 'Headlamp', node: 'BodyHeadlights', dist: 2.1 },
+  { label: 'Wheel and brake', node: 'WheelFrontLRim', dist: 2.0 },
+  { label: 'Mirror', node: 'BodyDoorRMirror', dist: 1.6 },
+  { label: 'Cabin', node: 'InteriorSeatsColor2', dist: 1.7 },
+  { label: 'Rear lamps', node: 'BodyTaillights', dist: 1.9 }
+];
+const spotBox = document.getElementById('hotspots');
+const spots = SPOTS.map(s => {
+  const el = document.createElement('button');
+  el.className = 'hotspot'; el.type = 'button'; el.textContent = s.label; el.hidden = true;
+  spotBox.appendChild(el);
+  return { ...s, el, anchor: null };
+});
+function goSpot(s) {
+  if (!s.anchor) return;
+  const out = s.anchor.clone().sub(new THREE.Vector3(0, s.anchor.y, 0));
+  if (out.lengthSq() < 0.01) out.set(1, 0, 1);
+  out.normalize();
+  const pos = s.anchor.clone().add(out.multiplyScalar(s.dist)).add(new THREE.Vector3(0, s.dist * 0.32, 0));
+  flyTo(pos, s.anchor.clone());
+}
+spots.forEach(s => s.el.addEventListener('click', () => goSpot(s)));
+document.getElementById('flyWheel').addEventListener('click', () => {
+  document.querySelector('.hero').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
+  goSpot(spots[1]);
+});
+
+/* Paint colour, tints the paint materials of the loaded model */
+let paintMats = [];
+document.querySelectorAll('.swatch').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.swatch').forEach(b => b.setAttribute('aria-pressed', 'false'));
+    btn.setAttribute('aria-pressed', 'true');
+    const c = new THREE.Color(btn.dataset.paint);
+    paintMats.forEach(m => m.color.copy(c));
+    stage.style.setProperty('--glow', btn.dataset.paint + '2e');
+  });
+});
+
+const manager = new THREE.LoadingManager();
+manager.onProgress = (url, done, total) => {
+  const p = total ? Math.round(done / total * 100) : 0;
+  fill.style.width = p + '%'; pct.textContent = p + '%';
+};
+const loader = new GLTFLoader(manager);
+loader.setMeshoptDecoder(MeshoptDecoder);
+function onCarError(err) {
+  loading.querySelector('p').textContent = 'The 3D car could not load. Please check the connection and refresh.';
+  pct.textContent = '';
+  console.error(err);
+}
+async function loadCar() {
+  try {
+    /* Gzipped model first, about 1.21 MB on the wire instead of 1.61 MB.
+       If a server already decoded it, the magic bytes say so and we parse as is. */
+    const res = await fetch('assets/car.glb.gz');
+    if (!res.ok) throw new Error('model fetch ' + res.status);
+    let buf = await res.arrayBuffer();
+    const head = new Uint8Array(buf.slice(0, 2));
+    if (head[0] === 0x1f && head[1] === 0x8b && 'DecompressionStream' in window) {
+      const stream = new Response(buf).body.pipeThrough(new DecompressionStream('gzip'));
+      buf = await new Response(stream).arrayBuffer();
+    }
+    loader.parse(buf, 'assets/', onCarLoaded, onCarError);
+  } catch (err) {
+    loader.load('assets/car.glb', onCarLoaded, xhr => {
+      if (xhr.total) {
+        const p = Math.round(xhr.loaded / xhr.total * 100);
+        fill.style.width = p + '%'; pct.textContent = p + '%';
+      }
+    }, onCarError);
+  }
+}
+function onCarLoaded(gltf) {
+  const car = gltf.scene;
+  const box = new THREE.Box3().setFromObject(car);
+  const size = box.getSize(new THREE.Vector3());
+  const centre = box.getCenter(new THREE.Vector3());
+  const scale = 4.6 / Math.max(size.x, size.z);
+  car.scale.setScalar(scale);
+  car.position.set(-centre.x * scale, -box.min.y * scale, -centre.z * scale);
+  car.traverse(o => {
+    if (o.isMesh) { o.castShadow = true; o.receiveShadow = false; }
+    if (o.isMesh && o.material && /^Paint [12]/.test(o.material.name || '')) {
+      if (!paintMats.includes(o.material)) paintMats.push(o.material);
+    }
+  });
+  scene.add(car);
+  scene.updateMatrixWorld(true);
+  spots.forEach(s => {
+    const node = car.getObjectByName(s.node);
+    if (node) {
+      s.anchor = new THREE.Box3().setFromObject(node).getCenter(new THREE.Vector3());
+      s.el.hidden = false;
+    }
+  });
+  fill.style.width = '100%'; pct.textContent = '100%';
+  stage.classList.add('ready');
+  setTimeout(() => loading.classList.add('done'), 250);
+}
+/* Poster first. On a slow or data saving connection, wait for a tap so the
+   model weight is only spent when the visitor asks for it. */
+const conn = navigator.connection || {};
+if (conn.saveData || /(^|-)2g$/.test(conn.effectiveType || '')) {
+  loading.querySelector('p').textContent = 'Slow connection, tap to load the 3D car';
+  pct.textContent = 'About 1.2 MB';
+  const tapBtn = document.createElement('button');
+  tapBtn.className = 'btn primary'; tapBtn.type = 'button'; tapBtn.textContent = 'Load the 3D car';
+  tapBtn.style.marginTop = '12px';
+  loading.appendChild(tapBtn);
+  tapBtn.addEventListener('click', () => {
+    tapBtn.remove();
+    loading.querySelector('p').textContent = 'Loading the car in 3D';
+    pct.textContent = '';
+    loadCar();
+  }, { once: true });
+} else {
+  loadCar();
+}
+
+const v = new THREE.Vector3();
+function placeSpots() {
+  const w = stage.clientWidth, h = stage.clientHeight;
+  for (const s of spots) {
+    if (!s.anchor || s.el.hidden) continue;
+    v.copy(s.anchor).project(camera);
+    const behind = v.z > 1;
+    /* Fade points on the far side of the car so they do not float through it */
+    const toCam = camera.position.clone().sub(s.anchor).normalize();
+    const outward = s.anchor.clone().sub(new THREE.Vector3(0, s.anchor.y, 0)).normalize();
+    const facing = outward.dot(toCam);
+    /* Clamp by the label's own width so it sits fully inside the stage,
+       clear of the paint swatches on the left and controls on the right. */
+    const halfW = s.el.offsetWidth / 2, halfH = s.el.offsetHeight / 2;
+    const narrow = w < 600;
+    const minX = halfW + (narrow ? 48 : 10);
+    const maxX = w - halfW - (narrow ? 62 : 10);
+    const x = maxX > minX
+      ? Math.min(Math.max((v.x * 0.5 + 0.5) * w, minX), maxX)
+      : w / 2;
+    const y = Math.min(Math.max((-v.y * 0.5 + 0.5) * h, halfH + 8), h - halfH - 8);
+    s._x = x; s._y = y; s._show = !(behind || facing < -0.25);
+    s.el.style.opacity = s._show ? '1' : '0';
+    s.el.style.pointerEvents = s._show ? 'auto' : 'none';
+  }
+  /* Keep labels from stacking on each other on a narrow phone */
+  const visible = spots.filter(s => s._show && s._y !== undefined).sort((a, b) => a._y - b._y);
+  for (let i = 1; i < visible.length; i++) {
+    if (visible[i]._y - visible[i - 1]._y < 50 && Math.abs(visible[i]._x - visible[i - 1]._x) < 150) {
+      visible[i]._y = visible[i - 1]._y + 50;
+    }
+  }
+  for (const s of spots) {
+    if (s._x === undefined) continue;
+    s.el.style.left = s._x + 'px';
+    s.el.style.top = Math.min(s._y, h - 30) + 'px';
+  }
+}
+
+let stageVisible = true;
+function frame(now) {
+  if (fly) {
+    const t = Math.min((now - fly.t0) / fly.ms, 1);
+    const e = ease(t);
+    camera.position.lerpVectors(fly.p0, fly.p1, e);
+    controls.target.lerpVectors(fly.g0, fly.g1, e);
+    if (t >= 1) fly = null;
+  }
+  controls.update();
+  placeSpots();
+  renderer.render(scene, camera);
+}
+function setLoop() {
+  renderer.setAnimationLoop(stageVisible && !document.hidden ? frame : null);
+}
+new IntersectionObserver(entries => {
+  stageVisible = entries[0].isIntersecting;
+  setLoop();
+}, { threshold: 0.02 }).observe(stage);
+document.addEventListener('visibilitychange', setLoop);
+setLoop();
+</script>
+<script>window.DEMO_SHOP={id:'car',title:'Choose your Aurelia GT',lead:'Compare trims and extras, save a build, then book a test drive enquiry.',bagLabel:'Saved build',enquiryLabel:'Book a test drive',enquiryTitle:'Book a test drive',booking:true,products:[
+{id:'gt',name:'Aurelia GT',cat:'Trims',price:64900,img:'assets/poster.webp',desc:'The 3D car above. Drag, zoom and tap the detail points, then choose your trim.',optionLabel:'Trim',options:[{name:'GT',add:0},{name:'GT Plus',add:4500},{name:'GT Performance',add:9500}]},
+{id:'night',name:'Night Pack',cat:'Extras',price:1295,img:'assets/card-night.webp',desc:'Lighting and night driving extras.',optionLabel:'Fit',options:[{name:'Standard fit',add:0},{name:'With fitting',add:250}]},
+{id:'garage',name:'Home Charging Pack',cat:'Extras',price:995,img:'assets/card-garage.webp',desc:'Home charging setup enquiry pack.',optionLabel:'Install',options:[{name:'Unit only',add:0},{name:'Unit and install survey',add:199}]},
+{id:'care',name:'Care Plan',cat:'Ownership',price:599,img:'assets/poster.webp',desc:'Service and care plan for the first years.',optionLabel:'Years',options:[{name:'2 years',add:0},{name:'3 years',add:299}]}
+]}</script><script src="../shop.js" defer></script><script src="/ga-consent.js" defer></script></body>
+</html>

@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jagat Heavy Cotton Tee, 3D Demo</title>
+<meta name="description" content="Interactive 3D fashion demo. Turn the tee, zoom into the weave and stitching, switch colours.">
+<style>
+:root{--bg:#f4f1ea;--ink:#23211d;--muted:#6d675c;--accent:#8a5a33;--card:#fffdf8;--line:#e3dccf}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,'Times New Roman',serif;font-size:17px;line-height:1.55}
+a{color:var(--accent)}
+header{display:flex;justify-content:space-between;align-items:center;padding:20px clamp(18px,5vw,56px)}
+.logo{font-size:22px;letter-spacing:.35em;font-weight:700}
+nav a{margin-left:22px;text-decoration:none;font-family:Helvetica,Arial,sans-serif;font-size:14px;letter-spacing:.08em;text-transform:uppercase}
+.hero{display:grid;grid-template-columns:minmax(300px,5fr) 7fr;gap:clamp(24px,4vw,64px);align-items:center;padding:clamp(16px,4vw,48px) clamp(18px,5vw,56px) 56px;max-width:1440px;margin:0 auto}
+.eyebrow{font-family:Helvetica,Arial,sans-serif;font-size:13px;letter-spacing:.28em;text-transform:uppercase;color:var(--accent);margin:0 0 18px}
+h1{font-size:clamp(40px,4.6vw,64px);line-height:1.08;font-weight:500;margin:0 0 22px}
+.lede{color:var(--muted);font-size:19px;max-width:34ch;margin:0 0 28px}
+.price{font-size:24px;margin:0 0 6px}
+.price small{font-family:Helvetica,Arial,sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);border:1px solid var(--accent);border-radius:99px;padding:3px 10px;margin-left:10px;vertical-align:middle}
+.hint{color:var(--muted);font-size:15px;margin:18px 0 0}
+.swatches{display:flex;gap:12px;align-items:center;margin-top:26px;flex-wrap:wrap}
+.swatches span{font-family:Helvetica,Arial,sans-serif;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-right:4px}
+.swatch{width:38px;height:38px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px var(--line),0 4px 10px rgba(0,0,0,.12);cursor:pointer;padding:0}
+.swatch[aria-pressed="true"]{box-shadow:0 0 0 2px var(--accent),0 4px 10px rgba(0,0,0,.15)}
+.stage{position:relative;border-radius:28px;overflow:hidden;background:linear-gradient(160deg,#efe9dd,#e2dacb);box-shadow:0 30px 70px rgba(60,48,30,.18);aspect-ratio:4/4.6;min-height:520px}
+.stage canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+.stage canvas:active{cursor:grabbing}
+.poster{position:absolute;inset:0;transition:opacity .7s ease;z-index:5}
+.poster img{width:100%;height:100%;object-fit:cover;display:block}
+.poster .veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(244,241,234,.45),rgba(244,241,234,.92));display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:34px;text-align:center}
+.poster p{margin:0 0 14px;font-size:19px}
+.bar{width:min(280px,70%);height:4px;background:rgba(35,33,29,.15);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;width:40%;background:var(--accent);border-radius:99px;animation:load 1.2s ease-in-out infinite alternate}
+@keyframes load{from{transform:translateX(-60%)}to{transform:translateX(220%)}}
+.poster.done{opacity:0;visibility:hidden;pointer-events:none}
+.hotspot{position:absolute;z-index:4;transform:translate(-50%,-50%);border:1px solid rgba(255,255,255,.9);background:rgba(35,33,29,.82);color:#fff;font-family:Helvetica,Arial,sans-serif;font-size:12px;letter-spacing:.06em;padding:7px 12px 7px 9px;border-radius:99px;cursor:pointer;display:flex;align-items:center;gap:7px;backdrop-filter:blur(4px)}
+.hotspot::before{content:"";width:8px;height:8px;border-radius:50%;background:#e8b06a;box-shadow:0 0 0 3px rgba(232,176,106,.35)}
+.hotspot:hover{background:rgba(35,33,29,.95)}
+.zoomctl{position:absolute;right:16px;bottom:16px;z-index:4;display:flex;flex-direction:column;gap:8px}
+.zoomctl button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:rgba(255,253,248,.92);font-size:22px;line-height:1;cursor:pointer;color:var(--ink)}
+.reset{position:absolute;left:16px;bottom:16px;z-index:4;border:1px solid var(--line);background:rgba(255,253,248,.92);border-radius:99px;padding:11px 18px;font-family:Helvetica,Arial,sans-serif;font-size:13px;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;color:var(--ink)}
+.badge{position:absolute;left:16px;top:16px;z-index:4;background:rgba(255,253,248,.9);border:1px solid var(--line);border-radius:99px;padding:8px 14px;font-family:Helvetica,Arial,sans-serif;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+section{max-width:1440px;margin:0 auto;padding:24px clamp(18px,5vw,56px) 64px}
+h2{font-size:clamp(28px,3vw,40px);font-weight:500;margin:0 0 10px}
+.sub{color:var(--muted);margin:0 0 34px;max-width:62ch}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.card img{width:100%;height:340px;object-fit:cover;display:block}
+.card div{padding:22px 24px 26px}
+.card h3{margin:0 0 8px;font-size:21px;font-weight:500}
+.card p{margin:0;color:var(--muted);font-size:16px}
+.details{border-top:1px solid var(--line)}
+.row{display:flex;justify-content:space-between;gap:24px;padding:18px 4px;border-bottom:1px solid var(--line)}
+.row b{font-weight:500}
+.row span{color:var(--muted);text-align:right}
+footer{padding:34px clamp(18px,5vw,56px) 46px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:var(--muted);font-size:15px}
+footer a{margin-right:20px}
+@media (max-width:860px){
+ body{font-size:13px;line-height:1.5}
+ .hero{grid-template-columns:1fr;padding-top:8px;gap:26px}
+ h1{font-size:30px;margin-bottom:14px}
+ .lede{font-size:14px;margin-bottom:18px}
+ .eyebrow{font-size:10px;margin-bottom:12px}
+ .price{font-size:18px}
+ .hint{font-size:12px}
+ .stage{aspect-ratio:4/5;min-height:430px;border-radius:22px}
+ .cards{grid-template-columns:1fr}
+ .card img{height:260px}
+ .card h3{font-size:16px}.card p{font-size:12px}
+ h2{font-size:22px}.sub{font-size:13px}
+ .logo{font-size:16px}nav a{font-size:11px;margin-left:14px}
+ .hotspot{font-size:11px;padding:6px 10px 6px 8px}
+}
+@media (prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ .bar i{animation:none}
+ .poster{transition:none}
+}
+
+/* mobile-audit-fixes 2026-12-16 */
+html,body{overflow-x:clip;max-width:100%}
+img{max-width:100%}
+:focus-visible{outline:3px solid #d4a017;outline-offset:2px;border-radius:6px}
+body.cookie-open{padding-bottom:76px}
+@media(max-width:760px){
+ body.cookie-open{padding-bottom:158px}
+ div[role="dialog"]{bottom:calc(66px + env(safe-area-inset-bottom))!important}
+}
+
+nav a,footer a{display:inline-flex;align-items:center;min-height:44px}
+button{min-height:44px}
+.hotspot{min-height:44px;min-width:44px}
+
+header{padding:8px clamp(14px,5vw,56px);gap:10px;flex-wrap:wrap}
+.logo{display:inline-flex;align-items:center;min-height:44px}
+nav{display:flex}
+nav a{padding:0 .3rem}
+.hero>*{min-width:0}
+.swatch{width:44px;height:44px;padding:3px;background-clip:content-box!important}
+.hotspot{padding:10px 14px 10px 11px}
+.reset{min-height:44px}
+footer a{padding:0 .4rem;margin-right:8px}
+.card img{aspect-ratio:3/2}
+.badge{font-size:11px}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}.stage{width:100%;max-width:100%}.stage canvas{max-width:100%}}
+.eyebrow{font-size:11px}
+@media(max-width:860px){.logo{font-size:15px}nav a{font-size:11px;margin-left:8px}.hotspot{font-size:11px;padding:10px 12px 10px 10px}.stage{min-height:420px}}
+
+/*audit2 demo*/ a,button{min-height:44px} label{min-height:44px;display:inline-flex;align-items:center;gap:.4rem} input[type=radio]{width:20px;height:20px} .fallback{white-space:normal!important;max-width:92vw} /*audit2 tap*/ input,textarea,button{min-height:44px} main a,footer a{padding-block:.65rem} .skip{min-height:44px} form label{display:block;margin:.8rem 0} form input,form textarea{display:block;width:100%;padding:.7rem;border:1px solid #b9c6d6;border-radius:10px;font:inherit}
+ /* workerB demos improve 2026-12-16 */
+ .hotspot{white-space:nowrap}
+ /* premium touches */
+ .stage{transition:background .8s ease}
+ .hotspot::before{animation:spotPulse 2.6s ease-in-out infinite}
+ @keyframes spotPulse{0%,100%{box-shadow:0 0 0 3px rgba(232,176,106,.35)}50%{box-shadow:0 0 0 7px rgba(232,176,106,.1)}}
+ button:active{transform:scale(.96)}
+ button{transition:transform .18s ease,box-shadow .25s ease}
+ .hero>*{animation:riseIn .8s cubic-bezier(.22,1,.36,1) both}
+ .hero>*:nth-child(2){animation-delay:.1s}
+ @keyframes riseIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+ .start-free{display:inline-flex;align-items:center;justify-content:center;min-height:48px;margin-top:18px;padding:0 22px;background:var(--ink);color:#fff;border-radius:999px;text-decoration:none;font-family:Helvetica,Arial,sans-serif;font-weight:700;font-size:13px;letter-spacing:.04em}
+ @media(prefers-reduced-motion:reduce){.hotspot::before,.hero>*{animation:none}.stage{transition:none}}
+ .poster .veil{padding:24px 24px 76px}
+ @media(max-width:860px){
+  .hero{gap:18px;padding-bottom:36px}
+  h1{font-size:27px}
+  .swatches{gap:8px;margin-top:16px}
+  .swatches span{width:100%;margin-bottom:2px;font-size:11px}
+  .stage{min-height:400px}
+  .badge{font-size:11px;left:12px;top:12px;padding:7px 11px}
+ }
+ </style>
+<link rel="canonical" href="https://adminruhulamin.co.uk/demos/fashion/"><meta property="og:title" content="Fashion product 3D demo"><meta property="og:description" content="Interactive 3D demo by Jagat IT UK Ltd, drag, zoom and tap hotspots."><meta property="og:image" content="https://adminruhulamin.co.uk/demos/fashion/assets/pexels-11671964.webp"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="/favicon.svg"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="theme-color" content="#0b2a4a"><meta property="og:url" content="https://adminruhulamin.co.uk/demos/fashion/"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://adminruhulamin.co.uk/demos/fashion/assets/pexels-11671964.webp"></head>
+<body>
+<header>
+ <div class="logo">JAGAT</div>
+ <nav><a href="/">Home</a><a href="/demos/">All demos</a></nav>
+</header>
+
+<main>
+ <div class="hero">
+  <div>
+   <p class="eyebrow">Fashion, interactive 3D</p>
+   <h1>The heavy cotton tee, in your hands.</h1>
+   <p class="lede">Turn it all the way round. Zoom right in to the woven cotton, the collar rib and the stitching, then try another colour.</p>
+   <p class="price">£24<small>Demo price</small></p>
+   <div class="swatches" role="group" aria-label="Choose a colour">
+    <span>Colour</span>
+    <button class="swatch" data-colour="#e0d3ba" data-name="Stone" style="background:#e0d3ba" aria-label="Stone" aria-pressed="true"></button>
+    <button class="swatch" data-colour="#7d8b6f" data-name="Sage" style="background:#7d8b6f" aria-label="Sage" aria-pressed="false"></button>
+    <button class="swatch" data-colour="#2e3d5c" data-name="Navy" style="background:#2e3d5c" aria-label="Navy" aria-pressed="false"></button>
+    <button class="swatch" data-colour="#b0603f" data-name="Terracotta" style="background:#b0603f" aria-label="Terracotta" aria-pressed="false"></button>
+    <button class="swatch" data-colour="#33322f" data-name="Charcoal" style="background:#33322f" aria-label="Charcoal" aria-pressed="false"></button>
+   </div>
+   <p class="hint" id="colourName">Stone. Drag to turn, pinch or scroll to zoom. Tap a marker to fly in close.</p>
+   <a class="start-free" href="mailto:info@adminruhulamin.co.uk?subject=Free%203D%20shop%20build">Start free for your shop</a>
+  </div>
+
+  <div class="stage" id="stage">
+   <div class="badge">Live 3D, not a video</div>
+   <div class="poster" id="poster">
+    <img src="assets/pexels-11671964.webp" alt="A plain white t-shirt hanging on a rail, real photograph" width="686" height="457" loading="eager" fetchpriority="high" decoding="async">
+    <div class="veil"><p id="posterText">Loading the 3D tee</p><div class="bar"><i></i></div></div>
+   </div>
+   <div id="hotspots"></div>
+   <button class="reset" id="resetBtn" type="button">Reset view</button>
+   <div class="zoomctl">
+    <button id="zoomIn" type="button" aria-label="Zoom in">+</button>
+    <button id="zoomOut" type="button" aria-label="Zoom out">−</button>
+    <button id="pauseBtn" type="button" aria-label="Pause slow turn" aria-pressed="true" style="font-size:13px">❚❚</button>
+   </div>
+  </div>
+ </div>
+
+ <section>
+  <h2>Real cloth, real rails</h2>
+  <p class="sub">The garment above is a live 3D model built for this demo. The photographs below are real fashion photographs, shown as photographs, so you can judge the cloth and colour the way a shopper would.</p>
+  <div class="cards">
+   <article class="card"><img src="assets/pexels-26601197.webp" alt="A rail of plain t-shirts in many colours, real photograph" loading="lazy" width="800" height="1200" decoding="async"><div><h3>Colour, honestly lit</h3><p>Plain tees on a rail in soft studio light. The 3D colour switcher follows the same calm palette.</p></div></article>
+   <article class="card"><img src="assets/pexels-18880644.webp" alt="Shirts on wooden hangers in a clothing store, real photograph" loading="lazy" width="800" height="1200" decoding="async"><div><h3>On the shop floor</h3><p>Wooden hangers and a quiet rail. This is the setting the demo page is designed to sit inside.</p></div></article>
+   <article class="card"><img src="assets/pexels-102129.webp" alt="A row of clothes hanging on wooden hangers, real photograph" loading="lazy" width="800" height="533" decoding="async"><div><h3>Ready to browse</h3><p>A full rail, calm and uncluttered, with room around every garment. Space is part of the design.</p></div></article>
+  </div>
+ </section>
+
+ <section class="details">
+  <h2>Demo details</h2>
+  <p class="sub">This is a showcase page for what a fashion product page can do. Nothing here is for sale yet.</p>
+  <div class="row"><b>Garment</b><span>Jagat heavy cotton tee, demo sample</span></div>
+  <div class="row"><b>Price shown</b><span>£24, demo price only</span></div>
+  <div class="row"><b>What you can do</b><span>Turn 360 degrees, deep zoom, colour switch, marker fly-to</span></div>
+  <div class="row"><b>Photographs</b><span>Real photographs from Pexels, credited in the project notes</span></div>
+ </section>
+</main>
+
+<footer>
+ <div><a href="/">Back to home</a><a href="/demos/">All demos</a></div>
+ <div>Jagat fashion demo. Built as a live 3D showcase.</div>
+<p style="margin:.6rem 0 0;font-size:12px;opacity:.8">Built by Ruhul Amin, a trading name of JAGAT IT UK LTD.</p></footer>
+
+<script type="importmap">
+{"imports":{"three":"../vendor/three.module.min.js"}}
+</script>
+<script type="module">
+import * as THREE from 'three';
+
+const stage = document.getElementById('stage');
+const poster = document.getElementById('poster');
+const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.12;
+stage.prepend(renderer.domElement);
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(32, 1, 0.05, 50);
+
+scene.add(new THREE.HemisphereLight(0xfff6e8, 0x8a7d68, 0.72));
+const key = new THREE.DirectionalLight(0xffffff, 2.4);
+key.position.set(2.4, 3.2, 3.2);
+key.castShadow = true;
+key.shadow.mapSize.set(1024, 1024);
+key.shadow.radius = 6;
+scene.add(key);
+const rim = new THREE.DirectionalLight(0xdfe8ff, 1.0);
+rim.position.set(-3, 1.6, -2.6);
+scene.add(rim);
+const fill = new THREE.DirectionalLight(0xffe9d2, 0.55);
+fill.position.set(-2.2, 0.4, 3);
+scene.add(fill);
+
+/* ---------- generated fabric textures ---------- */
+function weaveTexture() {
+  const s = 512, c = document.createElement('canvas');
+  c.width = c.height = s;
+  const x = c.getContext('2d');
+  x.fillStyle = '#f2f2f2'; x.fillRect(0, 0, s, s);
+  const t = 4;
+  for (let j = 0; j < s / t; j++) {
+    for (let i = 0; i < s / t; i++) {
+      const over = (i + j) % 2 === 0;
+      const v = over ? 238 + Math.random() * 14 : 214 + Math.random() * 16;
+      x.fillStyle = `rgb(${v|0},${v|0},${v|0})`;
+      if (over) x.fillRect(i * t, j * t + 0.6, t, t - 1.2);
+      else x.fillRect(i * t + 0.6, j * t, t - 1.2, t);
+    }
+  }
+  for (let n = 0; n < 9000; n++) {
+    const v = 190 + Math.random() * 65;
+    x.fillStyle = `rgba(${v|0},${v|0},${v|0},0.35)`;
+    x.fillRect(Math.random() * s, Math.random() * s, 1.4, 1);
+  }
+  const tex = new THREE.CanvasTexture(c);
+  tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+  tex.anisotropy = 8;
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+function ribTexture() {
+  const s = 256, c = document.createElement('canvas');
+  c.width = c.height = s;
+  const x = c.getContext('2d');
+  for (let i = 0; i < s; i += 6) {
+    const g = x.createLinearGradient(i, 0, i + 6, 0);
+    g.addColorStop(0, '#dedede'); g.addColorStop(0.45, '#f6f6f6'); g.addColorStop(1, '#d4d4d4');
+    x.fillStyle = g; x.fillRect(i, 0, 6, s);
+  }
+  const tex = new THREE.CanvasTexture(c);
+  tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+  tex.anisotropy = 8;
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+function labelTexture() {
+  const c = document.createElement('canvas');
+  c.width = 256; c.height = 176;
+  const x = c.getContext('2d');
+  x.fillStyle = '#f7f2e7'; x.fillRect(0, 0, 256, 176);
+  x.strokeStyle = '#b8ab90'; x.lineWidth = 4; x.strokeRect(8, 8, 240, 160);
+  x.fillStyle = '#33302a'; x.textAlign = 'center';
+  x.font = '700 44px Georgia, serif'; x.fillText('JAGAT', 128, 66);
+  x.font = '28px Georgia, serif'; x.fillText('M', 128, 108);
+  x.font = '19px Helvetica, Arial, sans-serif'; x.fillStyle = '#6d675c';
+  x.fillText('DEMO SAMPLE', 128, 142);
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = 8;
+  return tex;
+}
+function chestMarkTexture() {
+  const c = document.createElement('canvas');
+  c.width = c.height = 192;
+  const x = c.getContext('2d');
+  x.clearRect(0, 0, 192, 192);
+  x.strokeStyle = 'rgba(70,58,42,0.9)'; x.lineWidth = 7;
+  x.beginPath(); x.arc(96, 96, 74, 0, Math.PI * 2); x.stroke();
+  x.fillStyle = 'rgba(70,58,42,0.92)';
+  x.font = '700 92px Georgia, serif'; x.textAlign = 'center'; x.textBaseline = 'middle';
+  x.fillText('J', 96, 102);
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
+const weave = weaveTexture();
+const rib = ribTexture();
+const fabricMat = new THREE.MeshPhysicalMaterial({
+  color: 0xe0d3ba, map: weave, bumpMap: weave, bumpScale: 0.6,
+  roughness: 0.94, sheen: 0.7, sheenRoughness: 0.65,
+  sheenColor: new THREE.Color(0xffffff), side: THREE.DoubleSide, vertexColors: true
+});
+const ribMat = new THREE.MeshPhysicalMaterial({
+  color: 0xd8c9ae, map: rib, bumpMap: rib, bumpScale: 0.25,
+  roughness: 0.95, sheen: 0.6, sheenRoughness: 0.7, side: THREE.DoubleSide, vertexColors: true
+});
+const threadMat = new THREE.MeshStandardMaterial({ color: 0xb39b72, roughness: 0.9 });
+
+const garment = new THREE.Group();
+scene.add(garment);
+
+/* ---------- torso: parametric tube with shoulder slope and neck dip ---------- */
+function topY(theta) {
+  const s = Math.sin(theta);
+  return 0.98 - 0.13 * Math.pow(Math.max(s, 0), 2) + 0.045 * Math.max(-s, 0);
+}
+function profile(v) {
+  const pts = [[0, 0.625, 0.205], [0.25, 0.59, 0.19], [0.55, 0.615, 0.205], [0.78, 0.635, 0.21], [0.88, 0.60, 0.20], [1, 0.215, 0.165]];
+  for (let i = 0; i < pts.length - 1; i++) {
+    const [v0, a0, b0] = pts[i], [v1, a1, b1] = pts[i + 1];
+    if (v >= v0 && v <= v1) {
+      let t = (v - v0) / (v1 - v0);
+      t = t * t * (3 - 2 * t);
+      return [a0 + (a1 - a0) * t, b0 + (b1 - b0) * t];
+    }
+  }
+  return [0.215, 0.165];
+}
+function torsoPoint(theta, v, lift = 0) {
+  const [a, b] = profile(v);
+  const co = Math.cos(theta), si = Math.sin(theta);
+  const e = 0.68;
+  let px = a * Math.sign(co) * Math.pow(Math.abs(co), e);
+  let pz = b * Math.sign(si) * Math.pow(Math.abs(si), e);
+  const wrinkle = 0.016 * Math.sin(theta * 7 + v * 10) * (1 - v * 0.55)
+                + 0.007 * Math.sin(theta * 13 - v * 6) * (1 - v);
+  const len = Math.hypot(px, pz) || 1;
+  px += (px / len) * (wrinkle + lift);
+  pz += (pz / len) * (wrinkle + lift);
+  const y = -1.02 + (topY(theta) + 1.02) * Math.pow(v, 0.96);
+  return new THREE.Vector3(px, y, pz);
+}
+function gridGeometry(cols, rows, pointFn, uRepeat, vRepeat) {
+  const pos = [], uv = [], idx = [];
+  for (let j = 0; j <= rows; j++) {
+    for (let i = 0; i <= cols; i++) {
+      const p = pointFn(i / cols, j / rows);
+      pos.push(p.x, p.y, p.z);
+      uv.push((i / cols) * uRepeat, (j / rows) * vRepeat);
+    }
+  }
+  for (let j = 0; j < rows; j++) {
+    for (let i = 0; i < cols; i++) {
+      const a = j * (cols + 1) + i, b = a + 1, c2 = a + cols + 1, d = c2 + 1;
+      idx.push(a, c2, b, b, c2, d);
+    }
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+  g.setIndex(idx);
+  g.computeVertexNormals();
+  const nrm = g.getAttribute('normal'), cols2 = [];
+  for (let i = 0; i < nrm.count; i++) {
+    const nz = Math.abs(nrm.getZ(i)), ny = nrm.getY(i);
+    const shade = 0.80 + 0.20 * nz + 0.05 * Math.max(ny, 0);
+    cols2.push(shade, shade, shade);
+  }
+  g.setAttribute('color', new THREE.Float32BufferAttribute(cols2, 3));
+  return g;
+}
+
+const torso = new THREE.Mesh(
+  gridGeometry(140, 90, (u, v) => torsoPoint(u * Math.PI * 2, v), 7, 7), fabricMat);
+torso.castShadow = true;
+garment.add(torso);
+
+/* hem band */
+const hem = new THREE.Mesh(
+  gridGeometry(140, 6, (u, v) => torsoPoint(u * Math.PI * 2, v * 0.045, 0.004), 28, 0.6), ribMat);
+garment.add(hem);
+
+/* ---------- sleeves ---------- */
+function sleeve(side) {
+  const start = new THREE.Vector3(side * 0.37, 0.73, 0);
+  const dir = new THREE.Vector3(side * 0.76, -0.65, 0).normalize();
+  const uAxis = new THREE.Vector3(-dir.y, dir.x, 0);
+  const wAxis = new THREE.Vector3(0, 0, 1);
+  const len = 0.52;
+  const point = (u, v) => {
+    const th = u * Math.PI * 2;
+    const r = 0.265 - 0.055 * v + 0.006 * Math.sin(th * 6 + v * 8);
+    const centre = start.clone().addScaledVector(dir, v * len);
+    return centre
+      .addScaledVector(uAxis, Math.cos(th) * r)
+      .addScaledVector(wAxis, Math.sin(th) * r * 0.86);
+  };
+  const mesh = new THREE.Mesh(gridGeometry(72, 36, point, 4, 3), fabricMat);
+  mesh.castShadow = true;
+  garment.add(mesh);
+  /* cuff band */
+  const cuff = new THREE.Mesh(
+    gridGeometry(72, 4, (u, v) => point(u, 0.90 + v * 0.10), 18, 0.5), ribMat);
+  garment.add(cuff);
+  return { point };
+}
+const sleeveR = sleeve(1);
+const sleeveL = sleeve(-1);
+
+/* ---------- collar rib ---------- */
+const neckPts = [];
+for (let i = 0; i < 64; i++) {
+  const th = (i / 64) * Math.PI * 2;
+  const p = torsoPoint(th, 1);
+  p.y += 0.012;
+  neckPts.push(p);
+}
+const collarCurve = new THREE.CatmullRomCurve3(neckPts, true);
+const collar = new THREE.Mesh(new THREE.TubeGeometry(collarCurve, 128, 0.027, 20, true), ribMat);
+collar.castShadow = true;
+garment.add(collar);
+/* Smooth shadow inside the neck opening, so the hole reads as cloth depth */
+const neckShadow = new THREE.Mesh(
+  new THREE.CircleGeometry(0.21, 48),
+  new THREE.MeshStandardMaterial({ color: 0x776a58, roughness: 1, side: THREE.DoubleSide }));
+neckShadow.rotation.x = -Math.PI / 2 + 0.18;
+neckShadow.scale.set(0.92, 0.72, 1);
+neckShadow.position.set(0, 0.93, -0.01);
+garment.add(neckShadow);
+
+/* ---------- stitching: real dash geometry ---------- */
+const stitchPts = [];
+function stitchLine(points, closed = false) {
+  const curve = new THREE.CatmullRomCurve3(points, closed);
+  const n = Math.max(8, Math.floor(curve.getLength() / 0.045));
+  for (let i = 0; i < n; i++) {
+    const t = i / n;
+    stitchPts.push({ p: curve.getPoint(t), tan: curve.getTangent(t) });
+  }
+}
+{ /* hem stitch ring */
+  const pts = [];
+  for (let i = 0; i < 72; i++) pts.push(torsoPoint((i / 72) * Math.PI * 2, 0.075, 0.006));
+  stitchLine(pts, true);
+}
+{ /* collar stitch ring */
+  const pts = [];
+  for (let i = 0; i < 56; i++) pts.push(torsoPoint((i / 56) * Math.PI * 2, 0.965, 0.010));
+  stitchLine(pts, true);
+}
+for (const s of [sleeveR, sleeveL]) { /* cuff stitch rings */
+  const pts = [];
+  for (let i = 0; i < 48; i++) pts.push(s.point(i / 48, 0.86));
+  stitchLine(pts, true);
+}
+for (const side of [1, -1]) { /* shoulder seams */
+  const pts = [];
+  for (let i = 0; i <= 10; i++) {
+    const t = i / 10;
+    pts.push(new THREE.Vector3(side * (0.20 + 0.33 * t), 0.995 - 0.205 * t, 0.02 * Math.sin(t * Math.PI)));
+  }
+  stitchLine(pts);
+}
+const stitchMesh = new THREE.InstancedMesh(
+  new THREE.BoxGeometry(0.020, 0.0055, 0.0055), threadMat, stitchPts.length);
+{
+  const m = new THREE.Matrix4(), q = new THREE.Quaternion(),
+        up = new THREE.Vector3(0, 1, 0), one = new THREE.Vector3(1, 1, 1),
+        xAxis = new THREE.Vector3(1, 0, 0);
+  stitchPts.forEach((s, i) => {
+    q.setFromUnitVectors(xAxis, s.tan.clone().normalize());
+    m.compose(s.p, q, one);
+    stitchMesh.setMatrixAt(i, m);
+  });
+}
+garment.add(stitchMesh);
+
+/* ---------- neck label and chest mark ---------- */
+const label = new THREE.Mesh(
+  new THREE.PlaneGeometry(0.17, 0.117),
+  new THREE.MeshStandardMaterial({ map: labelTexture(), roughness: 0.9, side: THREE.DoubleSide }));
+label.position.set(0, 0.905, -0.148);
+label.rotation.x = 0.10;
+garment.add(label);
+
+const mark = new THREE.Mesh(
+  new THREE.PlaneGeometry(0.11, 0.11),
+  new THREE.MeshStandardMaterial({ map: chestMarkTexture(), transparent: true, roughness: 0.9 }));
+mark.position.set(-0.33, 0.47, 0.208);
+mark.rotation.y = -0.18;
+garment.add(mark);
+
+/* ---------- display stand and floor shadow ---------- */
+const standMat = new THREE.MeshStandardMaterial({ color: 0x3a372f, roughness: 0.45, metalness: 0.65 });
+const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.016, 0.016, 2.15, 20), standMat);
+pole.position.set(0, -0.22, -0.55);
+scene.add(pole);
+const arm = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.58, 16), standMat);
+arm.rotation.x = Math.PI / 2;
+arm.position.set(0, 0.82, -0.27);
+scene.add(arm);
+const base = new THREE.Mesh(new THREE.CylinderGeometry(0.34, 0.38, 0.035, 48), standMat);
+base.position.set(0, -1.285, -0.55);
+scene.add(base);
+const floor = new THREE.Mesh(
+  new THREE.PlaneGeometry(9, 9),
+  new THREE.ShadowMaterial({ opacity: 0.22 }));
+floor.rotation.x = -Math.PI / 2;
+floor.position.y = -1.305;
+floor.receiveShadow = true;
+scene.add(floor);
+
+/* ---------- camera control: drag turn, pinch and wheel zoom, fly-to ---------- */
+const HOME = { target: new THREE.Vector3(0, -0.02, 0), az: 0.35, pol: 1.42, rad: (stage.clientWidth / Math.max(stage.clientHeight,1)) < 0.95 ? 5.25 : 4.65 };
+const view = { target: HOME.target.clone(), az: HOME.az, pol: HOME.pol, rad: HOME.rad };
+let tween = null;
+let lastTouch = -10000;
+let spinWanted = !reduced;
+const pauseBtn = document.getElementById('pauseBtn');
+function setSpin(on) {
+  spinWanted = on && !reduced;
+  pauseBtn.setAttribute('aria-pressed', String(spinWanted));
+  pauseBtn.setAttribute('aria-label', spinWanted ? 'Pause slow turn' : 'Start slow turn');
+  pauseBtn.textContent = spinWanted ? '❚❚' : '▶';
+  lastTouch = performance.now();
+}
+pauseBtn.addEventListener('click', () => setSpin(!spinWanted));
+if (reduced) setSpin(false);
+
+function applyCamera() {
+  const sp = Math.sin(view.pol), cp = Math.cos(view.pol);
+  camera.position.set(
+    view.target.x + view.rad * sp * Math.sin(view.az),
+    view.target.y + view.rad * cp,
+    view.target.z + view.rad * sp * Math.cos(view.az));
+  camera.lookAt(view.target);
+}
+function flyTo(target, az, pol, rad) {
+  if (reduced) {
+    view.target.copy(target); view.az = az; view.pol = pol; view.rad = rad;
+    tween = null; return;
+  }
+  let dAz = az - view.az;
+  while (dAz > Math.PI) dAz -= Math.PI * 2;
+  while (dAz < -Math.PI) dAz += Math.PI * 2;
+  tween = {
+    t: 0, fromT: view.target.clone(), toT: target.clone(),
+    fromAz: view.az, dAz, fromPol: view.pol, toPol: pol,
+    fromRad: view.rad, toRad: rad
+  };
+  lastTouch = performance.now();
+}
+
+const pointers = new Map();
+let pinchDist = 0;
+const el = renderer.domElement;
+el.addEventListener('pointerdown', e => {
+  el.setPointerCapture(e.pointerId);
+  pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  tween = null;
+  lastTouch = performance.now();
+});
+el.addEventListener('pointermove', e => {
+  if (!pointers.has(e.pointerId)) return;
+  const prev = pointers.get(e.pointerId);
+  pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  lastTouch = performance.now();
+  if (pointers.size === 1) {
+    view.az -= (e.clientX - prev.x) * 0.008;
+    view.pol = THREE.MathUtils.clamp(view.pol - (e.clientY - prev.y) * 0.006, 0.35, 2.45);
+  } else if (pointers.size === 2) {
+    const [a, b] = [...pointers.values()];
+    const d = Math.hypot(a.x - b.x, a.y - b.y);
+    if (pinchDist > 0) {
+      view.rad = THREE.MathUtils.clamp(view.rad * (pinchDist / d), 0.34, 5.2);
+    }
+    pinchDist = d;
+  }
+});
+const endPointer = e => { pointers.delete(e.pointerId); pinchDist = 0; lastTouch = performance.now(); };
+el.addEventListener('pointerup', endPointer);
+el.addEventListener('pointercancel', endPointer);
+el.addEventListener('wheel', e => {
+  e.preventDefault();
+  tween = null;
+  lastTouch = performance.now();
+  view.rad = THREE.MathUtils.clamp(view.rad * (e.deltaY > 0 ? 1.09 : 0.92), 0.34, 5.2);
+}, { passive: false });
+
+document.getElementById('zoomIn').addEventListener('click', () =>
+  flyTo(view.target.clone(), view.az, view.pol, Math.max(0.34, view.rad * 0.62)));
+document.getElementById('zoomOut').addEventListener('click', () =>
+  flyTo(view.target.clone(), view.az, view.pol, Math.min(5.2, view.rad * 1.55)));
+document.getElementById('resetBtn').addEventListener('click', () =>
+  flyTo(HOME.target.clone(), HOME.az, HOME.pol, HOME.rad));
+
+/* ---------- hotspots ---------- */
+const spots = [
+  { label: 'Collar rib', at: new THREE.Vector3(0.24, 0.84, 0.14), az: 0.5, pol: 1.25, rad: 0.85 },
+  { label: 'Cotton weave', at: new THREE.Vector3(0.27, 0.02, 0.20), az: 0.35, pol: 1.5, rad: 0.42 },
+  { label: 'Hem stitching', at: new THREE.Vector3(-0.34, -0.90, 0.17), az: -0.45, pol: 1.62, rad: 0.8 },
+  { label: 'Neck label', at: new THREE.Vector3(0, 0.91, -0.15), az: Math.PI, pol: 1.3, rad: 0.95 }
+];
+const spotBox = document.getElementById('hotspots');
+for (const s of spots) {
+  const b = document.createElement('button');
+  b.className = 'hotspot';
+  b.type = 'button';
+  b.textContent = s.label;
+  b.addEventListener('click', () => flyTo(s.at.clone(), s.az, s.pol, s.rad));
+  spotBox.appendChild(b);
+  s.el = b;
+}
+const projV = new THREE.Vector3();
+function placeSpots() {
+  const w = stage.clientWidth, h = stage.clientHeight;
+  const camDir = camera.position.clone().sub(new THREE.Vector3(0, 0, 0)).normalize();
+  for (const s of spots) {
+    const facing = s.at.clone().setY(0).normalize().dot(camDir.clone().setY(0).normalize());
+    projV.copy(s.at).project(camera);
+    const visible = facing > 0.05 && projV.z < 1;
+    s.el.style.display = visible ? 'flex' : 'none';
+    if (visible) {
+      const halfW = s.el.offsetWidth / 2, halfH = s.el.offsetHeight / 2;
+      s.el.style.left = Math.min(Math.max((projV.x * 0.5 + 0.5) * w, halfW + 6), w - halfW - 6) + 'px';
+      s.el.style.top = Math.min(Math.max((-projV.y * 0.5 + 0.5) * h, halfH + 52), h - halfH - 64) + 'px';
+    }
+  }
+}
+
+/* ---------- colour switcher ---------- */
+const colourName = document.getElementById('colourName');
+document.querySelectorAll('.swatch').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.swatch').forEach(b => b.setAttribute('aria-pressed', 'false'));
+    btn.setAttribute('aria-pressed', 'true');
+    const c = new THREE.Color(btn.dataset.colour);
+    fabricMat.color.copy(c);
+    ribMat.color.copy(c).multiplyScalar(0.94);
+    const lum = 0.2126 * c.r + 0.7152 * c.g + 0.0722 * c.b;
+    threadMat.color.set(lum > 0.45 ? 0xa08b68 : 0xd8c9a8);
+    colourName.textContent = btn.dataset.name + '. Drag to turn, pinch or scroll to zoom. Tap a marker to fly in close.';
+    stage.style.background = 'linear-gradient(160deg,#f3eee3,' + btn.dataset.colour + '55)';
+  });
+});
+
+/* ---------- resize and render loop ---------- */
+function resize() {
+  const w = stage.clientWidth, h = stage.clientHeight;
+  renderer.setSize(w, h);
+  camera.aspect = w / h;
+  camera.updateProjectionMatrix();
+}
+new ResizeObserver(resize).observe(stage);
+resize();
+
+let firstFrame = true;
+let prevT = performance.now();
+let stageVisible = true, rafId = null;
+function animate(now) {
+  rafId = requestAnimationFrame(animate);
+  const dt = Math.min(0.05, (now - prevT) / 1000);
+  prevT = now;
+  if (tween) {
+    tween.t += dt / 1.15;
+    const t = Math.min(1, tween.t);
+    const e = 1 - Math.pow(1 - t, 3);
+    view.target.lerpVectors(tween.fromT, tween.toT, e);
+    view.az = tween.fromAz + tween.dAz * e;
+    view.pol = tween.fromPol + (tween.toPol - tween.fromPol) * e;
+    view.rad = tween.fromRad + (tween.toRad - tween.fromRad) * e;
+    if (t >= 1) { tween = null; lastTouch = now; }
+  } else if (spinWanted && pointers.size === 0 && now - lastTouch > 3500) {
+    view.az += dt * 0.22; /* slow automated turn */
+  }
+  applyCamera();
+  renderer.render(scene, camera);
+  placeSpots();
+  if (firstFrame) {
+    firstFrame = false;
+    setTimeout(() => poster.classList.add('done'), reduced ? 0 : 450);
+  }
+}
+function setLoop() {
+  const run = stageVisible && !document.hidden;
+  if (run && rafId === null) { prevT = performance.now(); rafId = requestAnimationFrame(animate); }
+  if (!run && rafId !== null) { cancelAnimationFrame(rafId); rafId = null; }
+}
+new IntersectionObserver(e => { stageVisible = e[0].isIntersecting; setLoop(); }, { threshold: 0.02 }).observe(stage);
+document.addEventListener('visibilitychange', setLoop);
+requestAnimationFrame(animate);
+</script>
+<script>window.DEMO_SHOP={id:'fashion',title:'Shop the collection',lead:'Tap a product, choose colour and size, quantity and bag.',products:[
+{id:'tee',name:'Heavy Cotton Tee',cat:'T shirts',price:24,img:'assets/pexels-11671964.webp',desc:'The 3D tee above, heavy cotton with a clean everyday fit.',optionLabel:'Size',options:[{name:'S',add:0},{name:'M',add:0},{name:'L',add:0},{name:'XL',add:2}]},
+{id:'shirt',name:'Everyday Shirt',cat:'Shirts',price:39,img:'assets/pexels-26601197.webp',desc:'Smart casual shirt for work and weekends.',optionLabel:'Size',options:[{name:'S',add:0},{name:'M',add:0},{name:'L',add:0},{name:'XL',add:2}]},
+{id:'layer',name:'Soft Layer Top',cat:'Layers',price:32,img:'assets/pexels-18880644.webp',desc:'Light layer to wear over a tee.',optionLabel:'Size',options:[{name:'S',add:0},{name:'M',add:0},{name:'L',add:0}]},
+{id:'classic',name:'Classic Fit Top',cat:'T shirts',price:27,img:'assets/pexels-102129.webp',desc:'Classic fit with a soft hand feel.',optionLabel:'Size',options:[{name:'S',add:0},{name:'M',add:0},{name:'L',add:0},{name:'XL',add:2}]}
+]}</script><script src="../shop.js" defer></script><script src="/ga-consent.js" defer></script></body>
+</html>

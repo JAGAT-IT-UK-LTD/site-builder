@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cyril le Plombier, Lyon — Aperçu démo</title>
+<meta name="description" content="Aperçu démo gratuit, réponse aux appels par assistant IA et demande de devis pour un plombier indépendant à Lyon.">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--navy:#0b2a3c;--teal:#0e7c86;--copper:#c97b3f;--bg:#f6f8f9;--card:#fff;--ink:#16303f;--muted:#5b7280;--line:#dde7eb}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:14.5px;line-height:1.55}
+img{display:block;max-width:100%}
+.preview{background:var(--navy);color:#dcebf0;text-align:center;padding:9px 16px;font-size:12px;letter-spacing:.02em}
+.preview strong{color:#fff}
+header{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.logo{font-weight:800;font-size:17px;color:var(--navy);letter-spacing:-.02em}
+.logo span{color:var(--teal)}
+.logo small{display:block;font-weight:600;font-size:11px;color:var(--muted);letter-spacing:.14em;text-transform:uppercase}
+.callbtn{background:var(--copper);color:#fff;text-decoration:none;font-weight:700;font-size:13px;padding:10px 16px;border-radius:999px}
+.hero{position:relative;background:var(--navy)}
+.hero img{width:100%;height:62vh;min-height:420px;object-fit:cover;color:transparent}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,42,60,.08),rgba(11,42,60,.72))}
+.herocard{position:absolute;left:16px;right:16px;bottom:20px;z-index:2;color:#fff;max-width:640px}
+.eyebrow{font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#9fd8de;margin-bottom:10px}
+h1{font-size:34px;line-height:1.08;letter-spacing:-.03em;font-weight:800;margin-bottom:12px}
+.herocard p{font-size:14.5px;color:#e6f0f3;max-width:52ch;margin-bottom:18px}
+.cta{display:flex;gap:10px;flex-wrap:wrap}
+.cta a{text-decoration:none;font-weight:700;font-size:13.5px;padding:13px 20px;border-radius:999px}
+.cta .primary{background:var(--teal);color:#fff}
+.cta .ghost{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.55)}
+section{padding:44px 20px;max-width:1060px;margin:0 auto}
+h2{font-size:24px;letter-spacing:-.025em;color:var(--navy);line-height:1.15;margin-bottom:10px}
+.sub{color:var(--muted);max-width:62ch;margin-bottom:26px}
+.grid{display:grid;gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.num{width:34px;height:34px;border-radius:50%;background:#e3f2f3;color:var(--teal);font-weight:800;display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+.card h3{font-size:16px;color:var(--navy);margin-bottom:6px}
+.card p{color:var(--muted);font-size:13.5px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chip{background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:12.5px;font-weight:600;color:var(--navy)}
+.split{display:grid;gap:22px}
+.split img{border-radius:20px;height:100%;min-height:260px;width:100%;object-fit:cover}
+.queue{background:var(--navy);border-radius:20px;padding:24px;color:#dcebf0}
+.queue h3{color:#fff;font-size:17px;margin-bottom:14px}
+.qrow{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.14);font-size:13px}
+.qrow:last-child{border-bottom:none}
+.qrow b{color:#fff}
+.badge{background:rgba(159,216,222,.18);color:#9fd8de;border-radius:999px;padding:3px 10px;font-size:11px;font-weight:700;white-space:nowrap}
+form{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px;display:grid;gap:16px}
+label{font-size:12.5px;font-weight:700;color:var(--navy);display:block;margin-bottom:6px}
+input,select,textarea{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12px;font:inherit;font-size:14px;background:#fbfdfe;color:var(--ink)}
+textarea{resize:vertical;min-height:84px}
+.upload{border:1.5px dashed #b9cfd6;border-radius:14px;padding:18px;text-align:center;color:var(--muted);font-size:13px;cursor:pointer;background:#fbfdfe}
+.upload b{color:var(--teal)}
+.submit{background:var(--teal);color:#fff;border:none;font:inherit;font-weight:800;font-size:14.5px;padding:15px;border-radius:999px;cursor:pointer}
+.fine{font-size:11.5px;color:var(--muted);text-align:center}
+.success{display:none;background:#e7f5ee;border:1px solid #bfe3cf;color:#14532d;border-radius:16px;padding:20px;font-size:14px}
+.success b{display:block;font-size:16px;margin-bottom:4px}
+details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:10px}
+summary{font-weight:700;color:var(--navy);cursor:pointer;font-size:14px}
+details p{color:var(--muted);font-size:13.5px;margin-top:8px}
+footer{background:var(--navy);color:#b9cdd6;padding:36px 20px;font-size:12.5px;text-align:center;line-height:1.7}
+footer b{color:#fff}
+@media(min-width:760px){
+  h1{font-size:52px}
+  h2{font-size:32px}
+  .grid3{grid-template-columns:repeat(3,1fr)}
+  .grid2{grid-template-columns:repeat(2,1fr)}
+  .split{grid-template-columns:1fr 1fr;align-items:stretch}
+  .herocard{left:40px;bottom:44px}
+  section{padding:64px 32px}
+  .two{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+<div class="preview"><strong>Aperçu démo gratuit</strong> par Jagat IT UK Ltd. Ceci n'est pas le site officiel de Cyril le Plombier.</div>
+<header>
+  <div class="logo">Cyril <span>le Plombier</span><small>Lyon et alentours</small></div>
+  <a class="callbtn" href="#devis">Demander un devis</a>
+</header>
+
+<div class="hero">
+  <img src="https://images.unsplash.com/photo-1542013936693-884638332954?auto=format&fit=crop&w=1600&q=80" alt="Robinet de cuisine en chrome avec eau qui coule, photo réelle">
+  <div class="herocard">
+    <div class="eyebrow">Artisan indépendant à Lyon</div>
+    <h1>Un appel manqué, c'est un chantier perdu.</h1>
+    <p>Quand Cyril est sur un chantier, un assistant IA répond à sa place, prend le problème, le quartier et le numéro, puis place chaque demande dans une file de rappel claire. Aucun client ne tombe sur une messagerie pleine.</p>
+    <div class="cta">
+      <a class="primary" href="#devis">Décrire mon problème</a>
+      <a class="ghost" href="#fonctionnement">Voir comment ça marche</a>
+    </div>
+  </div>
+</div>
+
+<section>
+  <h2>Le travail d'abord, les appels quand même pris.</h2>
+  <p class="sub">Un artisan seul ne peut pas répondre les mains dans un siphon. Cette page montre, en aperçu, comment les demandes arrivent quand même, triées et prêtes à rappeler.</p>
+  <div class="chips">
+    <span class="chip">Fuite et dépannage</span><span class="chip">Robinetterie</span><span class="chip">Chauffe-eau</span><span class="chip">Salle de bain</span><span class="chip">Débouchage</span><span class="chip">Lyon et alentours</span>
+  </div>
+</section>
+
+<section id="fonctionnement" style="padding-top:8px">
+  <h2>Comment l'assistant répond pendant les chantiers</h2>
+  <p class="sub">Simple pour le client, simple pour Cyril. L'assistant ne promet jamais un prix ni un horaire à sa place, il collecte et transmet.</p>
+  <div class="grid grid3">
+    <div class="card"><div class="num">1</div><h3>Il répond tout de suite</h3><p>Le client appelle, l'assistant décroche en français, se présente comme l'assistant de Cyril et demande quel est le problème.</p></div>
+    <div class="card"><div class="num">2</div><h3>Il prend les bons détails</h3><p>Type de problème, urgence, quartier, numéro de rappel. Le client peut aussi envoyer une photo depuis cette page.</p></div>
+    <div class="card"><div class="num">3</div><h3>Cyril rappelle dans l'ordre</h3><p>Chaque demande entre dans une file de rappel. Les urgences passent en tête, Cyril rappelle entre deux chantiers.</p></div>
+  </div>
+</section>
+
+<section style="padding-top:8px">
+  <div class="split">
+    <img src="https://images.unsplash.com/photo-1585704032915-c3400ca199e7?auto=format&fit=crop&w=1200&q=80" alt="Robinetterie de baignoire en chrome, photo réelle">
+    <div class="queue">
+      <h3>File de rappel, exemple d'aperçu</h3>
+      <div class="qrow"><span><b>Fuite sous évier</b><br>Lyon 7e, photo reçue</span><span class="badge">Urgent</span></div>
+      <div class="qrow"><span><b>Chauffe-eau en panne</b><br>Villeurbanne, rappel demandé</span><span class="badge">Aujourd'hui</span></div>
+      <div class="qrow"><span><b>Remplacement de robinet</b><br>Lyon 3e, devis souhaité</span><span class="badge">Cette semaine</span></div>
+      <div class="qrow"><span><b>Débouchage douche</b><br>Caluire, photo reçue</span><span class="badge">Cette semaine</span></div>
+      <p style="font-size:12px;margin-top:14px;color:#9fb8c2">Exemple fictif pour montrer le principe. Aucune vraie demande n'est affichée ici.</p>
+    </div>
+  </div>
+</section>
+
+<section id="devis" style="padding-top:8px">
+  <h2>Demande de devis, en une minute</h2>
+  <p class="sub">Le client décrit, ajoute une photo si possible, et la demande rejoint la file de rappel. Dans cet aperçu, le bouton montre seulement la confirmation, rien n'est envoyé.</p>
+  <form id="quoteForm" novalidate>
+    <div class="grid grid2 two">
+      <div>
+        <label for="type">Type de problème</label>
+        <select id="type" required>
+          <option value="">Choisir</option>
+          <option>Fuite d'eau</option>
+          <option>Débouchage</option>
+          <option>Chauffe-eau</option>
+          <option>Robinet ou sanitaire</option>
+          <option>Salle de bain, rénovation</option>
+          <option>Autre demande</option>
+        </select>
+      </div>
+      <div>
+        <label for="area">Quartier ou commune</label>
+        <input id="area" type="text" placeholder="Exemple, Lyon 7e" required>
+      </div>
+    </div>
+    <div>
+      <label for="desc">Décrivez le problème</label>
+      <textarea id="desc" placeholder="Exemple, fuite sous l'évier depuis ce matin, l'eau coule quand j'ouvre le robinet."></textarea>
+    </div>
+    <div>
+      <label>Photo du problème, si possible</label>
+      <label class="upload" for="photo"><b>Ajouter une photo</b><br><span id="photoName">Une photo aide Cyril à préparer le bon matériel avant de se déplacer.</span></label>
+      <input id="photo" type="file" accept="image/*" hidden>
+    </div>
+    <div class="grid grid2 two">
+      <div>
+        <label for="name">Votre nom</label>
+        <input id="name" type="text" placeholder="Nom" required>
+      </div>
+      <div>
+        <label for="phone">Téléphone pour le rappel</label>
+        <input id="phone" type="tel" placeholder="06 00 00 00 00" required>
+      </div>
+    </div>
+    <button class="submit" type="submit">Envoyer ma demande de rappel</button>
+    <p class="fine">Aperçu démo, ce formulaire n'envoie rien et ne conserve aucune donnée.</p>
+    <div class="success" id="success"><b>Demande reçue, merci.</b><span id="successText">Votre demande est dans la file de rappel. Cyril vous rappellera dès qu'il sort du chantier.</span></div>
+  </form>
+</section>
+
+<section style="padding-top:8px">
+  <h2>Questions fréquentes</h2>
+  <p class="sub">Ce que les clients demandent avant d'appeler un artisan indépendant.</p>
+  <details><summary>Et si c'est une urgence, une grosse fuite ?</summary><p>L'assistant marque la demande comme urgente et elle passe en tête de la file de rappel. En attendant, fermez l'arrivée d'eau générale si vous le pouvez.</p></details>
+  <details><summary>L'assistant peut-il donner un prix ?</summary><p>Non. Il collecte le problème et la photo, Cyril seul confirme le prix après avoir vu la situation. Aucune promesse faite à sa place.</p></details>
+  <details><summary>Pourquoi envoyer une photo ?</summary><p>Une photo du robinet, du siphon ou du chauffe-eau permet souvent de venir avec la bonne pièce du premier coup, donc un seul déplacement.</p></details>
+  <details><summary>Quels secteurs sont couverts ?</summary><p>Lyon et les communes alentours, à confirmer par Cyril selon le chantier. Le quartier indiqué dans la demande aide à décider vite.</p></details>
+</section>
+
+<footer>
+  <b>Aperçu démo gratuit par Jagat IT UK Ltd.</b><br>
+  Page de démonstration non officielle, créée pour montrer un système de réponse aux appels et de demande de devis. Aucune donnée n'est collectée ici.<br>
+  <span lang="en">Free preview demo by Jagat IT UK Ltd. Not the official website of Cyril le Plombier. No data is collected on this page.</span>
+</footer>
+
+<script>
+var photo=document.getElementById('photo');
+photo.addEventListener('change',function(){
+  if(photo.files.length){document.getElementById('photoName').textContent='Photo ajoutée, '+photo.files[0].name;}
+});
+document.getElementById('quoteForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  var type=document.getElementById('type').value;
+  var area=document.getElementById('area').value.trim();
+  var name=document.getElementById('name').value.trim();
+  var phone=document.getElementById('phone').value.trim();
+  if(!type||!area||!name||!phone){alert('Merci de remplir le type de problème, le quartier, votre nom et votre téléphone.');return;}
+  document.getElementById('successText').textContent='Merci '+name+', votre demande, '+type.toLowerCase()+' à '+area+', est dans la file de rappel. Cyril vous rappellera au '+phone+' dès qu\'il sort du chantier. Aperçu démo, rien n\'a été envoyé.';
+  var s=document.getElementById('success');s.style.display='block';s.scrollIntoView({behavior:'smooth',block:'center'});
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fysiotherapie Leuvehaven, online booking preview</title>
+<meta name="description" content="Preview demo of an online booking and intake flow for a physiotherapy clinic in Rotterdam.">
+<style>
+:root{--ink:#123332;--teal:#0b6e63;--teal2:#e6f4f1;--sand:#f7f3ec;--line:#dce8e4;--muted:#5b6f6c;--white:#fff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--sand);font-size:14px;line-height:1.55}
+a{color:inherit;text-decoration:none}
+.preview{background:#123332;color:#fff;text-align:center;padding:8px 14px;font-size:12px;letter-spacing:.02em}
+.preview strong{color:#9fe3d4}
+header{position:sticky;top:0;z-index:10;background:rgba(247,243,236,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{max-width:1080px;margin:auto;padding:12px 18px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.brand{font-weight:800;font-size:14px;line-height:1.15}.brand span{display:block;font-size:11px;font-weight:600;color:var(--teal);letter-spacing:.14em;text-transform:uppercase}
+.navlinks{display:none;gap:22px;font-size:13px;font-weight:600}
+.btn{display:inline-block;background:var(--teal);color:#fff;border:0;border-radius:999px;padding:10px 14px;font-size:12.5px;white-space:nowrap;font-weight:700;cursor:pointer;box-shadow:0 8px 20px rgba(11,110,99,.22)}
+.btn:hover{background:#095a51}.btn.light{background:#fff;color:var(--ink);box-shadow:none}
+.wrap{max-width:1080px;margin:auto;padding:0 18px}
+.hero{padding:26px 0 34px}
+.hero-card{position:relative;border-radius:26px;overflow:hidden;background:#0d3d38;color:#fff;min-height:520px;display:flex;align-items:flex-end}
+.hero-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+.hero-card:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(9,45,41,.08) 30%,rgba(9,45,41,.88) 88%)}
+.hero-copy{position:relative;z-index:2;padding:28px 22px;max-width:640px}
+.eyebrow{font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#9fe3d4;margin:0 0 10px}
+h1{font-size:35px;line-height:.98;letter-spacing:-.035em;margin:0 0 14px;font-weight:850}
+h2{font-size:30px;line-height:1.05;letter-spacing:-.03em;margin:0 0 10px;font-weight:850}
+h3{font-size:16px;margin:0 0 6px}
+p{margin:0 0 12px}.hero-copy p{color:#e8f3f0;max-width:520px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chip{font-size:12px;font-weight:650;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);padding:6px 10px;border-radius:999px}
+section{padding:34px 0}
+.lead{color:var(--muted);max-width:620px}
+.grid{display:grid;gap:14px;margin-top:20px}
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px}
+.card .num{width:32px;height:32px;border-radius:50%;background:var(--teal2);color:var(--teal);display:grid;place-items:center;font-weight:800;margin-bottom:12px}
+.card p{color:var(--muted);font-size:13px;margin:0}
+.split{display:grid;gap:20px;align-items:start}
+.booking{background:#fff;border:1px solid var(--line);border-radius:24px;padding:22px;box-shadow:0 18px 44px rgba(18,51,50,.08)}
+label{display:block;font-size:12px;font-weight:750;margin:16px 0 7px}
+input,select,textarea{width:100%;border:1px solid #cbdcd7;border-radius:12px;padding:11px 12px;font:inherit;font-size:14px;background:#fbfdfc;color:var(--ink)}
+textarea{min-height:84px;resize:vertical}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.slots input{position:absolute;opacity:0;pointer-events:none}
+.slots span{display:block;text-align:center;border:1px solid #cbdcd7;border-radius:999px;padding:9px 4px;font-size:13px;font-weight:700;cursor:pointer;background:#fbfdfc}
+.slots input:checked+span{background:var(--teal);border-color:var(--teal);color:#fff}
+.slots input:focus-visible+span{outline:3px solid #9fe3d4;outline-offset:2px}
+.small{font-size:12px;color:var(--muted)}
+.success{display:none;margin-top:16px;background:var(--teal2);border:1px solid #bfe3da;border-radius:16px;padding:16px}
+.success.show{display:block}.success strong{display:block;font-size:15px;margin-bottom:4px}
+.note{background:#fff7e8;border:1px solid #f0dfba;border-radius:16px;padding:14px 16px;font-size:12px;color:#6b5a2e}
+footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);font-size:12px}
+@media(min-width:760px){
+ body{font-size:15px}.navlinks{display:flex}.hero{padding-top:36px}.hero-card{min-height:600px}.hero-copy{padding:44px}
+ h1{font-size:68px}h2{font-size:42px}.grid{grid-template-columns:repeat(3,1fr)}
+ .split{grid-template-columns:.9fr 1.1fr;gap:36px}.booking{padding:28px}
+}
+</style>
+</head>
+<body>
+<div class="preview">Preview demo by <strong>Jagat IT UK Ltd</strong>, not the official site. No booking is sent from this page.</div>
+<header>
+  <div class="nav">
+    <a class="brand" href="#top">Fysiotherapie Leuvehaven<span>Rotterdam</span></a>
+    <nav class="navlinks" aria-label="Main">
+      <a href="#care">Care</a><a href="#how">How it works</a><a href="#book">Book online</a>
+    </nav>
+    <a class="btn" href="#book">Maak een afspraak</a>
+  </div>
+</header>
+
+<main id="top" class="wrap">
+  <div class="hero">
+    <div class="hero-card">
+      <img src="https://images.unsplash.com/photo-1519823551278-64ac92734fb1?q=80&amp;w=1600&amp;auto=format&amp;fit=crop" alt="Physiotherapist giving hands-on treatment to a patient">
+      <div class="hero-copy">
+        <p class="eyebrow">Welkom in Rotterdam</p>
+        <h1>Book physiotherapy, without waiting for phone hours.</h1>
+        <p>Choose a day and time, tell us briefly what hurts, and complete your intake in under two minutes. The clinic confirms your appointment personally.</p>
+        <div class="actions">
+          <a class="btn" href="#book">Book an appointment</a>
+          <a class="btn light" href="#how">See how it works</a>
+        </div>
+        <div class="chips">
+          <span class="chip">Online intake</span>
+          <span class="chip">Clear time slots</span>
+          <span class="chip">Personal confirmation</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section id="care">
+    <p class="eyebrow" style="color:var(--teal)">Care that starts with listening</p>
+    <h2>From first complaint to a clear treatment plan.</h2>
+    <p class="lead">A calm first step for pain, stiffness or recovery after injury. Example care areas are shown below for this layout preview.</p>
+    <div class="grid">
+      <article class="card"><div class="num">1</div><h3>Back and neck pain</h3><p>Assessment, hands-on treatment and exercises you can keep doing at home.</p></article>
+      <article class="card"><div class="num">2</div><h3>Sports and injury recovery</h3><p>A step by step return to movement, work and sport, at your pace.</p></article>
+      <article class="card"><div class="num">3</div><h3>Rehabilitation</h3><p>Guided rebuilding of strength, balance and confidence after surgery or illness.</p></article>
+    </div>
+  </section>
+
+  <section id="how">
+    <p class="eyebrow" style="color:var(--teal)">Zo werkt het</p>
+    <h2>Three simple steps.</h2>
+    <div class="grid">
+      <article class="card"><div class="num">1</div><h3>Pick a moment</h3><p>See available days and times at a glance, also outside telephone hours.</p></article>
+      <article class="card"><div class="num">2</div><h3>Short intake</h3><p>Share your complaint in a few lines, so the therapist can prepare.</p></article>
+      <article class="card"><div class="num">3</div><h3>Personal confirmation</h3><p>The clinic checks the request and confirms, or offers a better time.</p></article>
+    </div>
+  </section>
+
+  <section id="book">
+    <div class="split">
+      <div>
+        <p class="eyebrow" style="color:var(--teal)">Online boeken</p>
+        <h2>Request your appointment.</h2>
+        <p class="lead">This preview shows how patients could book in the evening or at the weekend, instead of only calling in a short phone window.</p>
+        <div class="note">Demo only. Submitting this form shows a message on this page. Nothing is sent, saved or shared.</div>
+      </div>
+
+      <form class="booking" id="bookingForm" novalidate>
+        <h3>Appointment request</h3>
+        <p class="small">Fields with a star are needed for the demo.</p>
+
+        <label for="date">Preferred date *</label>
+        <input id="date" name="date" type="date" required>
+
+        <label>Preferred time *</label>
+        <div class="slots" role="radiogroup" aria-label="Preferred time">
+          <label><input type="radio" name="time" value="08:30"><span>08:30</span></label>
+          <label><input type="radio" name="time" value="09:30"><span>09:30</span></label>
+          <label><input type="radio" name="time" value="11:00"><span>11:00</span></label>
+          <label><input type="radio" name="time" value="13:30"><span>13:30</span></label>
+          <label><input type="radio" name="time" value="15:00"><span>15:00</span></label>
+          <label><input type="radio" name="time" value="16:30"><span>16:30</span></label>
+        </div>
+
+        <label for="name">Your name *</label>
+        <input id="name" name="name" type="text" autocomplete="name" placeholder="Full name" required>
+
+        <label for="phone">Phone number *</label>
+        <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="06 ..." required>
+
+        <label for="complaint">What is your complaint?</label>
+        <select id="complaint" name="complaint">
+          <option>Back or neck pain</option>
+          <option>Shoulder, arm or hand</option>
+          <option>Hip, knee or ankle</option>
+          <option>Sports injury</option>
+          <option>Recovery after surgery</option>
+          <option>Something else</option>
+        </select>
+
+        <label for="details">Short explanation</label>
+        <textarea id="details" name="details" placeholder="Since when, and what makes it better or worse?"></textarea>
+
+        <p class="small" style="margin-top:14px">In a live version, this request would go securely to the clinic for confirmation.</p>
+        <button class="btn" type="submit" style="width:100%;margin-top:8px">Request appointment</button>
+
+        <div class="success" id="success" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    Preview demo by Jagat IT UK Ltd for Fysiotherapie Leuvehaven, Rotterdam. This is not the official website and no real appointment can be made here. Photo from Unsplash.
+  </div>
+</footer>
+
+<script>
+const form=document.getElementById('bookingForm');
+const dateInput=document.getElementById('date');
+const success=document.getElementById('success');
+dateInput.min=new Date().toISOString().split('T')[0];
+form.addEventListener('submit',function(event){
+  event.preventDefault();
+  const time=form.querySelector('input[name="time"]:checked');
+  const name=document.getElementById('name').value.trim();
+  const phone=document.getElementById('phone').value.trim();
+  if(!dateInput.value||!time||!name||!phone){
+    success.className='success show';
+    success.innerHTML='<strong>Almost there.</strong>Please choose a date and time, and add your name and phone number.';
+    success.scrollIntoView({behavior:'smooth',block:'nearest'});
+    return;
+  }
+  const niceDate=new Date(dateInput.value+'T12:00:00').toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  success.className='success show';
+  success.innerHTML='<strong>Bedankt, '+name.replace(/[<>&"]/g,'')+'.</strong>Your demo request for '+niceDate+' at '+time.value+' is shown here only. In the live version, the clinic would now confirm by phone or message.';
+  success.scrollIntoView({behavior:'smooth',block:'nearest'});
+});
+</script>
+</body>
+</html>
