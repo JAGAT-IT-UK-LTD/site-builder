@@ -1,4 +1,4 @@
-@font-face{font-family:"Schibsted Grotesk";src:url(/preview/assets/fonts/schibsted-var-latin.woff2) format("woff2");font-weight:400 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Schibsted Grotesk";src:url(/static/fonts/schibsted-var-latin.woff2) format("woff2");font-weight:400 900;font-style:normal;font-display:swap}
 :root{
   --bg:#ffffff;--surface:#f3f3f1;--ink:#0b0b0b;--soft:#4a4a4a;
   --accent:#fe7141;--accent-ink:#0b0b0b;--mark:#f0ff1c;--sage:#d1ddd3;--sage-2:#c3d2c6;--black:#0b0b0b;--black-2:#1a1a1a;--on-black:#f4f4f4;--on-black-soft:#b9b9b9;
