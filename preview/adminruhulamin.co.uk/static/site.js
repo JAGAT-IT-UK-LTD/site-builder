@@ -112,6 +112,7 @@
       });
       var end = function () { if (!dragging) return; dragging = false; if (axis === 'x') snap(); };
       stage.addEventListener('pointerup', end); stage.addEventListener('pointercancel', end);
+      stage.addEventListener('dragstart', function (e) { e.preventDefault(); });
       items.forEach(function (it, i) {
         it.addEventListener('click', function (e) {
           if (moved > 4) { e.preventDefault(); moved = 0; return; }

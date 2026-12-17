@@ -23,7 +23,7 @@ ROOT = Path(__file__).resolve().parent.parent / "preview" / "adminruhulamin.co.u
 SITE = "https://adminruhulamin.co.uk"
 S = "/static"
 EMAIL = "info@adminruhulamin.co.uk"
-V = "20261217live3"
+V = "20261217live4"
 TODAY = "2026-12-17"
 INDEXNOW_TOKEN = "a7c3e19f5b2d48e6906f1d3c8b47e2a5"  # public by design: IndexNow serves it at /<value>.txt  gitleaks:allow
 GITHUB = "https://github.com/JAGAT-IT-UK-LTD"
@@ -229,7 +229,7 @@ def badge(status):
 
 
 def ring_html():
-    items = "".join(f'''<a class="ring-item" href="{u}" style="--i:{i}"><img src="{im}" alt="" width="240" height="240" loading="lazy" decoding="async"><span class="ri-text"><b>{n}</b><span>{c}</span><em>{p} <small>demo price</small></em></span></a>''' for i, (n, c, p, im, u) in enumerate(RING))
+    items = "".join(f'''<a class="ring-item" href="{u}" style="--i:{i}" draggable="false"><img src="{im}" alt="" draggable="false" width="240" height="240" loading="lazy" decoding="async"><span class="ri-text"><b>{n}</b><span>{c}</span><em>{p} <small>demo price</small></em></span></a>''' for i, (n, c, p, im, u) in enumerate(RING))
     return f'''<div class="ring-wrap" id="ring" data-count="{len(RING)}">
 <div class="ring-stage"><div class="ring">{items}</div></div>
 <div class="ring-ctl"><button type="button" data-turn="-1" aria-label="Turn left">&larr;</button><p class="ring-now" aria-live="polite">Drag or swipe to turn. Tap the front item to open its shop.</p><button type="button" data-turn="1" aria-label="Turn right">&rarr;</button></div>
