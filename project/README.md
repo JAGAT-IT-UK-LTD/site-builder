@@ -7,6 +7,7 @@
 adminruhulamin.co.uk, aimovieseller.co.uk, cardrivinginstructor.co.uk (found in repo; verify DNS + registrar)
 
 ## Hosting/VPS & deploy
+Since 17 Dec 2026: earningfreemoney.co.uk, manvanwithequipment.co.uk, aimovieseller.co.uk are served by Cloudflare Pages (projects of the same names) from `preview/<domain>/`, deployed by `.github/workflows/deploy.yml`. See BRIEF.md for deploy and rollback. Older notes below:
 Docker image (Dockerfile); compose: docker-compose.yml; Caddy reverse proxy; VPS (mentioned in docs)
 
 ## GitHub
@@ -69,6 +70,8 @@ Last push 2026-07-27. Description: TBC
 2026-12-15 — robots.txt and sitemaps (audit): aimovieseller, earningfreemoney, manvanwithequipment served `Sitemap: https://REPLACE_DOMAIN/sitemap-index.xml`; adminruhulamin had no Sitemap line and /sitemap.xml 404. preview/<domain>/robots.txt now names https://<domain>/sitemap.xml and each folder has sitemap.xml (copy of its sitemap-index.xml). New scripts/check-sitemaps.mjs runs in CI on site/dist and preview/. NOT live until the four files per domain are copied to the uk-vps nginx webroots. Do not rebuild these four from the Astro template: main builds 45 savemoneytricks guides and its llms.txt into every domain. PR #35.
 
 2026-12-17, agent site-builder subagent (Claude Opus 5.5): earningfreemoney.co.uk rebuilt (3 dated guides: bank switch, cashback, surveys; privacy, terms, contact; GA only after consent) and aimovieseller.co.uk made honest (custom AI video to a brief, /brief/ form to n8n workflow hxyrKxZQwqy5lGyB, thanks page). Docs in docs/PAGES-earningfreemoney.co.uk.md and docs/PAGES-aimovieseller.co.uk.md. Merged to main; live only after the files reach the server or the Cloudflare Pages move.
+
+2026-12-17 — Moved earningfreemoney, manvanwithequipment, aimovieseller from uk-vps nginx containers to Cloudflare Pages (projects of the same names). preview/<domain>/ is what Pages serves; manvanwithequipment got the live box files (privacy, terms, ga-consent.js) plus 404.html. DNS apex and www CNAME to <project>.pages.dev. Box containers stopped, files kept for rollback.
 
 ## Competitors
 TBC
