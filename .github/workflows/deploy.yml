@@ -1,37 +1,74 @@
 name: Deploy
 
-# Triggers a Hostinger redeploy after a successful build.
+# Since 17 Dec 2026 these three sites are served by Cloudflare Pages, not by uk-vps.
+# Each folder preview/<domain>/ is the exact site. A push to main that touches one of them
+# uploads that folder to its Pages project (direct upload, free plan).
 #
-# Hostinger Docker Manager exposes a rebuild webhook per project. Put its URL in
-# a repo secret named HOSTINGER_DEPLOY_HOOK, then this fires it on every push to
-# main. If you deploy by pulling the repo on the server instead, swap the curl
-# step for an SSH step (commented below).
+#   preview/earningfreemoney.co.uk     -> Pages project earningfreemoney
+#   preview/manvanwithequipment.co.uk  -> Pages project manvanwithequipment
+#   preview/aimovieseller.co.uk        -> Pages project aimovieseller
+#
+# Needs two secrets: CLOUDFLARE_API_TOKEN (Account > Cloudflare Pages > Edit) and
+# CLOUDFLARE_ACCOUNT_ID. Without them the job prints a notice and does nothing, so the
+# site stays on its last upload. Manual upload: Cloudflare dashboard > Workers & Pages >
+# project > Create deployment > upload the folder. Rollback: dashboard > Deployments >
+# older deployment > Rollback. See BRIEF.md.
 on:
-  workflow_run:
-    workflows: [CI]
-    types: [completed]
+  push:
     branches: [main]
+    paths:
+      - 'preview/earningfreemoney.co.uk/**'
+      - 'preview/manvanwithequipment.co.uk/**'
+      - 'preview/aimovieseller.co.uk/**'
+      - '.github/workflows/deploy.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: pages-deploy
+  cancel-in-progress: false
 
 jobs:
-  redeploy:
-    if: ${{ github.event.workflow_run.conclusion == 'success' }}
+  pages:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        include:
+          - domain: earningfreemoney.co.uk
+            project: earningfreemoney
+          - domain: manvanwithequipment.co.uk
+            project: manvanwithequipment
+          - domain: aimovieseller.co.uk
+            project: aimovieseller
     env:
-      # secrets can't be read directly in an `if:` — surface it as env first.
-      DEPLOY_HOOK: ${{ secrets.HOSTINGER_DEPLOY_HOOK }}
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
     steps:
-      - name: Trigger Hostinger rebuild
-        if: ${{ env.DEPLOY_HOOK != '' }}
-        run: curl -fsSL -X POST "$DEPLOY_HOOK"
+      - uses: actions/checkout@v4
 
-      # --- Alternative: SSH pull + rebuild on the VPS ------------------------
-      # - name: Deploy over SSH
-      #   uses: appleboy/ssh-action@v1
-      #   with:
-      #     host: srv1569293.hstgr.cloud
-      #     username: root
-      #     key: ${{ secrets.VPS_SSH_KEY }}
-      #     script: |
-      #       cd /srv/ruhul-sites
-      #       git pull
-      #       docker compose up -d --build
+      - name: Check robots and sitemaps
+        run: node scripts/check-sitemaps.mjs preview
+
+      - name: Upload to Cloudflare Pages
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "::notice::No Cloudflare secrets in this repo, ${{ matrix.domain }} not uploaded. Upload by hand in the dashboard (see BRIEF.md)."
+            exit 0
+          fi
+          npx --yes wrangler@4 pages deploy "preview/${{ matrix.domain }}" \
+            --project-name "${{ matrix.project }}" --branch main \
+            --commit-hash "$GITHUB_SHA" --commit-dirty=true
+
+      - name: Live check
+        if: env.CLOUDFLARE_API_TOKEN != ''
+        run: |
+          sleep 20
+          for p in / /contact/ /privacy/ /terms/ /robots.txt /sitemap.xml; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' "https://${{ matrix.domain }}$p")
+            echo "$p $code"; [ "$code" = 200 ] || exit 1
+          done
+          grep -q "Sitemap: https://${{ matrix.domain }}/sitemap.xml" <(curl -s "https://${{ matrix.domain }}/robots.txt")

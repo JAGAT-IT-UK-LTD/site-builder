@@ -1,0 +1,42 @@
+# BRIEF, site-builder
+
+## কী
+এক repo থেকে কয়েকটা ছোট static site। এখানে তিনটা live site এর আসল file আছে `preview/<domain>/` এ:
+earningfreemoney.co.uk (home, guides hub, ৩টা guide, contact, privacy, terms), aimovieseller.co.uk (home, /brief/ form যা n8n webhook এ যায়, /brief/thanks/, contact, privacy, terms), manvanwithequipment.co.uk (home, contact, privacy, terms)। প্রতিটায় 404, robots.txt, sitemap। কোনো login বা payment নেই। পাতার তালিকা `docs/PAGES.md` আর `docs/PAGES-<domain>.md`।
+
+`site/` এর Astro template এখন savemoneytricks.co.uk এর জন্য। এই তিনটা site Astro দিয়ে আবার build করবে না: main এর template সব domain এ savemoneytricks এর ৪৫টা guide আর তার llms.txt ঢুকিয়ে দেয়। এই তিনটার আসল উৎস `preview/<domain>/`।
+
+## কোথায় চলে (১৭ ডিসেম্বর ২০২৬ থেকে)
+1. Host: Cloudflare Pages, free plan, account `3799dd28…` (Ruhulsedu001)। uk-vps আর এদের চালায় না।
+   | Site | Pages project | pages.dev |
+   |---|---|---|
+   | earningfreemoney.co.uk, www | earningfreemoney | https://earningfreemoney.pages.dev |
+   | manvanwithequipment.co.uk, www | manvanwithequipment | https://manvanwithequipment.pages.dev |
+   | aimovieseller.co.uk, www | aimovieseller | https://aimovieseller.pages.dev |
+2. DNS: প্রতিটা zone এ apex আর www এখন proxied CNAME, `<project>.pages.dev` এ। আগে ছিল apex A 72.62.213.196 আর www CNAME apex। MX, SPF, DKIM, DMARC, Google TXT ছোঁয়া হয়নি।
+3. Email obfuscation zone এ চালু, তাই live HTML এ mailto link Cloudflare এর `/cdn-cgi/l/email-protection` হয়ে যায়। File এ mailto ঠিক আছে।
+4. Zone এ Cloudflare managed robots.txt (AI crawl control) চালু, তাই live robots.txt এর উপরে Cloudflare এর লেখা AI bot block তালিকা থাকে, নিচে আমাদের Sitemap লাইন। GEO এর জন্য এটা বন্ধ করা দরকার কিনা Manager ঠিক করবে।
+
+## Deploy
+1. `preview/<domain>/` এ বদলাও, PR, main এ merge।
+2. `.github/workflows/deploy.yml` main এ push হলে বদলানো folder টা `wrangler pages deploy` দিয়ে upload করে, তারপর live এ ৬টা path 200 কিনা দেখে।
+3. এর জন্য repo বা org secret লাগে: `CLOUDFLARE_API_TOKEN` (Account > Cloudflare Pages > Edit) আর `CLOUDFLARE_ACCOUNT_ID`। ১৭ ডিসেম্বর এখনো নেই, তাই workflow শুধু notice দেয়, upload করে না।
+4. Secret না থাকলে হাতে: Cloudflare dashboard > Workers & Pages > project > Create deployment > Production > folder এর zip upload।
+5. Upload এর পরে robots.txt আর sitemap edge cache এ ৪ ঘণ্টা থাকতে পারে: zone > Caching > Purge।
+6. `node scripts/check-sitemaps.mjs preview` সবুজ না হলে merge না।
+
+## Rollback
+1. পুরনো Pages deploy এ ফেরা: dashboard > project > Deployments > আগের deployment > Rollback to this deployment।
+2. পুরো box এ ফেরা (৭ দিন রাখা): uk-vps এ container গুলো থামানো আছে, file আছে `/root/<name>/site/`, compose `/root/<name>/docker-compose.yml`।
+   `docker update --restart=unless-stopped <name> && docker compose -f /root/<name>/docker-compose.yml start`
+   তারপর DNS: apex কে A 72.62.213.196 proxied, www কে CNAME apex proxied। Box এর file এ পুরনো robots.txt (REPLACE_DOMAIN) আছে, ফেরালে `preview/<domain>/` থেকে robots.txt আর sitemap.xml copy করো।
+
+## হয়েছে
+1. ১৫ ডিসেম্বর ২০২৬, PR #35: robots.txt এ আসল domain, /sitemap.xml, CI check।
+2. ১৭ ডিসেম্বর ২০২৬ (PR #39): তিনটা site uk-vps থেকে Cloudflare Pages এ। প্রথমে box এর live file হুবহু Pages এ তুলে DNS বদলানো হয়, pages.dev এ পাতা box এর file এর সাথে byte by byte মিলেছে। তারপর একই দিনে PR #38 এর নতুন content (earningfreemoney, aimovieseller) Pages এ preview হয়ে production এ, প্রতিটা file live এ apex আর www দুটোতেই 200। manvanwithequipment এ box এর file (privacy, terms, ga-consent.js) repo তে আনা হয়েছে। তিনটাতেই নিজের 404.html, /sitemap.xml 200, robots.txt এ আসল Sitemap লাইন। Box এর ৩টা container থামানো, restart=no।
+
+## অপ্রমাণিত, পরের কাজ
+1. Deploy secret (`CLOUDFLARE_API_TOKEN`, Pages Edit) বসানো, তারপর একবার workflow চালিয়ে দেখা।
+2. manvanwithequipment এর privacy পাতায় লেখা "no cookies, no analytics", অথচ প্রতিটা পাতায় `ga-consent.js` GA4 banner দেখায়। Privacy লেখা আর banner মেলাতে হবে (content এর কাজ)।
+3. aimovieseller এর /brief/ form n8n এ যায়; এই move এর সময় form পাঠিয়ে দেখা হয়নি।
+4. ২৪ ডিসেম্বরের পরে box এর পুরনো container আর folder সরানো (R এর হ্যাঁ সহ, মোছা বলে)।
