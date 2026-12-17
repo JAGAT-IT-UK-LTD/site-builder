@@ -12,6 +12,7 @@ from urllib.parse import quote
 ROOT = Path(__file__).resolve().parent.parent / "preview" / "adminruhulamin.co.uk" / "preview"
 P = "/preview"  # path prefix while this is a preview
 EMAIL = "info@adminruhulamin.co.uk"
+V = "20261217c"  # bump when site.css or a script changes: Cloudflare keeps .js and .css for 7 days
 BODY = "Hi Ruhul,\n\nMy business:\nWhat I need built:\nA website or app I like:\nBest way to reach me:\n"
 
 
@@ -30,7 +31,7 @@ def head(title: str, desc: str, path: str) -> str:
 <link rel="icon" href="{P}/favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#0b0b0b">
 <link rel="preload" href="{P}/assets/fonts/schibsted-var-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{P}/site.css">
+<link rel="stylesheet" href="{P}/site.css?v={V}">
 <script>document.documentElement.classList.remove('no-js')</script>
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
@@ -56,7 +57,7 @@ def foot() -> str:
 <div class="mark">{WORDMARK}</div>
 <p class="legal">Ruhul Amin is a trading name of JAGAT IT UK LTD.</p>
 </div></footer>
-<script src="{P}/site.js" defer></script>
+<script src="{P}/site.js?v={V}" defer></script>
 <script src="/ga-consent.js" data-ga="G-CKCB9RMVHW" defer></script>
 </body></html>
 """
@@ -222,8 +223,8 @@ def home() -> str:
 </div></section>
 </main>
 <script type="importmap">{{"imports":{{"three":"/demos/vendor/three.module.min.js","three/addons/":"/demos/vendor/addons/"}}}}</script>
-<script type="module" src="{P}/phone3d.js"></script>
-<script type="module" src="{P}/car3d.js"></script>
+<script type="module" src="{P}/phone3d.js?v={V}"></script>
+<script type="module" src="{P}/car3d.js?v={V}"></script>
 """ + foot()
 
 
