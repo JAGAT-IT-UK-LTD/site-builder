@@ -32,7 +32,6 @@
         document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
       });
       if (focus) tab.focus();
-      if (window.innerWidth < 900) tab.scrollIntoView({ block: 'nearest', inline: 'center', behavior: reduced ? 'auto' : 'smooth' });
     }
     tabs.forEach(function (t, i) {
       t.addEventListener('click', function () { select(t, false); });

@@ -23,7 +23,7 @@ ROOT = Path(__file__).resolve().parent.parent / "preview" / "adminruhulamin.co.u
 SITE = "https://adminruhulamin.co.uk"
 S = "/static"
 EMAIL = "info@adminruhulamin.co.uk"
-V = "20261217live2"
+V = "20261217live3"
 TODAY = "2026-12-17"
 INDEXNOW_TOKEN = "a7c3e19f5b2d48e6906f1d3c8b47e2a5"  # public by design: IndexNow serves it at /<value>.txt  gitleaks:allow
 GITHUB = "https://github.com/JAGAT-IT-UK-LTD"
@@ -277,10 +277,10 @@ def home():
                 "Websites, apps, online shops, booking, AI assistants and software for UK businesses. See a free working preview on your phone first.", "/", home_ld) + f"""
 <main id="main">
 <section class="hero"><div class="frame">
-<h1 class="rise">Websites, apps and AI</h1>
-<p class="hook rise" style="--d:80ms">See it working on your phone <mark>before you pay anything.</mark></p>
-<p class="sub rise" style="--d:140ms">For UK salons, trades, clinics, shops and start-ups. We design it, build it, launch it and look after it.</p>
-<div class="cta rise" style="--d:200ms"><a class="btn" href="{mailto('Free preview for my business')}">Ask for my free preview <span class="arr" aria-hidden="true">&rarr;</span></a><small>Reply the same working day, Monday to Friday.</small></div>
+<h1>Websites, apps and AI</h1>
+<p class="hook">See it working on your phone <mark>before you pay anything.</mark></p>
+<p class="sub">For UK salons, trades, clinics, shops and start-ups. We design it, build it, launch it and look after it.</p>
+<div class="cta"><a class="btn" href="{mailto('Free preview for my business')}">Ask for my free preview <span class="arr" aria-hidden="true">&rarr;</span></a><small>Reply the same working day, Monday to Friday.</small></div>
 <div class="stage" aria-label="Our own live products on a phone you can turn">
 <div class="side l">{side(PRODUCTS[:3], 0)}</div>
 <div><div class="phone3d" id="phone3d" data-src="{S}/phone3d.js?v={V}" data-products="{prod_json}">
@@ -353,8 +353,8 @@ def home():
 # ---------- shared bits for inner pages ----------
 def page(path, title, desc, h1, intro, body, extra="", robots=""):
     return head(title, desc, path, extra, robots) + f"""<main id="main" class="page"><div class="frame">
-<h1 class="rise">{h1}</h1>
-<p class="intro rise" style="--d:80ms">{intro}</p>
+<h1>{h1}</h1>
+<p class="intro">{intro}</p>
 {body}
 </div></main>
 """ + foot()
