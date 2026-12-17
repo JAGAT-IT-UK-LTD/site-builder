@@ -73,6 +73,8 @@ Last push 2026-07-27. Description: TBC
 
 2026-12-17 — Moved earningfreemoney, manvanwithequipment, aimovieseller from uk-vps nginx containers to Cloudflare Pages (projects of the same names). preview/<domain>/ is what Pages serves; manvanwithequipment got the live box files (privacy, terms, ga-consent.js) plus 404.html. DNS apex and www CNAME to <project>.pages.dev. Box containers stopped, files kept for rollback.
 
+2026-12-17: manvanwithequipment.co.uk rebuilt as a man and van booking service (R's order 17 Dec): home with real photos (Unsplash) and a one time van animation, /quote/ form (postcodes, date, time, van, people, items, contact, Terms tick, honeypot and timer) to n8n workflow Yw2xRiGEAsRXaOSC which stores in data table van_quote_leads and mails support@jagatitlimited.com, /quote/thanks/, new Terms for bookings, privacy made true for GA4 after consent, llms.txt, sitemap. Prices £5 under the median of six UK firms' own price pages (docs/VAN-PRICE-RESEARCH.md). Agent: Claude (Manager subagent).
+
 ## Competitors
 TBC
 
