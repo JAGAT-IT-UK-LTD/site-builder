@@ -6,6 +6,7 @@ A path without the trailing slash gets a 308 to the slash form. Unknown paths ge
 - earningfreemoney.co.uk: page list and links in `docs/PAGES-earningfreemoney.co.uk.md`.
 - aimovieseller.co.uk: page list and links in `docs/PAGES-aimovieseller.co.uk.md`.
 - manvanwithequipment.co.uk: page list and links in `docs/PAGES-manvanwithequipment.co.uk.md` (rebuilt 17 Dec 2026 as a man and van booking service).
+- adminruhulamin.co.uk (not on Pages: static nginx on uk-vps): page list, links and the /preview/ redesign in `docs/PAGES-adminruhulamin.co.uk.md`.
 
 ## Walked on 17 Dec 2026
 

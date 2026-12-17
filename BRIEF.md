@@ -17,6 +17,12 @@ earningfreemoney.co.uk (home, guides hub, ৩টা guide, contact, privacy, ter
 3. Email obfuscation zone এ চালু, তাই live HTML এ mailto link Cloudflare এর `/cdn-cgi/l/email-protection` হয়ে যায়। File এ mailto ঠিক আছে।
 4. Zone এ Cloudflare managed robots.txt (AI crawl control) চালু, তাই live robots.txt এর উপরে Cloudflare এর লেখা AI bot block তালিকা থাকে, নিচে আমাদের Sitemap লাইন। GEO এর জন্য এটা বন্ধ করা দরকার কিনা Manager ঠিক করবে।
 
+## adminruhulamin.co.uk (১৭ ডিসেম্বর ২০২৬)
+1. চলে uk-vps এর static nginx container `adminruhulamin` এ, files `/root/adminruhulamin/site` (read only mount)। Box এর copy git এর চেয়ে অনেক এগিয়ে ছিল, PR #41 এ পুরোটা `preview/adminruhulamin.co.uk/` এ আনা হয়েছে। এখন থেকে আগে git, তারপর box এ copy (dated backup সহ)। Pages বা deploy.yml এ নেই।
+2. Live এ ঠিক হয়েছে (PR #41): প্রতিটা পাতার footer এ "Ruhul Amin is a trading name of JAGAT IT UK LTD.", company number, ICO, ঠিকানা শুধু Terms, Privacy, Contact এ; "pay only when happy" ধরনের সব লাইন সরানো; beauty demo phone এ পাশে বেরিয়ে যেত, ঠিক।
+3. নতুন design `/preview/` এ, R এর হ্যাঁর অপেক্ষায়। Generator `scripts/gen-admin-preview.py`, পাতার তালিকা `docs/PAGES-adminruhulamin.co.uk.md`। হ্যাঁ পেলে root এ বসানো।
+4. অপ্রমাণিত: preview এর mailto বাটন আসল mail app এ খুলে পাঠানো হয়নি; Lighthouse মাপা হয়নি।
+
 ## Deploy
 1. `preview/<domain>/` এ বদলাও, PR, main এ merge।
 2. `.github/workflows/deploy.yml` main এ push হলে বদলানো folder টা `wrangler pages deploy` দিয়ে upload করে, তারপর live এ ৬টা path 200 কিনা দেখে।
