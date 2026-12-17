@@ -2,7 +2,7 @@
 
 ## কী
 এক repo থেকে কয়েকটা ছোট static site। এখানে তিনটা live site এর আসল file আছে `preview/<domain>/` এ:
-earningfreemoney.co.uk (home, guides hub, ৩টা guide, contact, privacy, terms), aimovieseller.co.uk (home, /brief/ form যা n8n webhook এ যায়, /brief/thanks/, contact, privacy, terms), manvanwithequipment.co.uk (home, contact, privacy, terms)। প্রতিটায় 404, robots.txt, sitemap। কোনো login বা payment নেই। পাতার তালিকা `docs/PAGES.md` আর `docs/PAGES-<domain>.md`।
+earningfreemoney.co.uk (home, guides hub, ৩টা guide, contact, privacy, terms), aimovieseller.co.uk (home, /brief/ form যা n8n webhook এ যায়, /brief/thanks/, contact, privacy, terms), manvanwithequipment.co.uk (man and van booking service: home, /quote/ form যা n8n webhook এ যায়, /quote/thanks/, contact, privacy, terms; pages `scripts/gen-manvan.py` দিয়ে তৈরি)। প্রতিটায় 404, robots.txt, sitemap। কোনো login বা payment নেই। পাতার তালিকা `docs/PAGES.md` আর `docs/PAGES-<domain>.md`।
 
 `site/` এর Astro template এখন savemoneytricks.co.uk এর জন্য। এই তিনটা site Astro দিয়ে আবার build করবে না: main এর template সব domain এ savemoneytricks এর ৪৫টা guide আর তার llms.txt ঢুকিয়ে দেয়। এই তিনটার আসল উৎস `preview/<domain>/`।
 
@@ -37,6 +37,7 @@ earningfreemoney.co.uk (home, guides hub, ৩টা guide, contact, privacy, ter
 
 ## অপ্রমাণিত, পরের কাজ
 1. Deploy secret (`CLOUDFLARE_API_TOKEN`, Pages Edit) বসানো, তারপর একবার workflow চালিয়ে দেখা।
-2. manvanwithequipment এর privacy পাতায় লেখা "no cookies, no analytics", অথচ প্রতিটা পাতায় `ga-consent.js` GA4 banner দেখায়। Privacy লেখা আর banner মেলাতে হবে (content এর কাজ)।
-3. aimovieseller এর /brief/ form n8n এ যায়; এই move এর সময় form পাঠিয়ে দেখা হয়নি।
+2. ঠিক হয়েছে ১৭ ডিসেম্বর: manvanwithequipment এর privacy এখন সত্যি বলে (GA4 শুধু Accept এর পরে লোড হয়, ga-consent.js বদলানো)। aimovieseller এর /brief/ form PR #38 এ TEST দিয়ে পাঠানো, n8n table এ row আর mail দেখা।
+3. manvanwithequipment: driver খোঁজা আর গ্রাহককে ফোন করা এখন মানুষের কাজ। Lead আসে support@jagatitlimited.com এ আর n8n table `van_quote_leads` এ। দাম `docs/VAN-PRICE-RESEARCH.md`।
+5. Zone এর Cloudflare managed robots.txt AI bot block করে; GEO আগে নিয়মে এটা বন্ধ করা উচিত কিনা Manager ঠিক করবে।
 4. ২৪ ডিসেম্বরের পরে box এর পুরনো container আর folder সরানো (R এর হ্যাঁ সহ, মোছা বলে)।
