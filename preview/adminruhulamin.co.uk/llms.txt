@@ -1,0 +1,120 @@
+# Ruhul Amin (adminruhulamin.co.uk)
+
+> Websites, mobile apps, online shops, booking systems, AI assistants, AI call answering, software and API work for UK businesses, by Ruhul Amin, a trading name of JAGAT IT UK LTD. Every build starts with a free preview the customer clicks on their phone; one charge is agreed in writing and is due when the build is complete. No VAT is charged.
+
+Contact: info@adminruhulamin.co.uk (reply the same working day, Monday to Friday, UK time). Company details: https://adminruhulamin.co.uk/contact/
+
+## Services and prices
+- [Websites](https://adminruhulamin.co.uk/services/websites/): With us, a business website starts at £495, and a website with online booking and card payments starts at £995. You see a free working preview on your phone before you pay anything.
+- [Mobile apps](https://adminruhulamin.co.uk/services/mobile-apps/): Our customer or staff app is £2,995, with accounts and a database, and we help you publish it to Google Play and the App Store. You try a free preview first.
+- [Online shops](https://adminruhulamin.co.uk/services/online-shops/): Our online shops start at £1,495: product pages, basket, secure card payment, order emails and stock you control from your phone. The preview is free.
+- [Booking systems](https://adminruhulamin.co.uk/services/booking-systems/): From £995 with us: customers pick a time and book themselves, and you get the diary, reminders and card payments in one place. You see it working first, free.
+- [AI assistant](https://adminruhulamin.co.uk/services/ai-assistant/): £495 to set up, then £99 a month. The assistant answers customer questions on your website and WhatsApp from your own prices, services and opening hours.
+- [AI call centre](https://adminruhulamin.co.uk/services/ai-call-centre/): £995 to set up, then £149 a month. Calls are answered in your business name, details and bookings are taken, and every call is summarised to your phone.
+- [Software and dashboards](https://adminruhulamin.co.uk/services/software-dashboards/): Our custom software and dashboards start at £1,495: jobs, customers, staff and money in one place, replacing spreadsheets and paper. You see it working first.
+- [API and database](https://adminruhulamin.co.uk/services/api-database/): From £395 with us: your website, app, payments and tools connected properly, with a database that is backed up and fast.
+- [3D product demos](https://adminruhulamin.co.uk/services/3d-product-demos/): Yes. We build product views customers can turn, zoom and explore in 3D in the phone's browser, with no app to install. The price is quoted after a free preview.
+- Care plans: from £49 a month (plans at £49, £99 and £149): updates, backups, checks and small changes.
+
+## About
+- [About Ruhul Amin](https://adminruhulamin.co.uk/about/): founder of JAGAT IT UK LTD (UK) and Jagat IT (Bangladesh).
+- [3D shop demos](https://adminruhulamin.co.uk/demos/): car, skin care, book and fashion shops in real-time 3D.
+
+## Projects (87, 78 live, status checked 17 December 2026)
+### United Kingdom
+- [Landlord Licence Check](https://landlordlicencecheck.co.uk/): Does a rental in England need a licence: HMO, additional, selective, Article 4. Live. Stack: Next.js, TypeScript, Capacitor, Stripe.
+- [FloodCheck UK](https://floodriskpostcodecheck.co.uk/): Flood risk for an England postcode, with a dated PDF report. Live. Stack: Next.js, TypeScript, Prisma, Stripe.
+- [RadonCheck UK](https://radoncheck.co.uk/): Radon area check by postcode. Live. Stack: JavaScript.
+- [Article4Check UK](https://article4check.projectlists.co.uk/): Article 4 Direction and HMO planning check by postcode. Live. Stack: Next.js, TypeScript, Tailwind.
+- [EPCGuard UK](https://epcrentcheck.co.uk/): Minimum EPC rating to rent, the MEES check for landlords. Live. Stack: Next.js, TypeScript, Drizzle, Stripe.
+- [StayAudit](https://shorttermletcheck.co.uk/): Can this address be a short let: the 90 night rule, Article 4, licences. Live. Stack: Next.js, TypeScript, Prisma, Stripe.
+- [Home Buyer Data Report](https://homebuyer.projectlists.co.uk/): Ten area sections for one postcode: crime, flood, planning, EPC, schools and more. Live. Stack: Next.js, TypeScript, Tailwind.
+- [ListedCheck UK](https://listedcheck.projectlists.co.uk/): Listed building grade and conservation area for a property in England. Live. Stack: Next.js, TypeScript, Capacitor.
+- [TitleCheck](https://titlecheck.projectlists.co.uk/): Last registered sale and tenure for an address, then a full report. Live. Stack: JavaScript.
+- [TreeCheck UK](https://treecheck.projectlists.co.uk/): Is a tree protected: TPO check by postcode. Live. Stack: React, TypeScript, Drizzle, Stripe.
+- [MineShaft Risk UK](https://mineshaft.projectlists.co.uk/): Coal mining risk screening by postcode. Live. Stack: Next.js, TypeScript, Drizzle, Stripe.
+- [BlightCheck UK](https://blightcheck.projectlists.co.uk/): Major projects near a postcode. Live. Stack: Next.js, TypeScript, Drizzle, Stripe.
+- [CILCheck UK](https://cilcheck.projectlists.co.uk/): Community Infrastructure Levy calculator and filing steps. Live. Stack: Next.js, TypeScript, Drizzle, Stripe.
+- [CommonLandCheck UK](https://commonlandcheck.projectlists.co.uk/): Common land, village green and footpaths by postcode. Live. Stack: Next.js, TypeScript, Tailwind.
+- [NearbyRadar UK](https://nearby.projectlists.co.uk/): What is on the public record within a radius of a postcode. Live. Stack: Next.js, TypeScript, Tailwind.
+- [PostcodeIQ](https://postcodeiq.projectlists.co.uk/): Free UK postcode reports. Live. Stack: Next.js, TypeScript, Tailwind.
+- [SmokeZoneCheck UK](https://smokezone.projectlists.co.uk/): Is a home in a smoke control area, and what can be burned. Live. Stack: JavaScript.
+- [Septic Check](https://septiccheck.projectlists.co.uk/): Septic tank rules check: the General Binding Rules. Live. Stack: JavaScript.
+- [LeaseGuard UK](https://leaseguard.projectlists.co.uk/): Finds the ground rent clause in a lease before you offer. Live. Stack: JavaScript.
+- [Vehicles History Check](https://writeoffchecker.co.uk/): MOT history and mileage check by reg for any UK car or van. Live. Stack: Next.js, TypeScript, Prisma, Stripe.
+- [MOTCheck UK](https://motcheck.projectlists.co.uk/): MOT history and mileage timeline by reg. Live. Stack: Next.js, TypeScript, Tailwind.
+- [Bike MOT Check UK](https://bikemotcheckuk.cloud/): Free MOT history for any motorbike, plus a paid full report. Live. Stack: JavaScript (Node.js).
+- [Caravan Register](https://caravanhistorycheck.co.uk/): Caravan and motorhome checks before you buy. Live. Stack: Next.js, TypeScript, Prisma, Stripe.
+- [Boat Register](https://boatregister.co.uk/): UK boat history register by hull number. Live. Stack: Next.js, TypeScript, Prisma, Stripe.
+- [MotorQuote](https://motorhomehistorycheck.co.uk/): AI used car finder, every car checked. Live. Stack: Next.js, TypeScript, Prisma, Stripe.
+- [CarCoverCheck UK](https://carcover.projectlists.co.uk/): Free MOT check, then help to beat an insurance renewal. Live. Stack: Next.js, TypeScript, Prisma.
+- [Plant Check UK](https://plantmachinerycheck.co.uk/): PIN check on plant and machinery before you buy. Live. Stack: JavaScript.
+- [TaxiLicence Check](https://taxilicencecheck.co.uk/): Taxi licence points and offences by council. Live. Stack: JavaScript.
+- [PCNAppeal UK](https://pcnappeal.projectlists.co.uk/): Free parking charge check and appeal help. Live. Stack: Next.js, TypeScript, Tailwind.
+- [Deal Check](https://dealcheck.projectlists.co.uk/): Is this used car advert overpriced. Live. Stack: JavaScript.
+- [EV Battery Check](https://evbattery.projectlists.co.uk/): Used EV battery health report by reg. Live. Stack: JavaScript.
+- [Import Check](https://importcheck.projectlists.co.uk/): Dealer service history by VIN for European imports. Live. Stack: JavaScript.
+- [Salvage Bid](https://salvagebid.projectlists.co.uk/): Predicted salvage auction bid by reg. Live. Stack: JavaScript.
+- [ExTaxi Check](https://extaxi.projectlists.co.uk/): Was this car a taxi: MOT signs and licence report. Live. Stack: JavaScript.
+- [Future Value Check](https://futurevalue.projectlists.co.uk/): Car depreciation over one to three years by reg. Live. Stack: JavaScript.
+- [Mileage Check](https://mileagecheck.projectlists.co.uk/): Is the car's mileage genuine. Live. Stack: JavaScript.
+- [Service History Check](https://servicehistory.projectlists.co.uk/): Dealer service records by reg. Live. Stack: JavaScript.
+- [Car Driving Instructor](https://cardrivinginstructor.co.uk/): Learners tell us when they are free, we find the instructor. Live. Stack: Next.js, TypeScript, Prisma, Stripe.
+- [PhoneCheck](https://imeichecker.co.uk/): IMEI check: is this used phone safe to buy. Live. Stack: Next.js, TypeScript, Prisma, Stripe.
+- [DBSFast UK](https://dbscheck.projectlists.co.uk/): Which DBS check a job needs and what it costs. Live. Stack: Next.js, TypeScript, Tailwind.
+- [DirectorScreen UK](https://directorcheck.projectlists.co.uk/): Company and director check against sanctions and disqualified directors. Live. Stack: Next.js, TypeScript, Tailwind.
+- [CompanyCheck](https://companycheck.projectlists.co.uk/): Read the Companies House register before you pay (demo mode). In progress. Stack: JavaScript.
+- [Life in the UK Mock Tests](https://lifeintheukmocktests.co.uk/): Free mock tests in English, Bangla and Urdu, paid unlimited access. Live. Stack: Next.js, TypeScript, Capacitor, Prisma, Stripe.
+- [SERU Mock Test](https://serumocktestonline.co.uk/): SERU practice for London private hire drivers, English and Bangla. Live. Stack: Next.js, TypeScript, Capacitor, Prisma, Stripe.
+- [SIA Mock Test](https://siamocktests.co.uk/): Practice exams for door supervisors and security. Live. Stack: Next.js, TypeScript, Capacitor, Prisma, Stripe.
+- [CPC Mock Test](https://cpcmocktest.co.uk/): Driver CPC module 2 case studies with answers. Live. Stack: Next.js, TypeScript, Capacitor, Prisma, Stripe.
+- [Car Theory Mock Test](https://cartheory.projectlists.co.uk/): UK car theory practice with Bangla explanations. Live. Stack: Next.js, TypeScript, Capacitor, Prisma, Stripe.
+- [PPL Mock Test](https://pplmocktest.projectlists.co.uk/): UK PPL and LAPL pilot theory practice. Live. Stack: Next.js, TypeScript, Capacitor, Prisma, Stripe.
+- [Drone Mock Test](https://dronemocktest.projectlists.co.uk/): UK A2 CofC and GVC drone theory practice. Live. Stack: Next.js, TypeScript, Capacitor, Prisma, Stripe.
+- [Theory Test Mock UK: All in 1](https://mockhub.projectlists.co.uk/): One app and site for every UK mock and theory test. Live. Stack: Next.js, TypeScript, Capacitor, Prisma, Stripe.
+- [SponsorJobUK](https://sponsorjobuk.com/): UK visa sponsorship jobs, checked against the sponsor register every day. Live. Stack: Next.js, TypeScript, Prisma, Stripe.
+- [TutorJagat UK](https://tutorjagat.co.uk/): Free UK tutor matching with number protection. Live. Stack: Next.js, TypeScript.
+- [Jagat GEO](https://geo.jagatitlimited.com/): Get recommended by AI search, with SEO built in. Live. Stack: Next.js, TypeScript, Tailwind.
+- [SEO Autopilot](https://seo.jagatitlimited.com/): Researched SEO articles for UK service businesses, owner approves before publishing. Live. Stack: TypeScript.
+- [BackOffice Bridge](https://backofficebridge.jagatitlimited.com/): Managed remote assistants for UK accountancy practices and letting agents. Live. Stack: Next.js, TypeScript, PostgreSQL, Stripe.
+- [TakaRate](https://takarate.projectlists.co.uk/): UK to Bangladesh money transfer rates side by side. Live. Stack: Next.js, TypeScript.
+- [ProjectLists](https://projectlists.co.uk/): Hub of our UK checks by reg, postcode or name. Live. Stack: HTML, Python build.
+- [Jagat IT UK](https://gb.jagatitlimited.com/): JAGAT IT UK LTD company site: software, web apps and SaaS. Live. Stack: Next.js, TypeScript, Tailwind.
+- [Man and Van With Equipment](https://manvanwithequipment.co.uk/): Man and van booking with a driver, quote by form. Live. Stack: HTML.
+- [AI Movie Seller](https://aimovieseller.co.uk/): Custom AI video made to your brief. Live. Stack: HTML.
+- [PhoneAnswering.uk](https://phoneanswering.uk/): Calls answered in your business name: early access list. In progress. Stack: Next.js, TypeScript, Stripe.
+- [Care Staff Sync](https://carestaffsync.co.uk/): Rota, carer app and invoicing for care agencies: early access. In progress. Stack: HTML.
+- Jagat Data API: UK open data and our own datasets by one API key. In progress. Stack: TypeScript.
+- [EarningMoneyOnline](https://earningmoneyonline.co.uk/): Guides to earning and saving money online in the UK. Live. Stack: HTML.
+- [Earning Free Money](https://earningfreemoney.co.uk/): Free ways to earn money in the UK, checked. Live. Stack: HTML.
+- [Save Money Tricks](https://savemoneytricks.co.uk/): Money saving tips for the UK. Live. Stack: Astro.
+- [Bangla Khobor UK](https://ainewspaper.projectlists.co.uk/): Daily Bangla news for Bangladeshis in the UK, every item with source and date. Live. Stack: JavaScript.
+- MotoMate: Reminds UK drivers before MOT, road tax and insurance dates. In progress. Stack: Flutter, Dart.
+- DoseNudge: Medicine reminder app, Android first. In progress. Stack: Flutter, Dart.
+- QuickBite UK: Food delivery: customer, restaurant and driver apps with an API. In progress. Stack: Flutter, Dart, Node.js.
+### Bangladesh
+- [TutorJagat](https://tutorjagat.com/): Free tuition media: checked tutors in your own area. Live. Stack: Next.js, TypeScript, Tailwind.
+- [MarriageJagat](https://marriagejagat.com/): Islamic marriage media for Bangladesh. Live. Stack: Next.js, TypeScript, Tailwind.
+- [RentJagat](https://rentjagat.com/): Admin checked house rent listings across Bangladesh, no broker. Live. Stack: Next.js, TypeScript, Tailwind.
+- [DriverJagat](https://driver.jagatitlimited.com/): Driver jobs, admin moderated, no media fee. Live. Stack: Next.js, TypeScript, Tailwind.
+- [GhorJagat](https://ghorjagat.com/): Flat and house sale listings across Bangladesh. In progress. Stack: Next.js, TypeScript, Tailwind.
+- [Training Jagat](https://training.jagatitlimited.com/): Live online courses on running a call centre and an AI call centre. Live. Stack: Next.js, TypeScript, Capacitor, Tailwind.
+- [247 Call Receiver](https://247callreceiver.jagatitlimited.com/): Calls answered on an 096 number for small businesses. Live. Stack: Next.js, TypeScript, Prisma.
+- [Jagat Marketing](https://marketing.jagatitlimited.com/): Promotion tasks for Jagat sites with human checked proof. Live. Stack: TypeScript.
+- [Jagat IT](https://jagatitlimited.com/): Jagat IT company site: services, products and careers. Live. Stack: Next.js, TypeScript, Tailwind.
+- [Jagat IT Bangladesh](https://bd.jagatitlimited.com/): Every Jagat service in one place, in Bangla. Live. Stack: Next.js, TypeScript.
+- Jagat app: One store app for the Jagat services in Bangladesh. In progress. Stack: Capacitor, JavaScript.
+### Middle East
+- [Tajrib](https://tajrib.adminruhulamin.co.uk/): Saudi driving theory mock test, free questions. Live. Stack: HTML, JavaScript, PWA.
+- [Tarkhis](https://tarkhis.adminruhulamin.co.uk/): Dubai RTA and SIRA mock tests. Live. Stack: HTML, JavaScript, PWA.
+- [Istiqsa](https://istiqsa.adminruhulamin.co.uk/): Saudi salary, rent and end of service calculator. Live. Stack: HTML, JavaScript, PWA.
+- [Muhaqqiq](https://muhaqqiq.adminruhulamin.co.uk/): Check a UAE company, trade licence and VAT TRN. Live. Stack: HTML, JavaScript, PWA.
+- [Ihtiyat](https://ihtiyat.adminruhulamin.co.uk/): Check a Gulf job offer before you pay anything. Live. Stack: HTML, JavaScript, PWA.
+- [Tamrin](https://tamrin.adminruhulamin.co.uk/): IELTS and PMP practice, every answer explained in Bangla. Live. Stack: HTML, JavaScript, PWA.
+
+## Pages
+- [Projects](https://adminruhulamin.co.uk/projects/)
+- [Services](https://adminruhulamin.co.uk/services/)
+- [Contact](https://adminruhulamin.co.uk/contact/)
+- [Terms](https://adminruhulamin.co.uk/terms/)
+- [Privacy](https://adminruhulamin.co.uk/privacy/)

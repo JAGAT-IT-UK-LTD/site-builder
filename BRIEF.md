@@ -21,6 +21,7 @@ earningfreemoney.co.uk (home, guides hub, ৩টা guide, contact, privacy, ter
 1. চলে uk-vps এর static nginx container `adminruhulamin` এ, files `/root/adminruhulamin/site` (read only mount)। Box এর copy git এর চেয়ে অনেক এগিয়ে ছিল, PR #41 এ পুরোটা `preview/adminruhulamin.co.uk/` এ আনা হয়েছে। এখন থেকে আগে git, তারপর box এ copy (dated backup সহ)। Pages বা deploy.yml এ নেই।
 2. Live এ ঠিক হয়েছে (PR #41): প্রতিটা পাতার footer এ "Ruhul Amin is a trading name of JAGAT IT UK LTD.", company number, ICO, ঠিকানা শুধু Terms, Privacy, Contact এ; "pay only when happy" ধরনের সব লাইন সরানো; beauty demo phone এ পাশে বেরিয়ে যেত, ঠিক।
 3. নতুন design ১৭ ডিসেম্বর live, R এর হ্যাঁ (Manager এর মাধ্যমে)। Generator `scripts/gen-adminruhulamin.py`, shared file `/static/`, পাতার তালিকা `docs/PAGES-adminruhulamin.co.uk.md`। `/preview/*` এখন root এ redirect। পুরনো design box এ `site.bak-20261217-newdesign`।
+5. ১৭ ডিসেম্বর রাতে (R এর কথা, Manager এর মাধ্যমে): ৯টা service পাতা (প্রশ্নের title, FAQPage JSON-LD), `/projects/` (UK, বাংলাদেশ, মধ্যপ্রাচ্য, status আর stack, repo র BRIEF আর curl থেকে, তথ্য `scripts/adminruhulamin_data.py`), `/about/` (Person আর Organization JSON-LD), `llms.txt`, IndexNow key, home এ ঘোরানো দোকানের ring (CSS 3D, WebGL ছাড়া), গাড়ির 3D home থেকে সরানো, phone এর three.js শুধু পর্দায় এলে লোড হয়।
 4. অপ্রমাণিত: preview এর mailto বাটন আসল mail app এ খুলে পাঠানো হয়নি; Lighthouse মাপা হয়নি।
 
 ## Deploy
