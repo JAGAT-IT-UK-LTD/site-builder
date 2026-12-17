@@ -131,8 +131,9 @@ if (renderer) {
 
   show = async i => {
     if (i === current && scrMat.map) return;
-    const t = await tex(i);
     current = i; setCaption(i);
+    const t = await tex(i);
+    if (current !== i) return;
     if (reduced || !scrMat.map) { scrMat.map = t; scrMat.needsUpdate = true; return; }
     pendingSwap = i; spinFrom = spin; spinTo = spin + Math.PI * 2; spinT = 0; kick();
   };
