@@ -279,6 +279,7 @@ footer.site .legal{margin-top:16px;font-size:var(--step-small);color:var(--on-bl
 .ring{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d;will-change:transform}
 .ring-item{position:absolute;left:calc(var(--w) / -2);top:calc(var(--h) / -2);width:var(--w);height:var(--h);--w:clamp(170px,22vw,240px);--h:calc(var(--w) * 1.5);display:flex;flex-direction:column;background:#fff;color:var(--ink);text-decoration:none;backface-visibility:hidden;-webkit-backface-visibility:hidden;transform:rotateY(calc(var(--i) * var(--step))) translateZ(var(--r));transition:filter .3s}
 .ring-item img{width:100%;aspect-ratio:1/1;object-fit:cover;pointer-events:none}
+.ring-item{-webkit-user-drag:none}
 .ri-text{padding:10px 12px;display:flex;flex-direction:column;gap:2px}
 .ri-text b{font-size:1rem;line-height:1.2}
 .ri-text span{font-size:var(--step-small);color:var(--soft)}
