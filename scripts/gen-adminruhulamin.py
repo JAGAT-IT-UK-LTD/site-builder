@@ -1,18 +1,22 @@
 #!/usr/bin/env python3
-"""Builds the new adminruhulamin.co.uk design under preview/adminruhulamin.co.uk/preview/.
-
-Static pages, one shared header and footer. Run from the repo root:
-    python3 scripts/gen-admin-preview.py
-The pages carry noindex while they live under /preview/. When R says yes, the same
-pages move to the site root (drop the /preview prefix and the noindex line).
+"""Builds the adminruhulamin.co.uk pages (design approved by R, 17 Dec 2026) into
+preview/adminruhulamin.co.uk/. Static pages, one shared header and footer.
+Run from the repo root:
+    python3 scripts/gen-adminruhulamin.py
+Shared files live in /static/ (site.css, site.js, phone3d.js, car3d.js, fonts, work screenshots).
+Bump V whenever a file in /static/ changes: Cloudflare keeps .css and .js for 7 days.
+The 3D demo pages under /demos/<name>/ and /dua-audio/ are hand-made and not generated here.
+/preview/* are redirect pages kept for links R and the Manager already have.
 """
 from pathlib import Path
 from urllib.parse import quote
 
-ROOT = Path(__file__).resolve().parent.parent / "preview" / "adminruhulamin.co.uk" / "preview"
-P = "/preview"  # path prefix while this is a preview
+ROOT = Path(__file__).resolve().parent.parent / "preview" / "adminruhulamin.co.uk"
+SITE = "https://adminruhulamin.co.uk"
+S = "/static"  # shared files
+P = ""  # path prefix (was "/preview" while R judged the design)
 EMAIL = "info@adminruhulamin.co.uk"
-V = "20261217c"  # bump when site.css or a script changes: Cloudflare keeps .js and .css for 7 days
+V = "20261217live1"  # bump when site.css or a script changes: Cloudflare keeps .js and .css for 7 days
 BODY = "Hi Ruhul,\n\nMy business:\nWhat I need built:\nA website or app I like:\nBest way to reach me:\n"
 
 
@@ -23,20 +27,26 @@ def mailto(subject: str) -> str:
 NAV = [("Services", f"{P}/#services"), ("Work", f"{P}/#work"), ("3D shops", f"{P}/demos/"), ("Prices", f"{P}/#prices"), ("Contact", f"{P}/contact/")]
 
 
-def head(title: str, desc: str, path: str) -> str:
+def head(title: str, desc: str, path: str, extra: str = "") -> str:
+    url = SITE + path
     return f"""<!DOCTYPE html>
 <html lang="en-GB" class="no-js"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{title}</title><meta name="description" content="{desc}">
-<meta name="robots" content="noindex, nofollow">
-<link rel="icon" href="{P}/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="{url}">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="author" content="Ruhul Amin">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Ruhul Amin"><meta property="og:locale" content="en_GB">
+<meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:url" content="{url}">
+<meta property="og:image" content="{SITE}/og-founder.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Ruhul Amin, founder of JAGAT IT UK LTD">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{SITE}/og-founder.jpg">{extra}
 <meta name="theme-color" content="#0b0b0b">
-<link rel="preload" href="{P}/assets/fonts/schibsted-var-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{P}/site.css?v={V}">
+<link rel="preload" href="{S}/fonts/schibsted-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{S}/site.css?v={V}">
 <script>document.documentElement.classList.remove('no-js')</script>
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="bar"><div class="frame">
-<a class="word" href="{P}/"><img src="{P}/favicon.svg" alt="" width="32" height="32">Ruhul Amin</a>
+<a class="word" href="{P}/"><img src="/favicon.svg" alt="" width="32" height="32">Ruhul Amin</a>
 <nav aria-label="Main">{''.join(f'<a href="{h}"' + (' aria-current="page"' if h.rstrip("/").endswith(path.rstrip("/")) and path not in ("/", "") else '') + f'>{n}</a>' for n, h in NAV)}</nav>
 <a class="btn" href="{mailto('Free preview for my business')}">Free preview</a>
 </div></header>
@@ -57,7 +67,7 @@ def foot() -> str:
 <div class="mark">{WORDMARK}</div>
 <p class="legal">Ruhul Amin is a trading name of JAGAT IT UK LTD.</p>
 </div></footer>
-<script src="{P}/site.js?v={V}" defer></script>
+<script src="{S}/site.js?v={V}" defer></script>
 <script src="/ga-consent.js" data-ga="G-CKCB9RMVHW" defer></script>
 </body></html>
 """
@@ -130,14 +140,14 @@ def home() -> str:
         f'<button type="button" data-pick="{start + i}" aria-pressed="{"true" if start + i == 0 else "false"}"><b>{n}</b><span>{d}</span></button>'
         for i, (k, n, d, u, h) in enumerate(items))
     picks = "".join(f'<button type="button" data-pick="{i}" aria-pressed="{"true" if i == 0 else "false"}">{n}</button>' for i, (k, n, d, u, h) in enumerate(PRODUCTS))
-    prod_json = "[" + ",".join(f'{{"img":"{P}/assets/work/{k}.webp","name":"{n}","url":"{u}","host":"{h}"}}' for k, n, d, u, h in PRODUCTS) + "]"
+    prod_json = "[" + ",".join(f'{{"img":"{S}/work/{k}.webp","name":"{n}","url":"{u}","host":"{h}"}}' for k, n, d, u, h in PRODUCTS) + "]"
 
     tabs, panels = [], []
     for i, s in enumerate(SERVICES):
         sel = "true" if i == 0 else "false"
         tabs.append(f'<button type="button" role="tab" id="t-{s["id"]}" aria-controls="p-{s["id"]}" aria-selected="{sel}" tabindex="{0 if i == 0 else -1}">{s["name"]}</button>')
         if "shot" in s:
-            fig = f'<figure><div class="shot"><img src="{P}/assets/work/{s["shot"]}.webp" alt="{s["link"][1]}: phone screen" width="320" height="692" loading="lazy"></div></figure>'
+            fig = f'<figure><div class="shot"><img src="{S}/work/{s["shot"]}.webp" alt="{s["link"][1]}: phone screen" width="320" height="692" loading="lazy"></div></figure>'
         else:
             fig = f'<figure class="photo"><img src="{s["photo"]}" alt="{s["name"]}" width="960" height="720" loading="lazy"></figure>'
         lis = "".join(f"<li>{x}</li>" for x in s["inc"])
@@ -148,13 +158,14 @@ def home() -> str:
 {fig}</div>''')
 
     tiles = [("w1 wide", "", 0), ("w2", "sage", 1), ("w3", "dark", 2), ("w4", "", 3), ("w5 wide", "dark", 4), ("w6", "sage", 5)]
-    work = "".join(f'''<a class="rise {cls}" href="{PRODUCTS[i][3]}" rel="noopener"><div class="tile {tone}"><img src="{P}/assets/work/{PRODUCTS[i][0]}.webp" alt="{PRODUCTS[i][1]} on a phone" width="320" height="492" loading="lazy"></div><div class="cap"><b>{PRODUCTS[i][1]}</b><span>{PRODUCTS[i][2]}</span></div></a>''' for cls, tone, i in tiles)
+    work = "".join(f'''<a class="rise {cls}" href="{PRODUCTS[i][3]}" rel="noopener"><div class="tile {tone}"><img src="{S}/work/{PRODUCTS[i][0]}.webp" alt="{PRODUCTS[i][1]} on a phone" width="320" height="492" loading="lazy"></div><div class="cap"><b>{PRODUCTS[i][1]}</b><span>{PRODUCTS[i][2]}</span></div></a>''' for cls, tone, i in tiles)
 
     board = "".join(f'<a href="{u}"><img src="{im}" alt="" width="96" height="96" loading="lazy"><div><b>{n}</b><span>{d}</span></div><em>Open in 3D</em></a>' for u, im, n, d in DEMOS)
     rows = "".join(f'<div><b>{n}</b><span class="amt">{a}<small>{s}</small></span><p>{d}</p></div>' for n, a, s, d in PRICES)
 
+    ld = '<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Ruhul Amin","url":"https://adminruhulamin.co.uk/","description":"Websites, mobile apps, online shops, booking systems, AI assistants and software for UK businesses.","email":"info@adminruhulamin.co.uk","areaServed":"GB","image":"https://adminruhulamin.co.uk/og-founder.jpg","founder":{"@type":"Person","name":"Ruhul Amin"},"parentOrganization":{"@type":"Organization","name":"JAGAT IT UK LTD","url":"https://jagatitlimited.com"},"sameAs":["https://github.com/JAGAT-IT-UK-LTD","https://jagatitlimited.com"]}</script>'
     return head("Ruhul Amin: websites, apps and AI for UK businesses",
-                "Websites, apps, online shops, booking, AI assistants and software for UK businesses. See a free working preview on your phone first.", "/") + f"""
+                "Websites, apps, online shops, booking, AI assistants and software for UK businesses. See a free working preview on your phone first.", "/", ld) + f"""
 <main id="main">
 <section class="hero"><div class="frame">
 <h1 class="rise">Websites, apps and AI</h1>
@@ -164,7 +175,7 @@ def home() -> str:
 <div class="stage" aria-label="Our own live products on a phone you can turn">
 <div class="side l">{side(PRODUCTS[:3], 0)}</div>
 <div><div class="phone3d" id="phone3d" data-products='{prod_json}'>
-<div class="poster"><img src="{P}/assets/work/{first[0]}.webp" alt="{first[1]} on a phone" width="320" height="692" fetchpriority="high"></div></div>
+<div class="poster"><img src="{S}/work/{first[0]}.webp" alt="{first[1]} on a phone" width="320" height="692" fetchpriority="high"></div></div>
 <div class="picks">{picks}</div>
 <p class="nowshowing" aria-live="polite">Our own live product: <a href="{first[3]}" rel="noopener">{first[1]}</a>. Drag to turn the phone.</p></div>
 <div class="side r">{side(PRODUCTS[3:], 3)}</div>
@@ -223,8 +234,8 @@ def home() -> str:
 </div></section>
 </main>
 <script type="importmap">{{"imports":{{"three":"/demos/vendor/three.module.min.js","three/addons/":"/demos/vendor/addons/"}}}}</script>
-<script type="module" src="{P}/phone3d.js?v={V}"></script>
-<script type="module" src="{P}/car3d.js?v={V}"></script>
+<script type="module" src="{S}/phone3d.js?v={V}"></script>
+<script type="module" src="{S}/car3d.js?v={V}"></script>
 """ + foot()
 
 
@@ -315,6 +326,25 @@ def demos():
                 "Four live demos, real 3D in your browser, no video. Open one on your phone and turn the product with your finger.", body)
 
 
+def notfound():
+    return head("Page not found, Ruhul Amin", "This page does not exist.", "/404.html").replace('<link rel="canonical" href="https://adminruhulamin.co.uk/404.html">', '<meta name="robots" content="noindex">') + f"""<main id="main" class="page"><div class="frame">
+<h1>This page is not here</h1>
+<p class="intro">The link may be old. Everything we build, and what it costs, is on the home page.</p>
+<p style="margin-top:28px"><a class="btn" href="/">Go to the home page <span class="arr" aria-hidden="true">&rarr;</span></a></p>
+<p style="margin-top:20px"><a class="textlink" href="/demos/">3D shop demos</a> &nbsp; <a class="textlink" href="/contact/">Contact</a></p>
+</div></main>
+""" + foot()
+
+
+def redirect(to):
+    return f"""<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><title>Moved</title>
+<meta name="robots" content="noindex"><link rel="canonical" href="{SITE}{to}">
+<meta http-equiv="refresh" content="0; url={to}"><script>location.replace({to!r} + location.hash)</script>
+</head><body><p><a href="{to}">This page has moved to {SITE}{to}</a></p></body></html>
+"""
+
+
 def write(rel, html):
     out = ROOT / rel
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -329,3 +359,6 @@ if __name__ == "__main__":
     write("terms/index.html", terms())
     write("sources/index.html", sources())
     write("demos/index.html", demos())
+    write("404.html", notfound())
+    for rel, to in [("", "/"), ("contact/", "/contact/"), ("privacy/", "/privacy/"), ("terms/", "/terms/"), ("sources/", "/sources/"), ("demos/", "/demos/")]:
+        write(f"preview/{rel}index.html", redirect(to))
