@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>John Private Hairdresser, Antwerp — Preview Demo</title>
+<meta name="description" content="Preview demo booking homepage for John Private Hairdresser in Antwerp. Not the official site.">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --ink:#17130e;--cream:#f7f1e6;--paper:#fffaf1;--brass:#b98a3e;--brass2:#8a6427;
+    --muted:#6f6455;--line:#e6d9c3;--dark:#120f0b;
+  }
+  html{scroll-behavior:smooth}
+  body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;background:var(--cream);color:var(--ink);font-size:14px;line-height:1.55;-webkit-font-smoothing:antialiased}
+  img{display:block;max-width:100%}
+  a{color:inherit;text-decoration:none}
+  .wrap{width:min(1120px,calc(100% - 36px));margin-inline:auto}
+  /* preview bar */
+  .preview{background:var(--dark);color:#f3e7cf;text-align:center;padding:8px 10px;font-size:10px;letter-spacing:.08em;line-height:1.5;text-transform:uppercase}
+  .preview b{color:#e9c67c;font-weight:700}
+  /* nav */
+  header{position:absolute;inset:54px 0 auto;z-index:5;color:#fff}
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0}
+  .brand{display:flex;align-items:center;gap:10px}
+  .mark{width:38px;height:38px;border:1px solid rgba(255,255,255,.75);border-radius:50%;display:grid;place-items:center;font-family:Georgia,serif;font-size:18px;color:#e9c67c;background:rgba(0,0,0,.25)}
+  .brand strong{display:block;font-family:Georgia,'Times New Roman',serif;font-size:17px;letter-spacing:.08em;text-transform:uppercase;line-height:1.1}
+  .brand .mark{display:grid;font-size:18px;letter-spacing:0}
+  .brand span{display:block;font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:#eadfc6;margin-top:2px}
+  .navlinks{display:none;gap:26px;font-size:11px;letter-spacing:.18em;text-transform:uppercase}
+  .navcta{border:1px solid rgba(255,255,255,.8);padding:9px 14px;border-radius:999px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;background:rgba(0,0,0,.22)}
+  /* hero */
+  .hero{position:relative;min-height:92svh;display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:#000}
+  .hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 38%}
+  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,8,5,.58) 0%,rgba(10,8,5,.08) 38%,rgba(10,8,5,.72) 78%,rgba(10,8,5,.92) 100%)}
+  .hero-inner{position:relative;z-index:2;padding:132px 0 42px}
+  .eyebrow{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:#e9c67c;font-weight:700}
+  h1{font-family:Georgia,'Times New Roman',serif;font-weight:500;font-size:clamp(38px,11vw,76px);line-height:.98;letter-spacing:-.01em;margin:14px 0 14px;max-width:10ch}
+  h1 em{font-style:italic;color:#e9c67c}
+  .hero p.lead{max-width:34ch;color:#f4ead6;font-size:14px}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:12px 17px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;border:1px solid transparent;cursor:pointer}
+  .btn-gold{background:var(--brass);color:#fff}
+  .btn-gold:hover{background:var(--brass2)}
+  .btn-ghost{border-color:rgba(255,255,255,.75);color:#fff;background:rgba(0,0,0,.18)}
+  .hero-meta{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:24px;padding-top:16px;border-top:1px solid rgba(255,255,255,.28);color:#eadfc6;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+  /* sections */
+  section{padding:54px 0}
+  .kicker{font-size:10px;letter-spacing:.32em;text-transform:uppercase;color:var(--brass2);font-weight:800}
+  h2{font-family:Georgia,'Times New Roman',serif;font-weight:500;font-size:clamp(26px,7vw,42px);line-height:1.05;margin:10px 0 12px;letter-spacing:-.01em}
+  .sub{color:var(--muted);max-width:52ch}
+  .grid{display:grid;gap:14px;margin-top:26px}
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:20px}
+  .card h3{font-family:Georgia,serif;font-size:19px;font-weight:500;margin-bottom:6px}
+  .card p{color:var(--muted);font-size:13px}
+  .price-row{display:flex;justify-content:space-between;gap:16px;align-items:baseline;padding:13px 0;border-bottom:1px solid var(--line)}
+  .price-row:last-child{border-bottom:0}
+  .price-row strong{font-size:14px}
+  .price-row small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+  .price{font-family:Georgia,serif;font-size:19px;color:var(--brass2);white-space:nowrap}
+  .sample{display:inline-block;margin-top:14px;background:#f1e3c6;color:#6d4f16;border:1px solid #e2c98f;padding:6px 10px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+  .steps{counter-reset:step}
+  .step-num{width:34px;height:34px;border-radius:50%;background:var(--ink);color:#e9c67c;display:grid;place-items:center;font-family:Georgia,serif;margin-bottom:12px}
+  .photos{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:26px}
+  .photos figure{border-radius:18px;overflow:hidden}
+  .photos img{width:100%;height:210px;object-fit:cover}
+  .photos figcaption{font-size:11px;color:var(--muted);padding:8px 2px 0;letter-spacing:.06em;text-transform:uppercase}
+  /* booking */
+  .booking{background:var(--dark);color:#f7f1e6;border-radius:28px;padding:26px 20px}
+  .booking h2{color:#fff}
+  .booking .sub{color:#d8c9ab}
+  form{display:grid;gap:12px;margin-top:24px}
+  label{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#e9c67c;font-weight:700}
+  input,select{width:100%;margin-top:6px;min-height:46px;border:1px solid #4a3d2a;border-radius:12px;background:#1e1912;color:#fff;padding:11px 13px;font-size:14px;font-family:inherit}
+  input:focus,select:focus{outline:2px solid var(--brass);outline-offset:1px}
+  .two{display:grid;gap:12px}
+  .note{font-size:12px;color:#d8c9ab;border:1px solid #4a3d2a;border-radius:14px;padding:13px 14px;background:rgba(255,255,255,.04)}
+  .note b{color:#fff}
+  .success{display:none;margin-top:16px;background:#17351f;border:1px solid #2f6b3e;color:#dff3e2;border-radius:14px;padding:15px}
+  .success.show{display:block}
+  .success strong{display:block;font-family:Georgia,serif;font-size:18px;margin-bottom:4px}
+  footer{padding:34px 0 44px;color:var(--muted);font-size:12px}
+  footer .wrap{border-top:1px solid var(--line);padding-top:22px;display:grid;gap:8px}
+  @media(min-width:720px){
+    header{inset:34px 0 auto}
+    body{font-size:15px}
+    .navlinks{display:flex}
+    .hero{min-height:96svh}
+    .hero-inner{padding-bottom:58px}
+    .grid{grid-template-columns:repeat(3,1fr)}
+    .grid.two-col{grid-template-columns:1.15fr .85fr}
+    .two{grid-template-columns:1fr 1fr}
+    .booking{padding:42px}
+    section{padding:76px 0}
+    .photos img{height:320px}
+  }
+</style>
+</head>
+<body>
+<div class="preview">Preview demo by <b>Jagat IT UK Ltd</b> &nbsp;·&nbsp; Not the official site</div>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="John Private Hairdresser home">
+      <span class="mark">J</span>
+      <span><strong>John</strong><span>Private Hairdresser</span></span>
+    </a>
+    <nav class="navlinks" aria-label="Main">
+      <a href="#services">Services</a><a href="#how">How it works</a><a href="#book">Book</a>
+    </nav>
+    <a class="navcta" href="#book">Afspraak</a>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <img class="bg" src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?q=80&w=1800&auto=format&fit=crop" alt="Warm, real barber salon interior with chairs and mirrors">
+    <div class="wrap hero-inner">
+      <p class="eyebrow">Welkom in Antwerpen · Antwerp, Belgium</p>
+      <h1>A private cut, <em>booked in a minute.</em></h1>
+      <p class="lead">One chair, full attention, no waiting room rush. Choose your service and time, and John confirms personally.</p>
+      <div class="hero-actions">
+        <a class="btn btn-gold" href="#book">Book an appointment</a>
+        <a class="btn btn-ghost" href="#services">View services</a>
+      </div>
+      <div class="hero-meta">
+        <span>By appointment only</span><span>Antwerp</span><span>Confirmation by message</span>
+      </div>
+    </div>
+  </div>
+
+  <section id="services">
+    <div class="wrap">
+      <p class="kicker">Diensten · Services</p>
+      <h2>Simple services,<br>clear prices.</h2>
+      <p class="sub">A calm private appointment, tailored to your hair and your day. Prices below are sample placeholders for this preview and will be replaced with John's real prices.</p>
+      <div class="grid two-col">
+        <div class="card">
+          <div class="price-row"><div><strong>Classic haircut</strong><small>Consultation, cut, wash and finish · 45 min</small></div><span class="price">€35</span></div>
+          <div class="price-row"><div><strong>Skin fade</strong><small>Sharp fade, detail work and finish · 45 min</small></div><span class="price">€38</span></div>
+          <div class="price-row"><div><strong>Beard trim and shape</strong><small>Hot towel, trim, line up and oil · 30 min</small></div><span class="price">€22</span></div>
+          <div class="price-row"><div><strong>Cut and beard</strong><small>The full private appointment · 75 min</small></div><span class="price">€52</span></div>
+          <span class="sample">Sample prices only, not official</span>
+        </div>
+        <div class="card">
+          <h3>Private, not rushed</h3>
+          <p>Your time is reserved for you alone. Arrive, sit down, and leave looking sharp, without queueing or being passed between chairs.</p>
+          <p style="margin-top:12px">Liever Nederlands? Geen probleem. Book in English or Dutch, whichever is easier for you.</p>
+        </div>
+      </div>
+      <div class="photos">
+        <figure>
+          <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?q=80&w=1000&auto=format&fit=crop" alt="Barber giving a careful straight razor shave" loading="lazy">
+          <figcaption>Detail work</figcaption>
+        </figure>
+        <figure>
+          <img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?q=80&w=1000&auto=format&fit=crop" alt="Hairdresser finishing a client's haircut" loading="lazy">
+          <figcaption>Clean finish</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="how" style="padding-top:6px">
+    <div class="wrap">
+      <p class="kicker">Zo werkt het · How it works</p>
+      <h2>Book, confirm,<br>just show up.</h2>
+      <div class="grid steps">
+        <article class="card"><div class="step-num">1</div><h3>Pick a time</h3><p>Choose your service, date and time in the form below. It takes less than a minute.</p></article>
+        <article class="card"><div class="step-num">2</div><h3>Small deposit</h3><p>A small deposit can secure your chair and is taken off your bill on the day. Clear, fair, no surprises.</p></article>
+        <article class="card"><div class="step-num">3</div><h3>Gentle reminder</h3><p>You receive a reminder before your appointment, so your slot is never forgotten or double booked.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="book" style="padding-top:6px">
+    <div class="wrap">
+      <div class="booking">
+        <p class="kicker" style="color:#e9c67c">Maak een afspraak · Book now</p>
+        <h2>Reserve your chair.</h2>
+        <p class="sub">This is a preview form. In the live version, your request goes straight to John and he confirms by message.</p>
+        <form id="bookingForm" novalidate>
+          <div class="two">
+            <div><label for="date">Date</label><input id="date" name="date" type="date" required></div>
+            <div><label for="time">Time</label>
+              <select id="time" name="time" required>
+                <option value="">Choose a time</option>
+                <option>09:00</option><option>10:00</option><option>11:00</option>
+                <option>13:00</option><option>14:00</option><option>15:00</option>
+                <option>16:00</option><option>17:00</option><option>18:00</option>
+              </select>
+            </div>
+          </div>
+          <div><label for="service">Service</label>
+            <select id="service" name="service" required>
+              <option value="">Choose a service</option>
+              <option>Classic haircut, sample €35</option>
+              <option>Skin fade, sample €38</option>
+              <option>Beard trim and shape, sample €22</option>
+              <option>Cut and beard, sample €52</option>
+            </select>
+          </div>
+          <div class="two">
+            <div><label for="name">Your name</label><input id="name" name="name" type="text" autocomplete="name" placeholder="Full name" required></div>
+            <div><label for="phone">Phone</label><input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="+32 ..." required></div>
+          </div>
+          <p class="note"><b>Deposit and reminder.</b> In the live version, a small deposit secures your appointment and comes off your bill, and you get a reminder before your visit. Free rescheduling with reasonable notice.</p>
+          <button class="btn btn-gold" type="submit" style="width:100%">Request this appointment</button>
+          <div class="success" id="success" role="status" aria-live="polite">
+            <strong>Bedankt, request received.</strong>
+            <span id="successText">This preview does not send anything. In the live version, John would now confirm your appointment by message.</span>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>Preview demo by Jagat IT UK Ltd.</strong> This is not the official site of John Private Hairdresser, Antwerp. Services and prices shown are samples only.</p>
+    <p>Photos are real salon photography from Unsplash for preview purposes. Final site would use John's own photos, prices, opening hours and booking details.</p>
+  </div>
+</footer>
+
+<script>
+  (function(){
+    var form=document.getElementById('bookingForm');
+    var date=document.getElementById('date');
+    var today=new Date(); today.setDate(today.getDate()+1);
+    date.min=today.toISOString().slice(0,10);
+    form.addEventListener('submit',function(e){
+      e.preventDefault();
+      if(!form.checkValidity()){form.reportValidity();return;}
+      var name=document.getElementById('name').value.trim().split(' ')[0];
+      var service=document.getElementById('service').value;
+      var time=document.getElementById('time').value;
+      document.getElementById('successText').textContent=
+        'Thank you'+(name?', '+name:'')+'. Your preview request for '+service+' on '+date.value+' at '+time+
+        ' is shown here only, nothing was sent. In the live version, John would confirm by message and send your reminder.';
+      var box=document.getElementById('success');
+      box.classList.add('show');
+      box.scrollIntoView({behavior:'smooth',block:'center'});
+    });
+  })();
+</script>
+</body>
+</html>

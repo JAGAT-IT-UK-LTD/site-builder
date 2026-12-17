@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
-Disallow: /ap-sms.apk
 
 Sitemap: https://adminruhulamin.co.uk/sitemap.xml

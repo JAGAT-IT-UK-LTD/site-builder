@@ -1,0 +1,675 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Quiet Hours, a 3D bookshop demo</title>
+<meta name="description" content="A real time 3D book buying demo. Turn the book, open it, and zoom close to the cover, spine and pages.">
+<style>
+:root{
+  --ink:#26312b; --muted:#5d6a61; --paper:#f7f2e7; --cream:#fffaf0;
+  --green:#173d31; --green2:#215243; --gold:#7a5514; --line:#e3d9c6;
+  --radius:22px; --shadow:0 24px 60px rgba(23,45,36,.22);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:400 18px/1.65 Georgia,"Times New Roman",serif;color:var(--ink);background:var(--paper)}
+img{max-width:100%;display:block}
+a{color:var(--green2)}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1180px,92vw);margin:0 auto}
+.topbar{position:absolute;inset:0 0 auto;z-index:5;padding:20px 0}
+.topbar .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.brand{color:#fff;text-decoration:none;letter-spacing:.14em;text-transform:uppercase;font:600 .78rem/1.4 Arial,sans-serif}
+.navlinks{display:flex;gap:10px}
+.navlinks a{color:#fff;text-decoration:none;font:600 .8rem Arial,sans-serif;padding:9px 14px;border:1px solid rgba(255,255,255,.55);border-radius:999px;background:rgba(16,38,30,.35);backdrop-filter:blur(6px)}
+.hero{position:relative;overflow:hidden;background:#10261e;color:#fff}
+.hero::before{content:"";position:absolute;inset:0;background:url("assets/shop-hero.webp") center/cover;opacity:.5;transform:scale(1.04)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(13,34,26,.88) 0%,rgba(13,34,26,.62) 46%,rgba(13,34,26,.18) 100%)}
+.hero-grid{position:relative;z-index:2;display:grid;grid-template-columns:minmax(300px,.85fr) 1.35fr;gap:clamp(24px,4vw,56px);align-items:center;padding:118px 0 64px;min-height:100svh}
+.eyebrow{font:700 .74rem Arial,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#e8c987;margin:0 0 18px}
+h1{font-size:clamp(2.6rem,5.4vw,4.6rem);line-height:1.04;font-weight:500;margin:0 0 18px}
+.lede{font-size:1.12rem;line-height:1.7;color:#f0ead9;margin:0 0 26px;max-width:34ch}
+.byline{font:600 .82rem Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#e8c987;margin:0 0 8px}
+.price-row{display:flex;align-items:baseline;gap:12px;margin:0 0 24px}
+.price{font-size:2rem}
+.demo-tag{font:700 .68rem Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;background:#e8c987;color:#26312b;padding:5px 10px;border-radius:999px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px}
+.btn{border:0;border-radius:999px;padding:14px 24px;font:700 .9rem Arial,sans-serif;text-decoration:none;display:inline-block;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-gold{background:#e8c987;color:#26312b}
+.btn-ghost{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.6)}
+.hint{font:400 .82rem Arial,sans-serif;color:#d9d2bd;margin:22px 0 0}
+.viewer-card{background:linear-gradient(160deg,rgba(255,250,240,.14),rgba(255,250,240,.05));border:1px solid rgba(255,255,255,.28);border-radius:28px;padding:14px;box-shadow:var(--shadow);backdrop-filter:blur(8px)}
+.stage{position:relative;border-radius:20px;overflow:hidden;background:radial-gradient(120% 90% at 50% 18%,#fdf8ec 0%,#efe4cd 55%,#ddcdaa 100%);aspect-ratio:4/3.4;touch-action:none}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .8s}
+.poster.gone{opacity:0;visibility:hidden;pointer-events:none}
+.loading{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);background:rgba(23,61,49,.9);color:#fff;font:600 .8rem Arial,sans-serif;padding:9px 16px;border-radius:999px;transition:opacity .5s;white-space:nowrap}
+.loading.gone{opacity:0;visibility:hidden;pointer-events:none}
+.stage-tools{position:absolute;right:12px;top:12px;display:flex;flex-direction:column;gap:8px;z-index:3}
+.tool{width:44px;height:44px;border-radius:50%;border:1px solid rgba(23,61,49,.18);background:rgba(255,250,240,.92);color:var(--green);font:700 1.15rem Arial,sans-serif;box-shadow:0 6px 18px rgba(23,45,36,.18)}
+.tool.small{font-size:.62rem;letter-spacing:.04em}
+.hotspots{display:flex;flex-wrap:wrap;gap:8px;padding:14px 4px 4px}
+.chip{border:1px solid rgba(255,255,255,.45);background:rgba(16,38,30,.45);color:#fff;border-radius:999px;padding:9px 15px;font:600 .8rem Arial,sans-serif}
+.chip[aria-pressed="true"]{background:#e8c987;color:#26312b;border-color:#e8c987}
+section{padding:84px 0}
+h2{font-size:clamp(1.9rem,3.6vw,2.8rem);font-weight:500;line-height:1.15;margin:0 0 16px}
+.section-lede{color:var(--muted);max-width:62ch;margin:0 0 40px}
+.buy-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(28px,5vw,72px);align-items:start}
+.story p{color:#3d4a41;margin:0 0 18px}
+.facts{list-style:none;margin:28px 0 0;padding:0;border-top:1px solid var(--line)}
+.facts li{display:flex;justify-content:space-between;gap:20px;padding:13px 2px;border-bottom:1px solid var(--line);font-size:.95rem}
+.facts b{font-family:Arial,sans-serif;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding-top:3px}
+.buybox{background:var(--cream);border:1px solid var(--line);border-radius:var(--radius);padding:30px;box-shadow:0 18px 44px rgba(80,64,32,.12);position:sticky;top:24px}
+.buybox h3{margin:0 0 6px;font-size:1.35rem;font-weight:500}
+.buybox .sub{color:var(--muted);font-size:.92rem;margin:0 0 22px}
+.format{display:flex;justify-content:space-between;align-items:center;gap:14px;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:10px;cursor:pointer;background:#fff}
+.format:has(input:checked){border-color:var(--green2);box-shadow:0 0 0 2px rgba(33,82,67,.18)}
+.format input{accent-color:var(--green2);width:18px;height:18px}
+.format .name{font-family:Arial,sans-serif;font-weight:700;font-size:.9rem}
+.format .note{display:block;color:var(--muted);font-size:.82rem}
+.format .amount{font-size:1.1rem;white-space:nowrap}
+.qty-row{display:flex;align-items:center;gap:14px;margin:20px 0}
+.qty{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;background:#fff;overflow:hidden}
+.qty button{width:42px;height:42px;border:0;background:none;font-size:1.15rem;color:var(--green)}
+.qty output{min-width:2ch;text-align:center;font-family:Arial,sans-serif;font-weight:700}
+.add{width:100%;background:var(--green);color:#fff;border:0;border-radius:999px;padding:16px;font:700 .95rem Arial,sans-serif}
+.add:hover{background:var(--green2)}
+.basket-note{font:400 .82rem Arial,sans-serif;color:var(--muted);text-align:center;margin:14px 0 0;min-height:1.4em}
+.shop-band{background:#efe7d4}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{background:var(--cream);border-radius:var(--radius);overflow:hidden;border:1px solid var(--line)}
+.card img{aspect-ratio:4/3;object-fit:cover;width:100%}
+.card div{padding:22px}
+.card h3{margin:0 0 8px;font-size:1.2rem;font-weight:500}
+.card p{margin:0;color:var(--muted);font-size:.94rem}
+.credit{font:400 .72rem Arial,sans-serif;color:#5c6652;margin-top:26px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.step{border-top:2px solid var(--gold);padding-top:20px}
+.step span{font:700 .74rem Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.step h3{margin:10px 0 8px;font-size:1.2rem;font-weight:500}
+.step p{margin:0;color:var(--muted);font-size:.95rem}
+footer{background:var(--green);color:#e9e2cf;padding:52px 0 44px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:center}
+footer p{margin:0;font-size:.92rem}
+footer nav{display:flex;gap:12px}
+footer a{color:#fff;text-decoration:none;font:600 .84rem Arial,sans-serif;border:1px solid rgba(255,255,255,.45);padding:10px 16px;border-radius:999px}
+@media (max-width:860px){
+  .hero-grid{grid-template-columns:1fr;padding-top:104px;min-height:0}
+  .buy-grid,.cards,.steps{grid-template-columns:1fr}
+  .buybox{position:static}
+  section{padding:56px 0}
+}
+/* Mobile type about 25 percent smaller than desktop, as Maruf asked */
+@media (max-width:640px){
+  body{font-size:13.5px;line-height:1.6}
+  h1{font-size:2.05rem}
+  h2{font-size:1.55rem}
+  .lede{font-size:.92rem}
+  .price{font-size:1.5rem}
+  .stage{aspect-ratio:1/1.08}
+  .hero-grid{gap:26px;padding:96px 0 44px}
+  .buybox{padding:22px}
+  .card div{padding:18px}
+  .brand{font-size:.66rem}
+  .navlinks a{padding:8px 11px;font-size:.72rem}
+  .chip{padding:8px 12px;font-size:.74rem}
+  .tool{width:40px;height:40px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .btn{transition:none}
+}
+
+/* mobile-audit-fixes 2026-12-16 */
+html,body{overflow-x:clip;max-width:100%}
+img{max-width:100%}
+:focus-visible{outline:3px solid #d4a017;outline-offset:2px;border-radius:6px}
+body.cookie-open{padding-bottom:76px}
+@media(max-width:760px){
+ body.cookie-open{padding-bottom:158px}
+ div[role="dialog"]{bottom:calc(66px + env(safe-area-inset-bottom))!important}
+}
+
+nav a,footer a{display:inline-flex;align-items:center;min-height:44px}
+button{min-height:44px}
+.hotspot{min-height:44px;min-width:44px}
+
+.brand{display:inline-flex;align-items:center;min-height:44px}
+.navlinks a{display:inline-flex;align-items:center;min-height:44px}
+.chip{min-height:44px;display:inline-flex;align-items:center}
+.tool{width:44px;height:44px}
+.qty button{width:44px;height:44px}
+.format{min-height:44px}
+footer nav a{display:inline-flex;align-items:center;min-height:44px}
+.demo-tag{font-size:11px}
+.tool.small{font-size:11px}
+@media(max-width:640px){.brand{font-size:11px}}
+.hero-grid>*{min-width:0}
+@media(max-width:640px){.tool{width:44px;height:44px}.navlinks{gap:6px}.navlinks a{padding:8px 10px}}
+
+/*audit2 demo*/ a,button{min-height:44px} label{min-height:44px;display:inline-flex;align-items:center;gap:.4rem} input[type=radio]{width:20px;height:20px} .fallback{white-space:normal!important;max-width:92vw} /*audit2 tap*/ input,textarea,button{min-height:44px} main a,footer a{padding-block:.65rem} .skip{min-height:44px} form label{display:block;margin:.8rem 0} form input,form textarea{display:block;width:100%;padding:.7rem;border:1px solid #b9c6d6;border-radius:10px;font:inherit}
+ /* workerB demos improve 2026-12-16 */
+ .tool.small{width:auto;min-width:52px;padding:0 9px;border-radius:999px}
+ /* premium touches */
+ .btn:active,.chip:active,.tool:active,.add:active{transform:scale(.97)}
+ .btn,.chip,.tool,.add{transition:transform .18s ease,background .25s ease,color .25s ease}
+ .viewer-card{animation:riseIn .8s cubic-bezier(.22,1,.36,1) both}
+ @keyframes riseIn{from{opacity:0;transform:translateY(16px) scale(.99)}to{opacity:1;transform:none}}
+ .start-free{display:flex;align-items:center;justify-content:center;min-height:48px;margin-top:12px;border:1px solid var(--green2);color:var(--green2);border-radius:999px;text-decoration:none;font:700 .9rem Arial,sans-serif}
+ @media(prefers-reduced-motion:reduce){.viewer-card{animation:none}}
+ .loading{bottom:12px;font-size:11px;padding:8px 13px;max-width:calc(100% - 24px);white-space:normal;text-align:center}
+ @media(max-width:640px){
+  .hero-grid{padding:88px 0 36px;gap:20px}
+  h1{font-size:30px}
+  .lede{font-size:13px;line-height:1.55}
+  .stage{aspect-ratio:1/1.02}
+  .viewer-card{padding:10px}
+  .chip{font-size:11.5px;padding:8px 11px}
+ }
+ </style>
+<link rel="canonical" href="https://adminruhulamin.co.uk/demos/book/"><meta property="og:title" content="Book shop 3D demo"><meta property="og:description" content="Interactive 3D demo by Jagat IT UK Ltd, drag, zoom and tap hotspots."><meta property="og:image" content="https://adminruhulamin.co.uk/demos/book/assets/shop-hero.webp"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="/favicon.svg"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="theme-color" content="#0b2a4a"><meta property="og:url" content="https://adminruhulamin.co.uk/demos/book/"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://adminruhulamin.co.uk/demos/book/assets/shop-hero.webp"></head>
+<body>
+<header class="hero">
+  <div class="topbar">
+    <div class="wrap">
+      <a class="brand" href="/">Willow Lane Books, demo</a>
+      <nav class="navlinks" aria-label="Showcase">
+        <a href="/demos/">All demos</a>
+        <a href="/">Home</a>
+      </nav>
+    </div>
+  </div>
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">Book buying, in real 3D</p>
+      <p class="byline">Eleanor Hart</p>
+      <h1>The Quiet Hours</h1>
+      <p class="lede">A gentle novel of small towns and second chances. Hold the book in your hands before you buy, turn it right round, open it, and look closely at every side.</p>
+      <p class="price-row"><span class="price" id="heroPrice">£18.00</span><span class="demo-tag">Demo price</span></p>
+      <div class="hero-actions">
+        <a class="btn btn-gold" href="#buy">Choose your copy</a>
+        <button class="btn btn-ghost" id="openBtn" type="button" aria-pressed="false">Open the book</button>
+      </div>
+      <p class="hint">Drag to turn it 360 degrees. Pinch, scroll, or use the plus and minus buttons to zoom right in.</p>
+    </div>
+    <div class="viewer-card">
+      <div class="stage" id="stage" role="img" aria-label="Interactive 3D model of the hardback book The Quiet Hours. Drag to rotate, pinch or scroll to zoom.">
+        <img class="poster" id="poster" src="assets/poster.webp" alt="The Quiet Hours standing in a bookshop, shown while the 3D book loads" width="1000" height="750" decoding="async">
+        <p class="loading" id="loading">Loading the 3D book</p>
+        <div class="stage-tools">
+          <button class="tool" id="zoomIn" type="button" aria-label="Zoom in">+</button>
+          <button class="tool" id="zoomOut" type="button" aria-label="Zoom out">−</button>
+          <button class="tool small" id="pauseBtn" type="button" aria-label="Pause slow turn" aria-pressed="true">PAUSE</button>
+          <button class="tool small" id="resetView" type="button" aria-label="Reset the view">RESET</button>
+        </div>
+      </div>
+      <div class="hotspots" role="group" aria-label="Look closely at">
+        <button class="chip" type="button" data-view="cover" aria-pressed="false">Cover</button>
+        <button class="chip" type="button" data-view="spine" aria-pressed="false">Spine</button>
+        <button class="chip" type="button" data-view="pages" aria-pressed="false">Page edges</button>
+        <button class="chip" type="button" data-view="inside" aria-pressed="false">Inside pages</button>
+        <button class="chip" type="button" data-view="back" aria-pressed="false">Back cover</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="buy">
+    <div class="wrap buy-grid">
+      <div class="story">
+        <p class="eyebrow" style="color:var(--gold)">About this book</p>
+        <h2>The town keeps its own time</h2>
+        <p>When the last train leaves Millbrook, baker June Ellis opens before dawn, the library clock runs seven minutes slow, and every neighbour carries a story they have never quite told.</p>
+        <p>Then a letter arrives in handwriting she has not seen for twenty years, and the quiet hours begin to change. This is a calm, warm read for slow evenings and early mornings.</p>
+        <p>Everything on this page is a demonstration. The book, the author and the shop are invented for this showcase, and nothing here is for sale.</p>
+        <ul class="facts">
+          <li><b>Format shown</b><span>Hardback, cloth bound</span></li>
+          <li><b>Pages</b><span>320, cream paper</span></li>
+          <li><b>Size</b><span>216 by 138 millimetres</span></li>
+          <li><b>Publisher</b><span>Willow Lane Books, demo</span></li>
+        </ul>
+      </div>
+      <form class="buybox" id="buyForm">
+        <h3>Choose your copy</h3>
+        <p class="sub">Demo prices only. This showcase does not take orders or payments.</p>
+        <label class="format">
+          <input type="radio" name="format" value="Hardback" data-price="18.00" checked>
+          <span><span class="name">Hardback</span><span class="note">The cloth bound book shown in 3D</span></span>
+          <span class="amount">£18.00</span>
+        </label>
+        <label class="format">
+          <input type="radio" name="format" value="Paperback" data-price="10.00">
+          <span><span class="name">Paperback</span><span class="note">Light to carry, same story</span></span>
+          <span class="amount">£10.00</span>
+        </label>
+        <label class="format">
+          <input type="radio" name="format" value="eBook" data-price="4.99">
+          <span><span class="name">eBook</span><span class="note">Read on phone, tablet or reader</span></span>
+          <span class="amount">£4.99</span>
+        </label>
+        <div class="qty-row">
+          <span id="qtyLabel" style="font-family:Arial,sans-serif;font-weight:700;font-size:.88rem">Quantity</span>
+          <span class="qty" role="group" aria-labelledby="qtyLabel">
+            <button type="button" id="qtyMinus" aria-label="One fewer">−</button>
+            <output id="qtyOut" aria-live="polite">1</output>
+            <button type="button" id="qtyPlus" aria-label="One more">+</button>
+          </span>
+        </div>
+        <button class="add" type="submit" id="addBtn">Add to basket, demo</button>
+        <p class="basket-note" id="basketNote" aria-live="polite"></p>
+        <a class="start-free" href="mailto:info@adminruhulamin.co.uk?subject=Free%203D%20shop%20build">Start free for your shop</a>
+      </form>
+    </div>
+  </section>
+
+  <section class="shop-band">
+    <div class="wrap">
+      <p class="eyebrow" style="color:var(--gold)">Inside the shop</p>
+      <h2>A real bookshop feeling</h2>
+      <p class="section-lede">Real photographs of real bookshops set the scene, while the book itself is a live 3D model you can turn and open. Photographs are photographs, and the model is a model, each doing its own job.</p>
+      <div class="cards">
+        <article class="card">
+          <img src="assets/shop-paris.webp" alt="A vintage bookshop interior with tall wooden shelves" loading="lazy" width="700" height="478" decoding="async">
+          <div><h3>Browse the shelves</h3><p>Tall shelves, warm light, and time to wander before you choose.</p></div>
+        </article>
+        <article class="card">
+          <img src="assets/shop-shelves.webp" alt="Rows of books filling bookstore shelves" loading="lazy" width="700" height="1050" decoding="async">
+          <div><h3>Every spine in place</h3><p>Look along the shelf, then pull one book out and turn it over.</p></div>
+        </article>
+        <article class="card">
+          <img src="assets/shop-corner.webp" alt="A cosy reading corner with bookshelves and fairy lights" loading="lazy" width="700" height="525" decoding="async">
+          <div><h3>A corner to read</h3><p>Sit down with the first chapter before the book goes in your bag.</p></div>
+        </article>
+      </div>
+      <p class="credit">Photographs by Ksenia Chernaya, David Henry, Esra Afşar and Dastan Khdir, via Pexels, free licence. Full sources are listed in the notes for this demo.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <p class="eyebrow" style="color:var(--gold)">How this demo works</p>
+      <h2>Look closely, then decide</h2>
+      <p class="section-lede">The same care a good bookshop gives you in person, brought onto the page.</p>
+      <div class="steps">
+        <div class="step"><span>Step one</span><h3>Turn it round</h3><p>Drag with a finger or mouse and the book turns a full 360 degrees, cover, spine, pages and back.</p></div>
+        <div class="step"><span>Step two</span><h3>Zoom right in</h3><p>Pinch or use the buttons to read the cover lettering, the spine title and the fine lines of the page edges.</p></div>
+        <div class="step"><span>Step three</span><h3>Open and peek</h3><p>The cover opens and the pages fan gently, so the first chapter is there to read before you choose.</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Willow Lane Books is an invented shop for this 3D showcase demo. No orders are taken here.</p>
+    <nav aria-label="Showcase">
+      <a href="/demos/">All demos</a>
+      <a href="/">Home</a>
+    </nav>
+  </div>
+</footer>
+
+<script type="importmap">
+{"imports":{
+  "three":"../vendor/three.module.min.js",
+  "three/addons/":"../vendor/addons/"
+}}
+</script>
+<script type="module">
+import * as THREE from "three";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+
+const stage = document.getElementById("stage");
+const poster = document.getElementById("poster");
+const loading = document.getElementById("loading");
+const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+let renderer;
+try {
+  renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+} catch (e) {
+  loading.textContent = "3D is not available on this device, the photograph above shows the book.";
+  throw e;
+}
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.06;
+stage.prepend(renderer.domElement);
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(34, 4 / 3.4, 0.05, 60);
+const HOME_POS = new THREE.Vector3(1.55, 0.72, 4.35);
+function homePos() {
+  const aspect = stage.clientWidth / Math.max(stage.clientHeight, 1);
+  return aspect < 1.05 ? HOME_POS.clone().multiplyScalar(1.16) : HOME_POS.clone();
+}
+const HOME_TGT = new THREE.Vector3(0, 0.02, 0);
+camera.position.copy(homePos());
+
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.target.copy(HOME_TGT);
+controls.enableDamping = true;
+controls.dampingFactor = 0.06;
+controls.enablePan = false;
+controls.minDistance = 0.55;
+controls.maxDistance = 7.5;
+controls.minPolarAngle = 0.12;
+controls.maxPolarAngle = Math.PI - 0.12;
+
+scene.add(new THREE.HemisphereLight(0xfff6e0, 0x8a7a5c, 1.15));
+const key = new THREE.DirectionalLight(0xfff1d6, 2.4);
+key.position.set(3.2, 4.5, 3.5);
+key.castShadow = true;
+key.shadow.mapSize.set(1024, 1024);
+key.shadow.radius = 6;
+scene.add(key);
+const rim = new THREE.DirectionalLight(0xdfeee2, 0.9);
+rim.position.set(-3.5, 1.6, -2.5);
+scene.add(rim);
+
+const ground = new THREE.Mesh(
+  new THREE.PlaneGeometry(14, 14),
+  new THREE.ShadowMaterial({ opacity: 0.22 })
+);
+ground.rotation.x = -Math.PI / 2;
+ground.position.y = -1.32;
+ground.receiveShadow = true;
+scene.add(ground);
+
+const manager = new THREE.LoadingManager();
+manager.onLoad = () => {
+  poster.classList.add("gone");
+  loading.classList.add("gone");
+};
+manager.onError = () => { loading.textContent = "The 3D book could not load, the photograph above shows it."; };
+const loader = new THREE.TextureLoader(manager);
+const maxAniso = Math.min(renderer.capabilities.getMaxAnisotropy(), 8);
+function tex(path) {
+  const t = loader.load(path);
+  t.colorSpace = THREE.SRGBColorSpace;
+  t.anisotropy = maxAniso;
+  return t;
+}
+const coverTex = tex("assets/cover.webp");
+const backTex = tex("assets/back.webp");
+const spineTex = tex("assets/spine.webp");
+const edgeTex = tex("assets/pages-edge.webp");
+const topTex = tex("assets/pages-top.webp");
+const pageTex = tex("assets/page.webp");
+
+const cloth = new THREE.MeshStandardMaterial({ color: 0x1a4536, roughness: 0.82 });
+const inner = new THREE.MeshStandardMaterial({ color: 0xf3ead2, roughness: 0.95 });
+const coverMat = new THREE.MeshStandardMaterial({ map: coverTex, roughness: 0.62 });
+const backMat = new THREE.MeshStandardMaterial({ map: backTex, roughness: 0.62 });
+const spineMat = new THREE.MeshStandardMaterial({ map: spineTex, roughness: 0.7 });
+const edgeMat = new THREE.MeshStandardMaterial({ map: edgeTex, roughness: 0.96 });
+const topMat = new THREE.MeshStandardMaterial({ map: topTex, roughness: 0.96 });
+const pageMat = new THREE.MeshStandardMaterial({ map: pageTex, roughness: 0.96 });
+const sheetMat = new THREE.MeshStandardMaterial({ map: pageTex, roughness: 0.96, side: THREE.DoubleSide });
+
+const W = 1.55, H = 2.32, T = 0.26;
+const book = new THREE.Group();
+book.rotation.y = -0.5;
+scene.add(book);
+
+function shadowed(mesh) { mesh.castShadow = true; mesh.receiveShadow = true; return mesh; }
+
+/* Page block, slightly smaller than the covers, as on a real hardback */
+const block = shadowed(new THREE.Mesh(
+  new THREE.BoxGeometry(W - 0.07, H - 0.07, T - 0.06),
+  [edgeMat, inner, topMat, topMat, pageMat, pageMat]
+));
+block.position.x = 0.025;
+book.add(block);
+
+/* Spine */
+const spine = shadowed(new THREE.Mesh(
+  new THREE.BoxGeometry(0.05, H, T),
+  [cloth, spineMat, cloth, cloth, cloth, cloth]
+));
+spine.position.x = -W / 2 + 0.01;
+book.add(spine);
+
+/* Front cover on a hinge at the spine */
+const frontHinge = new THREE.Group();
+frontHinge.position.set(-W / 2, 0, T / 2 - 0.018);
+const frontCover = shadowed(new THREE.Mesh(
+  new THREE.BoxGeometry(W, H, 0.036),
+  [cloth, cloth, cloth, cloth, coverMat, inner]
+));
+frontCover.position.x = W / 2;
+frontHinge.add(frontCover);
+book.add(frontHinge);
+
+/* Back cover on its hinge */
+const backHinge = new THREE.Group();
+backHinge.position.set(-W / 2, 0, -T / 2 + 0.018);
+const backCover = shadowed(new THREE.Mesh(
+  new THREE.BoxGeometry(W, H, 0.036),
+  [cloth, cloth, cloth, cloth, inner, backMat]
+));
+backCover.position.x = W / 2;
+backHinge.add(backCover);
+book.add(backHinge);
+
+/* Loose sheets that fan when the book opens, each gently curved */
+const sheets = [];
+const SHEETS = 14;
+for (let i = 0; i < SHEETS; i++) {
+  const geo = new THREE.PlaneGeometry(W - 0.1, H - 0.1, 24, 1);
+  const pos = geo.attributes.position;
+  for (let v = 0; v < pos.count; v++) {
+    const x = pos.getX(v);
+    const u = (x + (W - 0.1) / 2) / (W - 0.1);
+    pos.setZ(v, Math.sin(u * Math.PI) * 0.045);
+  }
+  geo.computeVertexNormals();
+  const hinge = new THREE.Group();
+  hinge.position.set(-W / 2 + 0.05, 0, (T / 2 - 0.05) - i * ((T - 0.1) / SHEETS));
+  const sheet = new THREE.Mesh(geo, sheetMat);
+  sheet.position.x = (W - 0.1) / 2;
+  sheet.castShadow = true;
+  hinge.add(sheet);
+  book.add(hinge);
+  sheets.push(hinge);
+}
+
+/* Gold hotspot dots on the book itself */
+const views = {
+  cover:  { bookY: -0.32, open: 0,    pos: [0.35, 0.45, 2.05], tgt: [0, 0.28, 0],  dot: [0.45, 0.72, T / 2 + 0.03] },
+  spine:  { bookY: Math.PI / 2, open: 0, pos: [0.15, 0.3, 1.85], tgt: [0, 0.1, 0], dot: [-W / 2 - 0.03, 0.55, 0] },
+  pages:  { bookY: -Math.PI / 2, open: 0, pos: [0.2, 0.35, 1.7], tgt: [0, 0.05, 0], dot: [W / 2 + 0.02, 0.4, 0] },
+  inside: { bookY: 0.28, open: 1,    pos: [0.1, 0.55, 3.1],  tgt: [-0.25, 0, 0], dot: [0.3, -0.75, T / 2 + 0.03] },
+  back:   { bookY: Math.PI - 0.3, open: 0, pos: [0.3, 0.4, 2.2], tgt: [0, 0.15, 0], dot: [-0.4, 0.6, -T / 2 - 0.03] }
+};
+const dotGeo = new THREE.SphereGeometry(0.06, 20, 20);
+const dotMat = new THREE.MeshStandardMaterial({ color: 0xd8b66a, roughness: 0.35, metalness: 0.55, emissive: 0x6b4d12, emissiveIntensity: 0.55 });
+const dots = [];
+for (const [name, v] of Object.entries(views)) {
+  const dot = new THREE.Mesh(dotGeo, dotMat);
+  dot.position.fromArray(v.dot);
+  dot.userData.view = name;
+  book.add(dot);
+  dots.push(dot);
+}
+const raycaster = new THREE.Raycaster();
+let downAt = null;
+renderer.domElement.addEventListener("pointerdown", e => { downAt = [e.clientX, e.clientY]; userHold(); });
+renderer.domElement.addEventListener("pointerup", e => {
+  if (!downAt) return;
+  const moved = Math.hypot(e.clientX - downAt[0], e.clientY - downAt[1]);
+  downAt = null;
+  if (moved > 6) return;
+  const r = renderer.domElement.getBoundingClientRect();
+  const ndc = new THREE.Vector2(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+  raycaster.setFromCamera(ndc, camera);
+  const hit = raycaster.intersectObjects(dots, false)[0];
+  if (hit) goToView(hit.object.userData.view);
+});
+
+/* Opening state, 0 closed to 1 open */
+let openTarget = 0, openNow = 0, userOpened = false;
+function applyOpen(amount) {
+  frontHinge.rotation.y = -2.45 * amount;
+  backHinge.rotation.y = 0.18 * amount;
+  sheets.forEach((hinge, i) => {
+    const spread = i / (SHEETS - 1);
+    hinge.rotation.y = -amount * (0.25 + spread * 1.75);
+  });
+}
+applyOpen(0);
+
+/* Camera flights */
+let flight = null;
+function flyTo(pos, tgt, bookY, open) {
+  flight = {
+    t: 0,
+    fromPos: camera.position.clone(), toPos: new THREE.Vector3(...pos),
+    fromTgt: controls.target.clone(), toTgt: new THREE.Vector3(...tgt),
+    fromY: book.rotation.y, toY: nearestAngle(book.rotation.y, bookY),
+    fromOpen: openNow, toOpen: open
+  };
+  holdUntil = performance.now() + 9000;
+}
+function nearestAngle(from, to) {
+  let d = (to - from) % (Math.PI * 2);
+  if (d > Math.PI) d -= Math.PI * 2;
+  if (d < -Math.PI) d += Math.PI * 2;
+  return from + d;
+}
+const chips = document.querySelectorAll(".chip");
+function goToView(name) {
+  const v = views[name];
+  chips.forEach(c => c.setAttribute("aria-pressed", String(c.dataset.view === name)));
+  userOpened = v.open > 0;
+  openBtn.setAttribute("aria-pressed", String(userOpened));
+  openBtn.textContent = userOpened ? "Close the book" : "Open the book";
+  flyTo(v.pos, v.tgt, v.bookY, v.open);
+}
+chips.forEach(c => c.addEventListener("click", () => goToView(c.dataset.view)));
+
+const openBtn = document.getElementById("openBtn");
+openBtn.addEventListener("click", () => {
+  userOpened = !userOpened;
+  openTarget = userOpened ? 1 : 0;
+  openBtn.setAttribute("aria-pressed", String(userOpened));
+  openBtn.textContent = userOpened ? "Close the book" : "Open the book";
+  holdUntil = performance.now() + 12000;
+  if (userOpened) flyTo([0.1, 0.55, 3.1], [-0.25, 0, 0], 0.28, 1);
+});
+
+function dolly(factor) {
+  const dir = camera.position.clone().sub(controls.target);
+  const len = THREE.MathUtils.clamp(dir.length() * factor, controls.minDistance, controls.maxDistance);
+  camera.position.copy(controls.target).add(dir.setLength(len));
+  holdUntil = performance.now() + 9000;
+}
+document.getElementById("zoomIn").addEventListener("click", () => dolly(0.72));
+document.getElementById("zoomOut").addEventListener("click", () => dolly(1.38));
+document.getElementById("resetView").addEventListener("click", () => {
+  chips.forEach(c => c.setAttribute("aria-pressed", "false"));
+  userOpened = false; openTarget = 0;
+  openBtn.setAttribute("aria-pressed", "false");
+  openBtn.textContent = "Open the book";
+  flyTo(homePos().toArray(), HOME_TGT.toArray(), -0.5, 0);
+});
+
+/* Gentle automated motion, paused while the visitor is looking closely */
+let holdUntil = 0, spinWanted = !reduced;
+const pauseBtn = document.getElementById("pauseBtn");
+function setSpin(on) {
+  spinWanted = on && !reduced;
+  pauseBtn.setAttribute("aria-pressed", String(spinWanted));
+  pauseBtn.setAttribute("aria-label", spinWanted ? "Pause slow turn" : "Start slow turn");
+  pauseBtn.textContent = spinWanted ? "PAUSE" : "PLAY";
+}
+pauseBtn.addEventListener("click", () => setSpin(!spinWanted));
+if (reduced) setSpin(false);
+function userHold() { holdUntil = performance.now() + 9000; }
+controls.addEventListener("start", userHold);
+controls.addEventListener("change", () => { if (!flight) holdUntil = Math.max(holdUntil, performance.now() + 2500); });
+
+function resize() {
+  const w = stage.clientWidth, h = stage.clientHeight;
+  renderer.setSize(w, h, false);
+  camera.aspect = w / h;
+  camera.updateProjectionMatrix();
+}
+new ResizeObserver(resize).observe(stage);
+resize();
+
+const clock = new THREE.Clock();
+function ease(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+let stageVisible = true, rafId = null;
+function animate() {
+  rafId = requestAnimationFrame(animate);
+  const dt = Math.min(clock.getDelta(), 0.05);
+  const now = performance.now();
+  const idle = spinWanted && now > holdUntil && !flight;
+
+  if (flight) {
+    flight.t += dt / 1.35;
+    const k = ease(Math.min(flight.t, 1));
+    camera.position.lerpVectors(flight.fromPos, flight.toPos, k);
+    controls.target.lerpVectors(flight.fromTgt, flight.toTgt, k);
+    book.rotation.y = flight.fromY + (flight.toY - flight.fromY) * k;
+    openNow = flight.fromOpen + (flight.toOpen - flight.fromOpen) * k;
+    openTarget = flight.toOpen;
+    if (flight.t >= 1) flight = null;
+  } else {
+    if (idle) book.rotation.y += dt * 0.16;
+    /* Slow breathing open and close while idle, unless the visitor chose */
+    if (!userOpened) {
+      if (idle) {
+        const cycle = (now / 1000) % 16;
+        openTarget = cycle > 6 && cycle < 11 ? 0.42 : 0;
+      } else if (now <= holdUntil) {
+        openTarget = openNow > 0.02 && !userOpened ? openTarget : openTarget;
+      }
+    }
+    openNow += (openTarget - openNow) * Math.min(1, dt * 2.2);
+  }
+  applyOpen(openNow);
+  book.position.y = reduced ? 0 : Math.sin(now / 1600) * 0.035;
+  controls.update();
+  renderer.render(scene, camera);
+}
+function setLoop() {
+  const run = stageVisible && !document.hidden;
+  if (run && rafId === null) { clock.getDelta(); animate(); }
+  if (!run && rafId !== null) { cancelAnimationFrame(rafId); rafId = null; }
+}
+new IntersectionObserver(e => { stageVisible = e[0].isIntersecting; setLoop(); }, { threshold: 0.02 }).observe(stage);
+document.addEventListener("visibilitychange", setLoop);
+animate();
+
+/* Demo basket, nothing is sold */
+const heroPrice = document.getElementById("heroPrice");
+let qty = 1;
+const qtyOut = document.getElementById("qtyOut");
+document.getElementById("qtyPlus").addEventListener("click", () => { qty = Math.min(9, qty + 1); qtyOut.textContent = qty; });
+document.getElementById("qtyMinus").addEventListener("click", () => { qty = Math.max(1, qty - 1); qtyOut.textContent = qty; });
+document.querySelectorAll('input[name="format"]').forEach(r => {
+  r.addEventListener("change", () => { heroPrice.textContent = "£" + r.dataset.price; });
+});
+document.getElementById("buyForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const chosen = document.querySelector('input[name="format"]:checked');
+  const total = (parseFloat(chosen.dataset.price) * qty).toFixed(2);
+  document.getElementById("basketNote").textContent =
+    qty + " × " + chosen.value + ", demo total £" + total + ". This is a showcase, so nothing was added and no payment is taken.";
+});
+</script>
+<script>window.DEMO_SHOP={id:'book',title:'Browse the bookshop',lead:'Search, filter by shelf, choose format, quantity and basket.',bagLabel:'Basket',products:[
+{id:'quiet',name:'The Quiet Hours',cat:'Fiction',price:18,img:'assets/cover.webp',desc:'The featured novel, inspect the cover, spine and pages in 3D above.',optionLabel:'Format',options:[{name:'Hardback',add:0},{name:'Paperback',add:-8},{name:'eBook',add:-13.01},{name:'Signed hardback',add:10}]},
+{id:'paris',name:'Paris Bookshop Walks',cat:'Travel',price:16,img:'assets/shop-paris.webp',desc:'A gentle guide to bookshops, streets and reading corners.',optionLabel:'Format',options:[{name:'Paperback',add:0},{name:'Hardback',add:7}]},
+{id:'shelves',name:'Rooms Full of Books',cat:'Home',price:22,img:'assets/shop-shelves.webp',desc:'Ideas for reading corners and shelves in small homes.',optionLabel:'Format',options:[{name:'Hardback',add:0},{name:'Paperback',add:-5}]},
+{id:'corner',name:'The Reading Corner',cat:'Fiction',price:12,img:'assets/shop-corner.webp',desc:'Short stories for quiet evenings.',optionLabel:'Format',options:[{name:'Paperback',add:0},{name:'Large print',add:4}]}
+]}</script><script src="../shop.js" defer></script><script src="/ga-consent.js" defer></script></body>
+</html>

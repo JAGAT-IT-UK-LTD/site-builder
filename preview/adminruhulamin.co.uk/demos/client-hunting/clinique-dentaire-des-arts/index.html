@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clinique Dentaire des Arts, Brussels. Book online. Preview demo</title>
+<meta name="description" content="Preview demo of online booking for Clinique Dentaire des Arts, Brussels. Made by Jagat IT UK Ltd. Not the official site.">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{--ink:#12303a;--teal:#0e7c86;--teal-dark:#0a5c64;--soft:#eef6f7;--line:#d8e6e8;--muted:#5b737a}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);font-size:14px;line-height:1.55;background:#fff}
+  img{max-width:100%;display:block}
+  .preview{background:#12303a;color:#fff;text-align:center;font-size:11px;letter-spacing:.04em;padding:8px 14px}
+  .preview b{color:#8fd8de}
+  header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px;max-width:1080px;margin:0 auto}
+  .brand{font-size:16px;font-weight:700;letter-spacing:-.01em;line-height:1.25}
+  .brand span{display:block;font-size:11px;font-weight:500;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+  .call{flex:none;background:var(--teal);color:#fff;text-decoration:none;font-size:12px;font-weight:600;padding:10px 16px;border-radius:999px}
+  .hero{max-width:1080px;margin:0 auto;padding:8px 20px 0}
+  .hero-photo{border-radius:20px;overflow:hidden}
+  .hero-photo img{width:100%;height:300px;object-fit:cover}
+  .hero-copy{padding:30px 2px 6px;max-width:640px}
+  .kicker{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);margin-bottom:12px}
+  h1{font-size:30px;line-height:1.12;letter-spacing:-.02em;font-weight:750;margin-bottom:14px}
+  h1 em{font-style:normal;color:var(--teal)}
+  .lede{font-size:14px;color:var(--muted);max-width:520px;margin-bottom:22px}
+  .actions{display:flex;flex-wrap:wrap;gap:10px}
+  .btn{background:var(--teal);color:#fff;text-decoration:none;font-size:13px;font-weight:600;padding:13px 22px;border-radius:999px;border:0;cursor:pointer}
+  .btn:hover{background:var(--teal-dark)}
+  .btn.ghost{background:#fff;color:var(--teal-dark);border:1px solid var(--line)}
+  section{max-width:1080px;margin:0 auto;padding:44px 20px 0}
+  h2{font-size:21px;letter-spacing:-.015em;line-height:1.2;margin-bottom:8px}
+  .sub{color:var(--muted);font-size:13px;max-width:540px;margin-bottom:22px}
+  .grid{display:grid;grid-template-columns:1fr;gap:14px}
+  .card{background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:22px}
+  .card h3{font-size:15px;margin-bottom:6px}
+  .card p{font-size:13px;color:var(--muted)}
+  .ai{background:var(--ink);color:#fff;border-radius:20px;padding:30px 24px}
+  .ai .kicker{color:#8fd8de}
+  .ai h2{color:#fff}
+  .ai p{font-size:13px;color:#c7dade;max-width:560px}
+  .ai ul{list-style:none;margin-top:18px;display:grid;gap:10px}
+  .ai li{font-size:13px;color:#e6f2f3;padding-left:20px;position:relative}
+  .ai li::before{content:"";position:absolute;left:0;top:7px;width:8px;height:8px;border-radius:50%;background:#8fd8de}
+  .book{display:grid;grid-template-columns:1fr;gap:22px;align-items:start}
+  .book-photo{border-radius:20px;overflow:hidden}
+  .book-photo img{width:100%;height:260px;object-fit:cover}
+  form{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 18px 40px rgba(18,48,58,.08)}
+  label{display:block;font-size:12px;font-weight:600;margin:0 0 6px}
+  .field{margin-bottom:16px}
+  input,select{width:100%;font:inherit;font-size:14px;color:var(--ink);padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#fbfdfd}
+  input:focus,select:focus{outline:2px solid var(--teal);outline-offset:1px}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  form .btn{width:100%;padding:15px}
+  .note{font-size:11px;color:var(--muted);text-align:center;margin-top:12px}
+  .success{display:none;background:#e7f5ee;border:1px solid #bfe3cf;color:#14532d;border-radius:14px;padding:18px;font-size:13px;margin-top:16px}
+  .success.show{display:block}
+  .success b{display:block;font-size:14px;margin-bottom:4px}
+  footer{max-width:1080px;margin:0 auto;padding:48px 20px 36px;color:var(--muted);font-size:12px}
+  footer .line{border-top:1px solid var(--line);padding-top:22px;display:grid;gap:8px}
+  footer b{color:var(--ink)}
+  @media(min-width:720px){
+    body{font-size:15px}
+    .hero-photo img{height:440px}
+    h1{font-size:44px}
+    .lede{font-size:15px}
+    .grid{grid-template-columns:repeat(3,1fr)}
+    .book{grid-template-columns:1fr 1fr}
+    .book-photo img{height:100%;min-height:520px}
+    h2{font-size:26px}
+    section{padding-top:64px}
+  }
+</style>
+</head>
+<body>
+
+<div class="preview">Preview demo by <b>Jagat IT UK Ltd</b>. This is not the official site of the clinic.</div>
+
+<header>
+  <div class="brand">Clinique Dentaire des Arts<span>Bruxelles, Belgique</span></div>
+  <a class="call" href="#book">Book a visit</a>
+</header>
+
+<div class="hero">
+  <div class="hero-photo">
+    <img src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?q=80&w=1600&auto=format&fit=crop" alt="Dentist treating a patient in a bright modern dental clinic">
+  </div>
+  <div class="hero-copy">
+    <p class="kicker">Bienvenue à Bruxelles</p>
+    <h1>Your dentist in Brussels, now <em>bookable online</em>.</h1>
+    <p class="lede">No more waiting for the phone line. Choose your treatment, pick a morning or afternoon time that suits you, and receive your confirmation straight away. Simple, calm, and in your language.</p>
+    <div class="actions">
+      <a class="btn" href="#book">Book an appointment</a>
+      <a class="btn ghost" href="#treatments">See treatments</a>
+    </div>
+  </div>
+</div>
+
+<section id="treatments">
+  <p class="kicker">Nos soins, our care</p>
+  <h2>Gentle dentistry for the whole family</h2>
+  <p class="sub">From a routine check-up to a complete smile restoration, every visit starts with listening first.</p>
+  <div class="grid">
+    <div class="card">
+      <h3>Check-up and cleaning</h3>
+      <p>Examen complet, détartrage et conseils personnalisés pour garder un sourire sain toute l'année.</p>
+    </div>
+    <div class="card">
+      <h3>Fillings and crowns</h3>
+      <p>Natural looking restorations, placed with care and explained clearly before we begin.</p>
+    </div>
+    <div class="card">
+      <h3>Implants and orthodontics</h3>
+      <p>A clear treatment plan, honest timing, and follow-up at every step of your smile.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="ai">
+    <p class="kicker">Even when we are closed</p>
+    <h2>An AI receptionist answers, so no patient is lost</h2>
+    <p>The clinic closes at lunch and in the evening. Today, a call in those hours simply rings out. With an AI receptionist, every call is answered politely in French or English, day and night.</p>
+    <ul>
+      <li>Books, moves or cancels appointments into the same online diary</li>
+      <li>Answers common questions about treatments, hours and directions</li>
+      <li>Sends the clinic a short summary of every call, ready for the morning</li>
+    </ul>
+  </div>
+</section>
+
+<section id="book">
+  <p class="kicker">Prendre rendez-vous</p>
+  <h2>Book your visit in under a minute</h2>
+  <p class="sub">Morning and afternoon sessions, Monday to Friday. The clinic is closed at lunch, and online booking stays open.</p>
+  <div class="book">
+    <div class="book-photo">
+      <img src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?q=80&w=1200&auto=format&fit=crop" alt="Dentist smiling beside a patient in a modern treatment room">
+    </div>
+    <form id="booking" novalidate>
+      <div class="field">
+        <label for="treatment">Treatment</label>
+        <select id="treatment" required>
+          <option value="">Choose a treatment</option>
+          <option>Check-up and cleaning</option>
+          <option>Tooth pain, urgent visit</option>
+          <option>Filling or crown</option>
+          <option>Implant consultation</option>
+          <option>Orthodontics consultation</option>
+          <option>Whitening</option>
+        </select>
+      </div>
+      <div class="row">
+        <div class="field">
+          <label for="date">Date</label>
+          <input type="date" id="date" required>
+        </div>
+        <div class="field">
+          <label for="time">Time</label>
+          <select id="time" required>
+            <option value="">Choose</option>
+            <option>09:00</option>
+            <option>10:30</option>
+            <option>11:30</option>
+            <option>14:00</option>
+            <option>15:30</option>
+            <option>17:00</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label for="name">Your name</label>
+        <input type="text" id="name" autocomplete="name" placeholder="Full name" required>
+      </div>
+      <div class="field">
+        <label for="phone">Phone</label>
+        <input type="tel" id="phone" autocomplete="tel" placeholder="+32 ..." required>
+      </div>
+      <button class="btn" type="submit">Request this appointment</button>
+      <p class="note">Demo form only. Nothing is sent and no real booking is made.</p>
+      <div class="success" id="success" role="status"></div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="line">
+    <p><b>Clinique Dentaire des Arts</b>, Brussels, Belgium. Official site: brussels-dentist.be</p>
+    <p>Preview demo prepared free of charge by Jagat IT UK Ltd to show online booking with an AI receptionist for closed hours. This page is not the official site of the clinic, and the form above does not send anything.</p>
+  </div>
+</footer>
+
+<script>
+  var form = document.getElementById('booking');
+  var box = document.getElementById('success');
+  var dateInput = document.getElementById('date');
+  dateInput.min = new Date().toISOString().split('T')[0];
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var treatment = document.getElementById('treatment').value;
+    var date = dateInput.value;
+    var time = document.getElementById('time').value;
+    var name = document.getElementById('name').value.trim();
+    var phone = document.getElementById('phone').value.trim();
+    if (!treatment || !date || !time || !name || !phone) {
+      box.className = 'success show';
+      box.innerHTML = '<b>Almost there.</b>Please complete every field so we can show your confirmation.';
+      return;
+    }
+    var nice = new Date(date + 'T00:00:00').toLocaleDateString('en-GB', {weekday:'long', day:'numeric', month:'long', year:'numeric'});
+    box.className = 'success show';
+    box.innerHTML = '<b>Merci, ' + name.split(' ')[0] + '. Your request is noted.</b>' +
+      treatment + ' on ' + nice + ' at ' + time + '. In the live version, a confirmation would now be sent to ' + phone + ', and the clinic diary would be updated at once.';
+    box.scrollIntoView({behavior:'smooth', block:'nearest'});
+  });
+</script>
+</body>
+</html>
