@@ -12,7 +12,7 @@ WORKDIR /app
 
 # Install deps first for layer caching.
 COPY site/package.json site/package-lock.json* ./site/
-RUN cd site && npm install --no-fund --no-audit
+RUN cd site && npm install --fetch-retries=5 --fetch-retry-mintimeout=20000 --fetch-retry-maxtimeout=120000 --no-fund --no-audit
 
 # Copy sources and build every domain -> site/dist/<domain>
 COPY config ./config
