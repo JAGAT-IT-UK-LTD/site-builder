@@ -1,7 +1,8 @@
 # Save Money Tricks — llms-full.txt
 
 > Fuller version of llms.txt for savemoneytricks.co.uk. All facts below are taken
-> from the live pages as of 10 December 2026, with the source and date each page
+> from the live pages as of 10 December 2026 (guides 33 and 34 as of
+> 25 December 2026), with the source and date each page
 > itself gives. The site is general information, not regulated financial advice.
 
 ## Site
@@ -15,7 +16,7 @@
   info@savemoneytricks.co.uk. Email is quickest; replies the same working day,
   Monday to Friday, UK time.
 - Scope: practical UK money-saving tips (energy bills, supermarket shopping,
-  deals and voucher codes, cashback), 10 money-saving guides and 22
+  deals and voucher codes, cashback), 11 money-saving guides and 23
   scam-protection guides. New tips added weekly, per the homepage. No
   get-rich-quick claims.
 - Privacy: Google Analytics 4 (G-DVFRRBB9CK) only, and analytics cookies are set
@@ -500,6 +501,37 @@ The same 83 items cost £151.14 at Aldi and £177.29 at Tesco with a Clubcard �
 £26.15 less at Aldi, even after the loyalty discount. The CMA found 92% of
 loyalty prices are genuine savings — but a loyalty price is not the same as
 the cheapest price.
+
+### 33. Parking Fine Text or Email: Is It Real or a Scam?
+https://savemoneytricks.co.uk/scam/parking-fine-text-scam-uk/
+A text asking you to pay a parking fine through a link is almost certainly a
+scam. The Department for Transport does not issue parking fines (GOV.UK) and
+DVSA does not issue or deal with them. York (22 May 2026), Cheshire West and
+Chester (17 June 2026), Wandsworth (24 June 2026) and Lincolnshire (10 March
+2026) all say they do not text people about penalty charge notices. Real
+notices are fixed to the car, handed to the driver or posted. Check on the
+council's or parking company's own website, never through the link; in England
+and Wales start at gov.uk/pay-parking-fine. If you gave card details, contact
+your bank at once (159 if your bank supports it). Forward texts to 7726 and
+emails to report@phishing.gov.uk. If you lost money, tell Report Fraud
+(England, Wales and Northern Ireland) or Police Scotland on 101.
+
+### 34. Do You Have to Pay a Private Parking Charge, and Who Asks DVLA for Your Details Most?
+https://savemoneytricks.co.uk/guides/private-parking-charge-do-you-have-to-pay-uk/
+You do not have to pay while you appeal, and you owe nothing if the appeal
+succeeds, but do not ignore the notice: the company can add costs and go to
+court. The charge is capped at £100, with at least 40% off within 14 days, and
+up to £70 can be added for debt recovery. Appeal to the company within 28 days
+of delivery, then to POPLA (British Parking Association members) or the IAS
+(International Parking Community members) within 28 days of a rejection. Both
+are free in time. The Private Parking Code of Practice came into force on
+21 December 2026 in England, Scotland and Wales and is not backdated; notice
+wording, signs at existing sites and debt recovery steps have until 19 March
+2027. In England and Wales the keeper can be liable under Schedule 4 of the
+Protection of Freedoms Act 2012; that law does not cover Scotland or Northern
+Ireland. Car park companies asked DVLA for keeper details 16,921,728 times
+from April 2025 to March 2026: ParkingEye 2,523,467, APCOA 2,259,861 and Euro
+Car Parks 2,025,358 (DVLA). These are requests, not charges issued.
 
 ## Cross-cutting numbers (for quick reference)
 
