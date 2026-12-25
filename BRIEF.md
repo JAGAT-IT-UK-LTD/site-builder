@@ -6,6 +6,8 @@ earningfreemoney.co.uk (home, guides hub, ৩টা guide, contact, privacy, ter
 
 `site/` এর Astro template এখন savemoneytricks.co.uk এর জন্য। এই তিনটা site Astro দিয়ে আবার build করবে না: main এর template সব domain এ savemoneytricks এর ৪৫টা guide আর তার llms.txt ঢুকিয়ে দেয়। এই তিনটার আসল উৎস `preview/<domain>/`।
 
+savemoneytricks এর layout এক জায়গায়: `site/src/layouts/Base.astro`, style টা `is:global`। ওটা সরালে পাতার লেখায় কোনো style পৌঁছায় না, লেখা পর্দার কিনারায় চলে যায় (25 Dec 2026 এর আগে live এ তাই ছিল)।
+
 ## কোথায় চলে (১৭ ডিসেম্বর ২০২৬ থেকে)
 1. Host: Cloudflare Pages, free plan, account `3799dd28…` (Ruhulsedu001)। uk-vps আর এদের চালায় না।
    | Site | Pages project | pages.dev |
