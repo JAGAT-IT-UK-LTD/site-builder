@@ -107,7 +107,8 @@ const jsonLd = isHome
 
     <style is:inline set:html={`:root{--brand:${siteData.primaryColor};--accent:${siteData.accentColor};}`}></style>
 
-    <style>
+    <!-- is:global: Astro scopes a layout's style to its own tags, so without it these rules never reach the text of the pages. -->
+    <style is:global>
       :root {
         --ink: #0f172a;
         --muted: #64748b;
