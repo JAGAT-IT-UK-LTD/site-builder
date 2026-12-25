@@ -509,8 +509,9 @@ scam. The Department for Transport does not issue parking fines (GOV.UK) and
 DVSA does not issue or deal with them. York (22 May 2026), Cheshire West and
 Chester (17 June 2026), Wandsworth (24 June 2026) and Lincolnshire (10 March
 2026) all say they do not text people about penalty charge notices. Real
-notices are fixed to the car, handed to the driver or posted. Check on the
-council's or parking company's own website, never through the link; in England
+notices are fixed to the car, handed to the driver or posted. One exception:
+Havering says an enforcement agent may text about an old unpaid penalty. Check
+on the council's or parking company's own website, never through the link; in England
 and Wales start at gov.uk/pay-parking-fine. If you gave card details, contact
 your bank at once (159 if your bank supports it). Forward texts to 7726 and
 emails to report@phishing.gov.uk. If you lost money, tell Report Fraud
@@ -524,7 +525,9 @@ court. The charge is capped at £100, with at least 40% off within 14 days, and
 up to £70 can be added for debt recovery. Appeal to the company within 28 days
 of delivery, then to POPLA (British Parking Association members) or the IAS
 (International Parking Community members) within 28 days of a rejection. Both
-are free in time. The Private Parking Code of Practice came into force on
+are free in time. A standard IAS decision does not bind the driver. If a court
+claim arrives, reply by its deadline: an appeal is not a reply to the court.
+The Private Parking Code of Practice came into force on
 21 December 2026 in England, Scotland and Wales and is not backdated; notice
 wording, signs at existing sites and debt recovery steps have until 19 March
 2027. In England and Wales the keeper can be liable under Schedule 4 of the
