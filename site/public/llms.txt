@@ -1,8 +1,8 @@
 # Save Money Tricks — llms.txt
 
 > Save Money Tricks (savemoneytricks.co.uk) is a UK money-saving information site
-> run by Jagat IT UK Ltd. Its live content, as of 10 December 2026, is a homepage,
-> 22 scam-protection guides and 10 money-saving guides. The site is general information, not regulated
+> run by Jagat IT UK Ltd. Its live content, as of 25 December 2026, is a homepage,
+> 23 scam-protection guides and 11 money-saving guides. The site is general information, not regulated
 > financial advice. Figures below are quoted from the sources named on each page.
 
 ## Site
@@ -28,10 +28,10 @@
 - [Home](https://savemoneytricks.co.uk/): "Clever money-saving tricks that
   actually add up." Services: cut your energy bill, supermarket savings,
   money-saving guides, earn extra from what you own, scam protection guides.
-- [Money-saving guides](https://savemoneytricks.co.uk/guides/): all 10 guides
+- [Money-saving guides](https://savemoneytricks.co.uk/guides/): all 11 guides
   in one place — savings, energy, credit cards, banking, Christmas, council
   tax, benefits, groceries and side hustles.
-- [Scam protection guides](https://savemoneytricks.co.uk/scam/): all 22 guides
+- [Scam protection guides](https://savemoneytricks.co.uk/scam/): all 23 guides
   in one place. UK scams cost an estimated £9.4bn in a year (GASA/Cifas,
   August 2026).
 - [Contact](https://savemoneytricks.co.uk/contact/): email is quickest; replies
@@ -63,6 +63,7 @@
 - [Tuition Media Advance-Fee Scam: Pay First, Tutor Never Comes](https://savemoneytricks.co.uk/scam/tuition-media-advance-fee-scam/)
 - [Used-Car Scams: Hidden Finance, Write-Offs and Clocked Mileage](https://savemoneytricks.co.uk/scam/used-car-scam-uk/)
 - [Care-Home Top-Up Fees: What You Do and Don't Have to Pay](https://savemoneytricks.co.uk/scam/care-home-top-up-fees-scam/)
+- [Parking Fine Text or Email: Is It Real or a Scam?](https://savemoneytricks.co.uk/scam/parking-fine-text-scam-uk/)
 
 ## Money-saving guides (all under /guides/)
 
@@ -76,6 +77,7 @@
 - [Winter Fuel Payment and Cold Weather Payment 2026–27: Who Gets What](https://savemoneytricks.co.uk/benefits/winter-fuel-payment-cold-weather-payment-uk-2026/)
 - [Selling on Vinted UK: How Much Can You Actually Make?](https://savemoneytricks.co.uk/side-hustles/selling-on-vinted-uk-how-much-can-you-make/)
 - [Supermarket Loyalty Schemes UK: What Clubcard, Nectar and the Rest Really Save You](https://savemoneytricks.co.uk/groceries/supermarket-loyalty-schemes-save-money-uk/)
+- [Do You Have to Pay a Private Parking Charge, and Who Asks DVLA for Your Details Most?](https://savemoneytricks.co.uk/guides/private-parking-charge-do-you-have-to-pay-uk/)
 
 ## Key facts (with dates and sources, as stated on the pages)
 
@@ -130,6 +132,17 @@
   single-person discount is 25%.
 - Winter Fuel Payment is £100–£300 for winter 2026–27; Cold Weather Payment
   is £25 for each 7-day period at or below 0°C.
+- Parking fines: the Department for Transport does not issue them, and neither
+  does DVSA (GOV.UK). Councils including York and Wandsworth say they never
+  send a penalty charge notice by text.
+- Private parking charges are capped at £100, with at least 40% off within 14
+  days. Appeal free to the company within 28 days, then to POPLA or the IAS
+  within 28 days of a rejection. The government's Private Parking Code of
+  Practice has been in force in England, Scotland and Wales since
+  21 December 2026; some parts are not enforced until 19 March 2027 (GOV.UK).
+- Car park management companies asked DVLA for registered keeper details
+  16,921,728 times from April 2025 to March 2026. ParkingEye asked most, with
+  2,523,467 requests (DVLA KADOE volumes, page updated 20 August 2026).
 
 ## If you have been scammed (stated on every guide)
 

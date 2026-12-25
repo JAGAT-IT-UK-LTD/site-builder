@@ -16,7 +16,14 @@ export default defineConfig({
     // from this shared template are untouched.
     serialize(item) {
       if (domain === 'savemoneytricks.co.uk') {
-        item.lastmod = '2026-12-10';
+        // Pages added or changed after that date.
+        const later = {
+          '/scam/': '2026-12-25',
+          '/scam/parking-fine-text-scam-uk/': '2026-12-25',
+          '/guides/': '2026-12-25',
+          '/guides/private-parking-charge-do-you-have-to-pay-uk/': '2026-12-25',
+        };
+        item.lastmod = later[new URL(item.url).pathname] ?? '2026-12-10';
       }
       return item;
     },
