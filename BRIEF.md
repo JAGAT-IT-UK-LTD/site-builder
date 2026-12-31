@@ -1,7 +1,7 @@
 # BRIEF, site-builder
 
 ## 31 Dec 2026, Grok এর issue #31
-- savemoneytricks.co.uk: ১০টা article, schema, og:image, 404, llms.txt আগে থেকেই live ছিল। এবার WhatsApp পাতার title আর "Does Royal Mail send WhatsApp messages?" এর উত্তর, ৮টা লম্বা meta ছোট, robots.txt এ AI crawler এর নাম।
+- savemoneytricks.co.uk: ১০টা article, schema, og:image, 404, llms.txt আগে থেকেই live ছিল। এবার WhatsApp পাতার title আর "Does Royal Mail send WhatsApp messages?" এর উত্তর, ৮টা লম্বা meta ছোট, robots.txt এ AI crawler এর নাম। পুরো site এর লেখা এখন মাঝখানে, footer এ শুধু trading name। Deploy: `DOMAIN=savemoneytricks.co.uk npx astro build`, তারপর `dist/savemoneytricks.co.uk/` কে uk-vps এর `/root/savemoneytricks/site/` এ (আগে tgz backup; `og-default.jpg` শুধু box এ আছে, মুছবে না)।
 - আসল keyword (Search Console, 2 থেকে 30 Dec, মোট 36 click, 13,248 বার দেখা, place 52.7): the gade royal mail whatsapp (1 click, 218 বার দেখা, place 8.3); royal mail whatsapp scam (1 click, 115, 9.6); hifi care royal mail whatsapp (37, 9.3); do royal mail send whatsapp messages (19, 5.8); does royal mail use whatsapp (9, 6.3); facebook marketplace rental scams (1 click, 11); 0 apr and no balance transfer fee (19, 82)।
 - মাপা: February 2027 এ একই পাতার click আর place, উপরের সংখ্যার সাথে।
 
