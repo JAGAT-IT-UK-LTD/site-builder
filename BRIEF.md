@@ -1,5 +1,10 @@
 # BRIEF, site-builder
 
+## 31 Dec 2026, Grok এর issue #31
+- savemoneytricks.co.uk: ১০টা article, schema, og:image, 404, llms.txt আগে থেকেই live ছিল। এবার WhatsApp পাতার title আর "Does Royal Mail send WhatsApp messages?" এর উত্তর, ৮টা লম্বা meta ছোট, robots.txt এ AI crawler এর নাম।
+- আসল keyword (Search Console, 2 থেকে 30 Dec, মোট 36 click, 13,248 বার দেখা, place 52.7): the gade royal mail whatsapp (1 click, 218 বার দেখা, place 8.3); royal mail whatsapp scam (1 click, 115, 9.6); hifi care royal mail whatsapp (37, 9.3); do royal mail send whatsapp messages (19, 5.8); does royal mail use whatsapp (9, 6.3); facebook marketplace rental scams (1 click, 11); 0 apr and no balance transfer fee (19, 82)।
+- মাপা: February 2027 এ একই পাতার click আর place, উপরের সংখ্যার সাথে।
+
 ## কী
 এক repo থেকে কয়েকটা ছোট static site। এখানে তিনটা live site এর আসল file আছে `preview/<domain>/` এ:
 earningfreemoney.co.uk (home, guides hub, ৩টা guide, contact, privacy, terms), aimovieseller.co.uk (home, /brief/ form যা n8n webhook এ যায়, /brief/thanks/, contact, privacy, terms), manvanwithequipment.co.uk (man and van booking service: home, /quote/ form যা n8n webhook এ যায়, /quote/thanks/, contact, privacy, terms; pages `scripts/gen-manvan.py` দিয়ে তৈরি)। প্রতিটায় 404, robots.txt, sitemap। কোনো login বা payment নেই। পাতার তালিকা `docs/PAGES.md` আর `docs/PAGES-<domain>.md`।

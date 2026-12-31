@@ -8,10 +8,14 @@ const EXTRA: Record<string, string[]> = {
   'adminruhulamin.co.uk': ['/ap-sms.apk'],
 };
 
+const AI_BOTS = ['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-SearchBot', 'Claude-User', 'PerplexityBot', 'Perplexity-User', 'Google-Extended', 'Applebot-Extended', 'Bingbot'];
+
 export const GET: APIRoute = ({ site }) => {
   const origin = site ? site.origin : '';
   const host = site ? site.host : '';
-  const lines = ['User-agent: *', 'Allow: /'];
+  // One group for everyone. The AI crawlers are named so nobody has to guess that they are welcome (31 Dec 2026).
+  const lines = [...AI_BOTS, '*'].map((b) => `User-agent: ${b}`);
+  lines.push('Allow: /');
   for (const p of EXTRA[host] ?? []) lines.push(`Disallow: ${p}`);
   lines.push('', `Sitemap: ${origin}/sitemap.xml`, '');
   return new Response(lines.join('\n'), {
