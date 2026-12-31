@@ -177,7 +177,20 @@ const jsonLd = isHome
       .sites-box { border-top: 1px solid var(--line); margin-top: 2.5rem; padding-top: 1.5rem; color: var(--muted); font-size: 0.92rem; }
       .sites-box nav { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; margin: 0.5rem 0; }
 
+      /* Everything stands in the middle, on a phone and on a computer (the owner's rule, 25 Dec 2026). */
+      main, footer.site { text-align: center; }
+      main ul { list-style: none; }
+      main ol { list-style-position: inside; }
+      main ul, main ol { padding-left: 0 !important; }
+      main table { margin-left: auto; margin-right: auto; }
+      main th, main td { text-align: center !important; }
+      footer.site .wrap, footer.site nav, .sites-box nav { justify-content: center; }
+      .scammed-box { border-left-width: 1px; border-top: 4px solid #dc2626; }
+
       @media (max-width: 640px) {
+        header.site .wrap { flex-direction: column; justify-content: center; height: auto; padding-top: 0.6rem; padding-bottom: 0.6rem; gap: 0.25rem; }
+        header.site nav { display: flex; justify-content: center; gap: 1.25rem; }
+        header.site nav a { margin-left: 0; }
         header nav a:first-child { display: none; }
         section { padding: 3rem 0; }
       }
@@ -213,7 +226,7 @@ const jsonLd = isHome
         </nav>
       </div>
       <div class="wrap" style="margin-top:1rem;">
-        <p style="font-size:.82rem;line-height:1.6;color:var(--muted);">{siteData.brand} is a trading name of Jagat IT UK Ltd, registered in England and Wales, company number 17474995. Registered office: 164 High Street, London Colney, St Albans, Hertfordshire, AL2 1QF.</p>
+        <p style="font-size:.82rem;line-height:1.6;color:var(--muted);">{siteData.brand} is a trading name of JAGAT IT UK LTD.</p>
       </div>
     </footer>
   </body>
