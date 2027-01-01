@@ -12,7 +12,7 @@ Every page has one header (logo to `/`, Guides, Trending, Bank, Directory, Offer
 |---|---|---|
 | Home | `/` | "See what you must do to get it" to the bank switch guide; four start cards; tools card (WebHosting UK, Gumroad, Names.co.uk, ElevenLabs, all affiliate links); directory, roasts, trending |
 | Guides | `/guides/` | three guide cards |
-| Bank switch bonuses | `/guides/bank-switch-offers/` | nationwide.co.uk and natwest.com switch pages |
+| Bank switch bonuses | `/guides/bank-switch-offers/` | the switch pages of Lloyds, Barclays, Nationwide, NatWest, first direct, The Co-operative Bank and Santander |
 | Cashback sites | `/guides/cashback-sites/` | topcashback.co.uk, quidco.com |
 | Paid surveys and studies | `/guides/paid-surveys-and-studies/` | prolific.com, yougov.com |
 | Trending | `/trending/` and 25 guides | related guides, a few marked Gumroad and Awin links |
@@ -39,6 +39,11 @@ Rules for the words: never print our own earnings, approvals or tax status; mark
 |---|---|---|
 | Bank switch (rechecked 1 Jan 2027) | Nationwide £175, FlexDirect/FlexAccount/FlexPlus, from non Nationwide or Virgin Money, 2 Direct Debits, full switch within 28 days, pay in £1,000 and 1 debit card payment within 31 days, paid within 10 days | https://www.nationwide.co.uk/current-accounts/switch/ |
 | Bank switch (rechecked 1 Jan 2027) | NatWest £200, Select or Reward, no NatWest current account on 06 May 2026 and no earlier switch offer, within 60 days pay in £1,250 (24 h) and log in to the app, paid within 30 days | https://www.natwest.com/current-accounts/switch-your-banking-to-natwest.html |
+| Bank switch (read 1 Jan 2027) | Lloyds £200 until 8 January 2027, new Club Lloyds (Silver, Platinum) or Premier, 3 active Direct Debits, paid within 14 working days of the switch starting. **Take it out of both bank pages after 8 January if the page no longer shows it.** | https://www.lloydsbank.com/current-accounts/switch.html |
+| Bank switch (read 1 Jan 2027) | Barclays £150 plus up to 5 x £30, new sole account in the app, 3 Direct Debits, salary £2,000 within 30 days, 10 card payments a month for the rest | https://www.barclays.co.uk/current-accounts/switch-offer/ |
+| Bank switch (read 1 Jan 2027) | first direct £200, 60 days: 2 Direct Debits or standing orders, £1,000, 5 card payments | https://www.firstdirect.com/banking/switching-bank-accounts/ |
+| Bank switch (read 1 Jan 2027) | Co-operative Bank £125 plus 3 x £25, 30 days: £1,500, 5 card payments, 2 Direct Debits | https://www.co-operativebank.co.uk/products/bank-accounts/switch-offer/ |
+| Bank switch (read 1 Jan 2027) | Santander £240 ended 9 December 2026 | https://www.santander.co.uk/personal/support/current-accounts/switching |
 | Cashback | TopCashback free, Plus takes £5 of yearly cashback, no minimum payout, 7 days to show, payable after returns period | https://www.topcashback.co.uk/ |
 | Cashback | Quidco Basic free, Premium £1 in months used, withdraw to PayPal, bank or gift cards | https://www.quidco.com/ |
 | Surveys | Prolific minimum £6 an hour, cash out at £6 to PayPal, waitlist, email, mobile and ID checks | https://www.prolific.com/participants |
