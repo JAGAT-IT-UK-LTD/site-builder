@@ -1,37 +1,40 @@
 # earningfreemoney.co.uk: pages, links and research
 
-Static site, files in `preview/earningfreemoney.co.uk/`. Edit the HTML directly (do not rebuild from `site/`, the Astro template adds other guides). Rebuilt 17 Dec 2026.
+Static site, files in `preview/earningfreemoney.co.uk/`. Edit the HTML directly (do not rebuild from `site/`, the Astro template adds other guides).
 
-Every page shares one header (logo to `/`, Guides to `/guides/`, Contact to `/contact/`) and one footer (Home, Guides, Contact, Privacy, Terms, a Cookie choices button that reopens the cookie box, the trading name line, and the StockSnap CC0 credit linking to https://stocksnap.io/license). Company number, ICO number and registered office are on Terms, Privacy and Contact.
+History: rebuilt 17 Dec 2026 (8 pages). Between 19 and 21 Dec the live site on Cloudflare Pages was replaced by direct upload with 142 pages, and that source was never in git. On 1 Jan 2027 R reopened the work; the live site was copied back into this folder and repaired. From now on this folder is the source.
+
+Every page has one header (logo to `/`, Guides, Trending, Bank, Directory, Offers, About, current one marked), one footer (Explore, Programs, Trust, Cookie choices button, trading name line) and a phone bar (Home, Guides, Trending, Bank).
 
 ## Pages
 
 | Name | Path | Buttons and links, and where they end |
 |---|---|---|
-| Home | `/` | "Read the guides" (twice) to `/guides/`; three guide cards to each guide page; "contact page" to `/contact/` |
-| Guides | `/guides/` | three guide cards to each guide page |
-| Bank switch bonuses | `/guides/bank-switch-offers/` | "Guides" to `/guides/`; source links to nationwide.co.uk switch page and natwest.com switch page; More guides chips to the other two guides and `/guides/` |
-| Cashback sites | `/guides/cashback-sites/` | "Guides"; source links to topcashback.co.uk and quidco.com; More guides chips |
-| Paid surveys and studies | `/guides/paid-surveys-and-studies/` | "Guides"; source links to prolific.com/participants and yougov.com; More guides chips |
-| Contact | `/contact/` | "Email support@earningfreemoney.co.uk" mailto |
-| Privacy | `/privacy/` | mailto support@; ico.org.uk complaint page |
-| Terms | `/terms/` | mailto support@ |
-| Cookie box (every page, first visit) | n/a | Reject: closes, nothing loads. Accept: loads GA4 `G-H0NC62FRJD`. "Privacy" to `/privacy/` |
+| Home | `/` | "See what you must do to get it" to the bank switch guide; four start cards; tools card (WebHosting UK, Gumroad, Names.co.uk, ElevenLabs, all affiliate links); directory, roasts, trending |
+| Guides | `/guides/` | three guide cards |
+| Bank switch bonuses | `/guides/bank-switch-offers/` | nationwide.co.uk and natwest.com switch pages |
+| Cashback sites | `/guides/cashback-sites/` | topcashback.co.uk, quidco.com |
+| Paid surveys and studies | `/guides/paid-surveys-and-studies/` | prolific.com, yougov.com |
+| Trending | `/trending/` and 25 guides | related guides, a few marked Gumroad and Awin links |
+| Bank | `/bank/` and 5 guides | official bank pages, plain links, earn nothing |
+| Directory | `/directory/` | search box; each program to its roast; ElevenLabs affiliate link |
+| Roasts | `/articles/` and 79 roasts | category page, directory |
+| Categories | `/categories/` and 16 pages | the roast of each program |
+| Offers | `/referral-networks/` | 8 Gumroad and 8 Awin affiliate links |
+| Income plan | `/income-plan/` | "Compare the networks" to Offers; "Side income guides" to Trending |
+| Disclosure, About, Privacy, Terms, Contact | `/affiliate-disclosure/` `/about/` `/privacy/` `/terms/` `/contact/` | contact mailto support@earningfreemoney.co.uk; ico.org.uk |
+| Cookie box | every page, first visit | Reject: nothing loads. Accept: GA4 `G-H0NC62FRJD`. Cookie choices in the footer reopens it |
 
-Also in the folder: `ga-consent.js` (GA loads only after Accept), `assets/site.css`, `assets/img/*.jpg` (StockSnap CC0, 27 to 96 KB each), `favicon.svg`, `robots.txt`, `sitemap.xml`, `sitemap-index.xml`, `sitemap-0.xml` (all 8 pages).
+Also in the folder: `llms.txt`, `data/programs.json`, `sitemap.xml`, `sitemap-index.xml` (the one Search Console has), `robots.txt`, `assets/affiliate.css`.
 
-## Walk, 17 Dec 2026
+Rules for the words: never print our own earnings, approvals or tax status; mark each affiliate link; no income promise.
 
-Playwright, chromium, local static server, 375 and 1280 wide: all 8 pages 200, no sideways scroll, every internal link followed. Cookie box: Reject hides it and Google's script does not load; Cookie choices reopens it. External sources: nationwide, natwest, prolific, yougov and ico answer 200 to curl; topcashback, quidco and stocksnap answer 403 to curl (bot block) and load in a browser fetch.
-
-Screenshots: `/private/tmp/claude-501/s/403518847152/scratchpad/shots/earningfreemoney-*.png` (scratch, not kept).
-
-## Facts in the guides, checked 17 Dec 2026 on the provider's own page
+## Facts in the guides, checked on the provider's own page
 
 | Guide | Fact | Source |
 |---|---|---|
-| Bank switch | Nationwide £175, FlexDirect/FlexAccount/FlexPlus, from non Nationwide or Virgin Money, 2 Direct Debits, full switch within 28 days, pay in £1,000 and 1 debit card payment within 31 days, paid within 10 days | https://www.nationwide.co.uk/current-accounts/switch/ |
-| Bank switch | NatWest £200, Select or Reward, no NatWest current account on 06 May 2026 and no earlier switch offer, within 60 days pay in £1,250 (24 h) and log in to the app, paid within 30 days | https://www.natwest.com/current-accounts/switch-your-banking-to-natwest.html |
+| Bank switch (rechecked 1 Jan 2027) | Nationwide £175, FlexDirect/FlexAccount/FlexPlus, from non Nationwide or Virgin Money, 2 Direct Debits, full switch within 28 days, pay in £1,000 and 1 debit card payment within 31 days, paid within 10 days | https://www.nationwide.co.uk/current-accounts/switch/ |
+| Bank switch (rechecked 1 Jan 2027) | NatWest £200, Select or Reward, no NatWest current account on 06 May 2026 and no earlier switch offer, within 60 days pay in £1,250 (24 h) and log in to the app, paid within 30 days | https://www.natwest.com/current-accounts/switch-your-banking-to-natwest.html |
 | Cashback | TopCashback free, Plus takes £5 of yearly cashback, no minimum payout, 7 days to show, payable after returns period | https://www.topcashback.co.uk/ |
 | Cashback | Quidco Basic free, Premium £1 in months used, withdraw to PayPal, bank or gift cards | https://www.quidco.com/ |
 | Surveys | Prolific minimum £6 an hour, cash out at £6 to PayPal, waitlist, email, mobile and ID checks | https://www.prolific.com/participants |

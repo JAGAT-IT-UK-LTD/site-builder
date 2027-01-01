@@ -56,3 +56,10 @@ savemoneytricks এর layout এক জায়গায়: `site/src/layouts
 3. manvanwithequipment: driver খোঁজা আর গ্রাহককে ফোন করা এখন মানুষের কাজ। Lead আসে support@jagatitlimited.com এ আর n8n table `van_quote_leads` এ। দাম `docs/VAN-PRICE-RESEARCH.md`।
 5. Zone এর Cloudflare managed robots.txt AI bot block করে; GEO আগে নিয়মে এটা বন্ধ করা উচিত কিনা Manager ঠিক করবে।
 4. ২৪ ডিসেম্বরের পরে box এর পুরনো container আর folder সরানো (R এর হ্যাঁ সহ, মোছা বলে)।
+
+## 1 Jan 2027: earningfreemoney.co.uk আবার চালু
+
+- R, 1 Jan 2027: "ata ajke theke korbe"। 17 Dec এর থামা উঠে গেছে।
+- 19 থেকে 21 Dec এ live site সরাসরি Pages এ বদলানো হয়েছিল, code git এ ছিল না। এখন `preview/earningfreemoney.co.uk` এ পুরোটা আছে, এটাই উৎস।
+- বদল: ভেতরের হিসাব (আয়, approval, tax) বাদ; প্রথম পর্দা নতুন; সব পাতা এক design এ, মাঝখানে; home এ FAQ schema; Terms আর Privacy তে affiliate link এর কথা।
+- পরের কাজ: January 2027 এর নতুন তথ্য দিয়ে December লেখাগুলো হালনাগাদ, লম্বা roast title ছোট করা।
