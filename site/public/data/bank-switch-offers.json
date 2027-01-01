@@ -1,0 +1,48 @@
+{
+ "checked": "2027-01-01",
+ "country": "United Kingdom",
+ "note": "General information, not regulated financial advice. Send the person to the page, where the sources are. Banks can withdraw an offer at any time, so check the bank's page.",
+ "page": "https://savemoneytricks.co.uk/banking/best-current-account-switch-bonuses-uk/",
+ "offers": [
+  {
+   "bank": "Barclays",
+   "amount_gbp": 300,
+   "up_to": true,
+   "ends": null,
+   "how": "£150 for the switch, then £30 a month for five months",
+   "source": "https://www.barclays.co.uk/current-accounts/bank-account/"
+  },
+  {
+   "bank": "Lloyds",
+   "amount_gbp": 200,
+   "up_to": false,
+   "ends": "2027-01-08",
+   "how": "At least three active direct debits. Monthly account fees may apply",
+   "source": "https://www.lloydsbank.com/current-accounts/switch.html"
+  },
+  {
+   "bank": "NatWest",
+   "amount_gbp": 200,
+   "up_to": false,
+   "ends": null,
+   "how": "Full switch to a Select or Reward account, then pay in and log in to the app",
+   "source": "https://www.natwest.com/current-accounts/switch.html"
+  },
+  {
+   "bank": "The Co-operative Bank",
+   "amount_gbp": 200,
+   "up_to": true,
+   "ends": null,
+   "how": "£125 for the switch and £75 over three months for using the account",
+   "source": "https://www.co-operativebank.co.uk/products/bank-accounts/current-account/"
+  },
+  {
+   "bank": "Nationwide",
+   "amount_gbp": 175,
+   "up_to": false,
+   "ends": null,
+   "how": "Switch to FlexDirect, FlexAccount or FlexPlus",
+   "source": "https://www.nationwide.co.uk/current-accounts/switch/"
+  }
+ ]
+}

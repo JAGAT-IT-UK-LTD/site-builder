@@ -206,7 +206,7 @@ const jsonLd = isHome
         <a class="brand" href="/">{siteData.brand.split(' ')[0]}<span>{siteData.brand.includes(' ') ? ' ' + siteData.brand.split(' ').slice(1).join(' ') : ''}</span></a>
         <nav>
           <a href="/">Home</a>
-          <a href="/#services">Services</a>
+          {siteData.scam ? <a href="/guides/">Money guides</a> : <a href="/#services">Services</a>}
           {siteData.scam && <a href="/scam/">Scam guides</a>}
           <a href="/contact/">Contact</a>
         </nav>
