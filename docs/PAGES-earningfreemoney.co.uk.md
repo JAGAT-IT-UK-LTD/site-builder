@@ -27,6 +27,10 @@ Every page has one header (logo to `/`, Guides, Trending, Bank, Directory, Offer
 
 Also in the folder: `llms.txt`, `data/programs.json`, `sitemap.xml`, `sitemap-index.xml` (the one Search Console has), `robots.txt`, `assets/affiliate.css`.
 
+## Going live
+
+Merging to main does not publish this site. It is uploaded by hand to the Cloudflare Pages project `earningfreemoney` (branch main), all files of the folder, with `_redirects` as its own form field. Rollback: deployment `0a634b1c` of 21 Dec 2026 in the Pages dashboard. After an upload, walk every address in `sitemap.xml` at 375 and 1280.
+
 Rules for the words: never print our own earnings, approvals or tax status; mark each affiliate link; no income promise.
 
 ## Facts in the guides, checked on the provider's own page
