@@ -18,9 +18,12 @@ export default defineConfig({
       if (domain === 'savemoneytricks.co.uk') {
         // Pages added or changed after that date.
         const later = {
+          '/': '2027-01-01',
+          '/banking/best-current-account-switch-bonuses-uk/': '2027-01-01',
+          '/energy/energy-price-cap-january-2027-fix-or-stay/': '2027-01-01',
           '/scam/': '2026-12-25',
           '/scam/parking-fine-text-scam-uk/': '2026-12-25',
-          '/guides/': '2026-12-25',
+          '/guides/': '2027-01-01',
           '/guides/private-parking-charge-do-you-have-to-pay-uk/': '2026-12-25',
         };
         item.lastmod = later[new URL(item.url).pathname] ?? '2026-12-10';

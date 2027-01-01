@@ -489,33 +489,37 @@
       "accentColor": "#6366f1",
       "status": "draft",
       "hero": {
-        "eyebrow": "Money-Saving Tips · UK",
-        "title": "Clever money-saving tricks that actually add up.",
-        "subtitle": "Simple, practical ways to cut bills, grab the best deals and keep more of what you earn. Bite-sized UK money-saving tricks you can use today.",
+        "eyebrow": "UK money tricks, checked 1 January 2027",
+        "title": "Energy just went up 26%. Get £200 back from a bank.",
+        "mark": "£200 back",
+        "subtitle": "Banks pay £175 to £300 when you move your current account. It takes seven working days, and the new bank moves your direct debits.",
         "primaryCta": {
-          "label": "Read the tips",
-          "href": "#services"
+          "label": "See who pays today",
+          "href": "/banking/best-current-account-switch-bonuses-uk/"
         },
         "secondaryCta": {
-          "label": "About",
-          "href": "#about"
+          "label": "Is this message a scam?",
+          "href": "/scam/"
         }
       },
       "features": [
         {
           "icon": "check",
-          "title": "Practical tips",
-          "body": "Real actions you can take today — not vague advice."
+          "title": "£200 for switching bank",
+          "body": "NatWest pays it with no monthly fee on its Select account.",
+          "href": "/banking/best-current-account-switch-bonuses-uk/"
         },
         {
           "icon": "spark",
-          "title": "UK deals & vouchers",
-          "body": "The best current UK deals, codes and discounts."
+          "title": "26% more for energy",
+          "body": "The price cap rose to £2,166 a year on 1 January. Fix or stay?",
+          "href": "/energy/energy-price-cap-january-2027-fix-or-stay/"
         },
         {
           "icon": "flow",
-          "title": "New weekly",
-          "body": "Fresh money-saving tricks added every week."
+          "title": "0% on old card debt",
+          "body": "Up to 38 months without interest on a balance you already owe.",
+          "href": "/credit-cards/best-0-percent-balance-transfer-cards-uk/"
         }
       ],
       "services": [
@@ -546,25 +550,25 @@
         }
       ],
       "about": {
-        "title": "About",
+        "title": "Who writes this",
         "body": "No get-rich-quick nonsense — just clear, practical money-saving tricks that help ordinary UK households cut bills, shop smarter and keep more of their money."
       },
       "cta": {
-        "title": "Start saving today",
-        "body": "Try one trick this week and feel the difference in your budget.",
+        "title": "Got a strange text or WhatsApp?",
+        "body": "Check it against 23 scam guides before you tap the link or pay.",
         "button": {
-          "label": "Browse the tips",
-          "href": "#services"
+          "label": "Check it now",
+          "href": "/scam/"
         }
       },
       "seo": {
-        "description": "Practical, UK-focused money-saving tricks to cut bills, find the best deals and vouchers, and keep more of what you earn.",
+        "description": "Get £175 to £300 for switching bank, cut your energy bill, move card debt to 0%, and check a scam message before you pay. UK guides with dates and sources.",
         "keywords": [
-          "save money uk",
-          "voucher codes uk",
-          "cut energy bills",
-          "money saving tips",
-          "uk deals"
+          "bank switch offers",
+          "0 percent credit card",
+          "energy price cap january 2027",
+          "royal mail whatsapp scam",
+          "save money uk"
         ]
       },
       "gscVerification": "",

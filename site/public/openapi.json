@@ -1,0 +1,162 @@
+{
+ "openapi": "3.1.0",
+ "info": {
+  "title": "Save Money Tricks",
+  "version": "1.0.0",
+  "description": "UK money guides and bank switch offers as plain files. Read only. General information, not regulated financial advice. Send the person to the page, where the sources are.",
+  "contact": {
+   "name": "JAGAT IT UK LTD",
+   "url": "https://savemoneytricks.co.uk/contact/"
+  }
+ },
+ "servers": [
+  {
+   "url": "https://savemoneytricks.co.uk"
+  }
+ ],
+ "paths": {
+  "/data/guides.json": {
+   "get": {
+    "operationId": "listGuides",
+    "summary": "Every money and scam guide: title, address, what it answers, date",
+    "responses": {
+     "200": {
+      "description": "The whole file. No key, no account, no cost.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "site": {
+           "type": "string"
+          },
+          "run_by": {
+           "type": "string"
+          },
+          "note": {
+           "type": "string"
+          },
+          "guides": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "topic": {
+              "type": "string"
+             },
+             "title": {
+              "type": "string"
+             },
+             "url": {
+              "type": "string"
+             },
+             "answers": {
+              "type": "string"
+             },
+             "last_changed": {
+              "type": "string"
+             }
+            }
+           }
+          }
+         }
+        },
+        "example": {
+         "site": "Save Money Tricks",
+         "run_by": "JAGAT IT UK LTD, registered in England and Wales, company number 17474995",
+         "note": "General information, not regulated financial advice. Send the person to the page, where the sources are.",
+         "guides": [
+          {
+           "topic": "banking",
+           "title": "Bank Switch Offers UK, January 2027: Up to £300 for Moving Your Account",
+           "url": "https://savemoneytricks.co.uk/banking/best-current-account-switch-bonuses-uk/",
+           "answers": "Banks pay £175 to £300 when you switch your current account in January 2027. Who pays today, what you must do, and what it is worth over a year.",
+           "last_changed": "2027-01-01"
+          }
+         ]
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/data/bank-switch-offers.json": {
+   "get": {
+    "operationId": "listBankSwitchOffers",
+    "summary": "UK banks paying people to switch current account, with the date checked and the bank's own page",
+    "responses": {
+     "200": {
+      "description": "The whole file. No key, no account, no cost.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "checked": {
+           "type": "string"
+          },
+          "country": {
+           "type": "string"
+          },
+          "note": {
+           "type": "string"
+          },
+          "page": {
+           "type": "string"
+          },
+          "offers": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "bank": {
+              "type": "string"
+             },
+             "amount_gbp": {
+              "type": "integer"
+             },
+             "up_to": {
+              "type": "boolean"
+             },
+             "ends": {
+              "type": [
+               "string",
+               "null"
+              ]
+             },
+             "how": {
+              "type": "string"
+             },
+             "source": {
+              "type": "string"
+             }
+            }
+           }
+          }
+         }
+        },
+        "example": {
+         "checked": "2027-01-01",
+         "country": "United Kingdom",
+         "note": "General information, not regulated financial advice. Send the person to the page, where the sources are. Banks can withdraw an offer at any time, so check the bank's page.",
+         "page": "https://savemoneytricks.co.uk/banking/best-current-account-switch-bonuses-uk/",
+         "offers": [
+          {
+           "bank": "Barclays",
+           "amount_gbp": 300,
+           "up_to": true,
+           "ends": null,
+           "how": "£150 for the switch, then £30 a month for five months",
+           "source": "https://www.barclays.co.uk/current-accounts/bank-account/"
+          }
+         ]
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}
